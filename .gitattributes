@@ -1,0 +1,9 @@
+# Crystallographic source bytes are frozen: SHA-256 checks and byte lengths
+# recorded in the application depend on the exact line endings.
+*.cif -text
+
+# Binary release artefacts must never be line-ending converted.
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
