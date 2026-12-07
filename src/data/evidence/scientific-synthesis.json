@@ -1,0 +1,392 @@
+{
+  "format": "mineralverse-scientific-investigation-synthesis",
+  "synthesisVersion": 1,
+  "milestone": "P1.40",
+  "date": "2026-11-29",
+  "scope": "Read-only synthesis of the eight registered MineralVerse investigations, the accepted P1.35 evidence portfolio, and the accepted P1.37, P1.38 and P1.39 results. No new calculations, metrics, minerals or investigations are introduced.",
+  "investigationCount": 8,
+  "executiveSummary": "The portfolio contains computationally verified descriptive science, not universal or causal laws. Investigations 2 and 5 show that Δ, λ and σ² can rank the same sites differently; Investigations 3, 7 and 8 provide descriptive or conditional results; Investigations 4 and 6 support conclusions only within their frozen samples and registered rules; Investigation 1 remains scientifically consistent with its operational rule but legacy-unverified. P1.37 verifies the site-symmetry inventory, P1.38 is the accepted verification basis for Investigation 8, and P1.39 stopped at source qualification with no replication performed.",
+  "classificationDefinitions": {
+    "supported": "The accepted evidence supports the registered conclusion only within the frozen sample, conditions and metric-specific decision rule.",
+    "descriptive-conditional": "The accepted evidence reports point estimates, inventory or a conditional verdict without establishing causality, statistical significance or generality.",
+    "disagreement-metric-dependent": "The accepted metrics produce different site rankings or no unanimous ordering; no composite or overall distortion ranking is assigned.",
+    "review-unresolved": "Related diagnostic evidence remains under review or unresolved and is not an additional registered investigation.",
+    "source-qualification-no-go": "The frozen source gate failed, so the scientific question was not evaluated and no replication was completed."
+  },
+  "investigations": [
+    {
+      "id": "investigation-1",
+      "ordinal": 1,
+      "title": "Si–O tetrahedra",
+      "milestone": null,
+      "researchQuestion": "Within beryl, is the Si–O bond to the Si-bridging oxygen (O1, bonded to two Si) shorter than the Si–O bonds to the O2 oxygens (bonded to Al, Be and one Si)?",
+      "principalResult": "The accepted beryl means give Δ = 1.6188 − 1.5947 = 0.0241 Å, meeting the fixed +0.010 Å operational rule. Quartz, forsterite and grossular are retained as descriptive context only.",
+      "verificationStatus": "legacy-unverified",
+      "scientificOutcome": "consistent",
+      "findingClass": "supported",
+      "scientificLimitations": [
+        "The legacy narrative's independent-recomputation claim cannot be inspected.",
+        "Only four bundled structures are represented; imported records are excluded.",
+        "Temperature is not reported in the quartz or beryl CIFs.",
+        "Pressure is not reported in the forsterite or grossular CIFs.",
+        "The outcome is a legacy transcription and remains legacy-unverified, not independently verified."
+      ],
+      "evidence": [
+        { "path": "src/data/evidence/investigation-1.json", "pointer": "/question/text", "role": "registered-question" },
+        { "path": "src/data/evidence/investigation-1.json", "pointer": "/results/summary", "role": "accepted-result" },
+        { "path": "src/data/evidence/investigation-1.json", "pointer": "/verification/status", "role": "accepted-verification" },
+        { "path": "src/data/evidence/investigation-1.json", "pointer": "/limitations", "role": "scientific-limitations" },
+        { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/outcome", "role": "accepted-outcome" },
+        { "path": "verification/p1.35/reports/investigation-1.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "investigation-2",
+      "ordinal": 2,
+      "title": "Mg-site distortion in forsterite",
+      "milestone": "P1.22",
+      "researchQuestion": "Within forsterite, do the Baur distortion index Δ, quadratic elongation λ and angle variance σ² agree on which of the two inequivalent MgO6 octahedra is more distorted?",
+      "principalResult": "Baur distortion Δ is larger at Mg2 (Mg2 − Mg1 = 2.149020663017125 %), while quadratic elongation λ and angle variance σ² are larger at Mg1 (Mg2 − Mg1 = -0.0008810892613009269 dimensionless and -5.733214973550105 °², respectively). The three metrics do not produce a unanimous ranking, so neither site is identified as more distorted overall and no composite score is formed.",
+      "verificationStatus": "pass",
+      "scientificOutcome": "no-unanimous-ranking",
+      "findingClass": "disagreement-metric-dependent",
+      "scientificLimitations": [
+        "Single synthetic forsterite determination at 298.15 K (25 °C); no replicate-specimen or cross-mineral inference.",
+        "Symmetry-equivalent ligand copies are not independent observations. Multiplicity four at each Mg site does not create four independent specimens.",
+        "The CIF provides no coordinate e.s.d.s and no refinement covariance is available. Values are point estimates; no covariance or uncertainty propagation is performed.",
+        "The small λ difference is not claimed to be statistically significant."
+      ],
+      "evidence": [
+        { "path": "src/data/evidence/investigation-2.json", "pointer": "/question/text", "role": "registered-question" },
+        { "path": "src/data/evidence/investigation-2.json", "pointer": "/results/summary", "role": "accepted-result" },
+        { "path": "src/data/evidence/investigation-2.json", "pointer": "/verification/status", "role": "accepted-verification" },
+        { "path": "src/data/evidence/investigation-2.json", "pointer": "/limitations", "role": "scientific-limitations" },
+        { "path": "verification/p1.24/forsterite-verification.json", "pointer": "/mineralverse/distortionComparisons", "role": "accepted-outcome" },
+        { "path": "verification/p1.35/reports/investigation-2.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "investigation-3",
+      "ordinal": 3,
+      "title": "Mg–O coordination in forsterite",
+      "milestone": "P1.23",
+      "researchQuestion": "How do the local Mg–O coordination environments of Mg1 and Mg2 differ in forsterite, and how do the observed differences relate to the contrasting distortion metrics reported in Investigation 2?",
+      "principalResult": "Both Mg sites are six-coordinate with six oxygen ligands and twelve cis angles. Mg2 has the longer mean Mg–O distance (2.132672924742429 Å versus 2.094873866581986 Å), the wider bond-length range (0.16315244745730695 Å versus 0.0635903268368514 Å) and the wider cis-angle span (38.26276657056583° versus 30.32200915630139°). These are descriptive geometric differences, not distortion measures. Investigation 2's metrics are reused rather than newly calculated: Δ is larger at Mg2, while λ and σ² are larger at Mg1; thus Mg2's wider absolute bond-length and angular ranges do not imply larger values for every distortion definition, and no causal or composite interpretation is made.",
+      "verificationStatus": "pass",
+      "scientificOutcome": "coordination-differences-described",
+      "findingClass": "descriptive-conditional",
+      "scientificLimitations": [
+        "Single synthetic forsterite determination at 298.15 K (25 °C); no replicate-specimen or cross-mineral inference.",
+        "Symmetry-equivalent ligand copies are not independent observations. Repeated oxygen labels and multiplicity four at each Mg site do not create independent specimens.",
+        "The CIF provides no coordinate e.s.d.s and no refinement covariance is available. Values are point estimates; no covariance or uncertainty propagation is performed.",
+        "Investigation 3's distortion values are reused from Investigation 2 rather than newly calculated; only the accepted coordination and angle descriptions are attributed to P1.23.",
+        "No bond-length or angular feature is identified as the cause of a metric value; no significance, uncertainty, confidence or causal claim is made."
+      ],
+      "evidence": [
+        { "path": "src/data/evidence/investigation-3.json", "pointer": "/question/text", "role": "registered-question" },
+        { "path": "src/data/evidence/investigation-3.json", "pointer": "/results/summary", "role": "accepted-result" },
+        { "path": "src/data/evidence/investigation-3.json", "pointer": "/verification/status", "role": "accepted-verification" },
+        { "path": "src/data/evidence/investigation-3.json", "pointer": "/limitations", "role": "scientific-limitations" },
+        { "path": "verification/p1.24/forsterite-verification.json", "pointer": "/mineralverse/sites", "role": "accepted-outcome" },
+        { "path": "verification/p1.35/reports/investigation-3.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "investigation-4",
+      "ordinal": 4,
+      "title": "Si–O connectivity versus tetrahedral distortion",
+      "milestone": "P1.28",
+      "researchQuestion": "Among the four curated SiO4 tetrahedra, does Si–O connectivity produce a consistent ordering of tetrahedral distortion across Baur Δ, quadratic elongation λ and angle variance σ²?",
+      "principalResult": "Supported within the frozen four-structure sample: λ and σ² strictly separate the 4-, 2- and 0-bridging categories, while Δ separates 4→2 but not 2→0 and is therefore not supported. This is descriptive, not causal.",
+      "verificationStatus": "pass",
+      "scientificOutcome": "supported",
+      "findingClass": "supported",
+      "scientificLimitations": [
+        "The sample is exactly four curated structures with one crystallographic Si site each; symmetry-expanded copies are not independent observations.",
+        "The isolated-tetrahedron category contains only forsterite and grossular.",
+        "Connectivity is confounded with framework topology, counter-cation chemistry and site symmetry; the result is descriptive, not causal.",
+        "Coordinate e.s.d.s and covariance are unavailable for the registered metric comparison; no e.s.d. or covariance propagation is performed.",
+        "Missing temperature or pressure metadata prevents a fully condition-matched cross-structure comparison."
+      ],
+      "evidence": [
+        { "path": "src/data/evidence/investigation-4.json", "pointer": "/question/text", "role": "registered-question" },
+        { "path": "src/data/evidence/investigation-4.json", "pointer": "/results/summary", "role": "accepted-result" },
+        { "path": "src/data/evidence/investigation-4.json", "pointer": "/verification/status", "role": "accepted-verification" },
+        { "path": "src/data/evidence/investigation-4.json", "pointer": "/limitations", "role": "scientific-limitations" },
+        { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/overall", "role": "accepted-outcome" },
+        { "path": "verification/p1.35/reports/investigation-4.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "investigation-5",
+      "ordinal": 5,
+      "title": "Beryl BeO4 versus SiO4 distortion",
+      "milestone": "P1.29",
+      "researchQuestion": "How do BeO4 and SiO4 tetrahedra in beryl differ in radial and angular distortion, and do Baur Δ, quadratic elongation λ and angle variance σ² agree on their relative distortion?",
+      "principalResult": "Baur Δ identifies SiO4 as more radially distorted; quadratic elongation λ identifies BeO4 as more elongated; and angle variance σ² identifies BeO4 as more angularly distorted. The metrics therefore disagree on relative distortion. The tiny Be Δ is floating-point residue, not resolved physical radial distortion. This is descriptive, not causal.",
+      "verificationStatus": "pass",
+      "scientificOutcome": "disagreement",
+      "findingClass": "disagreement-metric-dependent",
+      "scientificLimitations": [
+        "Only two tetrahedra from one crystallographic determination are compared; symmetry-expanded copies are not independent observations.",
+        "Be and Si have different central elements and chemical bonding environments; the measured radial and angular differences are descriptive, not causal.",
+        "No coordinate e.s.d. or covariance propagation and no statistical significance test are performed.",
+        "Metric disagreement does not establish that one metric is universally superior.",
+        "The accepted Be Δ = 1.3410396727505713e-14 % and Be-minus-Si Δ = -0.7505388495231412 % are retained exactly. The tiny Be value is floating-point residue from nominally equal Be–O lengths, not resolved physical radial distortion."
+      ],
+      "evidence": [
+        { "path": "src/data/evidence/investigation-5.json", "pointer": "/question/text", "role": "registered-question" },
+        { "path": "src/data/evidence/investigation-5.json", "pointer": "/results/summary", "role": "accepted-result" },
+        { "path": "src/data/evidence/investigation-5.json", "pointer": "/verification/status", "role": "accepted-verification" },
+        { "path": "src/data/evidence/investigation-5.json", "pointer": "/limitations", "role": "scientific-limitations" },
+        { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/overall", "role": "accepted-outcome" },
+        { "path": "verification/p1.35/reports/investigation-5.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "investigation-6",
+      "ordinal": 6,
+      "title": "Registered forsterite Mg1/Mg2 replication",
+      "milestone": "P1.32",
+      "researchQuestion": "Do PFO and RFO reproduce the reference Mg1/Mg2 metric ordering?",
+      "principalResult": "Overall point-estimate replication is supported: the reference, PFO and RFO each reproduce Δ → Mg2, λ → Mg1 and σ² → Mg1. PFO and RFO are two specimens from one 2024 study, not independent study replications.",
+      "verificationStatus": "pass",
+      "scientificOutcome": "supported",
+      "findingClass": "supported",
+      "scientificLimitations": [
+        "Only two separately synthesised replication specimens are compared with one accepted reference determination.",
+        "PFO and RFO both originate from Hanafi et al. (2024), so they are not independent replications of the study itself.",
+        "Reference temperature is 298.15 K and PFO/RFO temperatures are 295(2) K; pressure is null for all three registrations.",
+        "No refinement covariance is available. Coordinate e.s.d. values, where present in the CIFs, are not propagated and no uncertainty-aware ranking or significance test is supported.",
+        "Point-estimate agreement is not uncertainty-aware ranking stability; small numerical differences carry no significance claim."
+      ],
+      "evidence": [
+        { "path": "src/data/evidence/investigation-6.json", "pointer": "/question/text", "role": "registered-question" },
+        { "path": "src/data/evidence/investigation-6.json", "pointer": "/results/summary", "role": "accepted-result" },
+        { "path": "src/data/evidence/investigation-6.json", "pointer": "/verification/status", "role": "accepted-verification" },
+        { "path": "src/data/evidence/investigation-6.json", "pointer": "/limitations", "role": "scientific-limitations" },
+        { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/overall", "role": "accepted-outcome" },
+        { "path": "verification/p1.35/reports/investigation-6.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "investigation-7",
+      "ordinal": 7,
+      "title": "Beryl–grossular AlO6 point-estimate contrast",
+      "milestone": "P1.34a",
+      "researchQuestion": "How do the beryl and grossular AlO6 sites compare in Baur distortion Δ, quadratic elongation λ and angular variance σ²?",
+      "principalResult": "Descriptive contrast: σ² is primary and beryl is higher on σ², Δ and λ. Grossular-minus-beryl contrasts are −72.35967812811313 °², −0.0014597766052800443 % and −0.020949072993102114 dimensionless, respectively. These point estimates do not establish significance, cause or universality.",
+      "verificationStatus": "pass",
+      "scientificOutcome": "descriptive-contrast",
+      "findingClass": "descriptive-conditional",
+      "scientificLimitations": [
+        "Exactly one crystallographic Al site is observed per structure; symmetry-generated copies are not independent observations.",
+        "Beryl and grossular differ in composition, lattice, chemical environment and measurement conditions, so this is not a controlled substitution experiment.",
+        "Beryl temperature is unreported and its reported pressure is 100 kPa; grossular temperature is 298.15 K and its pressure is unreported.",
+        "Specimen origins are not established by either bundled record; grossular is a near-end-member composition with minor Mg/Ti substitution.",
+        "Coordinate covariance is unavailable. No coordinate e.s.d. propagation, statistical significance test or uncertainty-aware ranking is supported."
+      ],
+      "evidence": [
+        { "path": "src/data/evidence/investigation-7.json", "pointer": "/question/text", "role": "registered-question" },
+        { "path": "src/data/evidence/investigation-7.json", "pointer": "/results/summary", "role": "accepted-result" },
+        { "path": "src/data/evidence/investigation-7.json", "pointer": "/verification/status", "role": "accepted-verification" },
+        { "path": "src/data/evidence/investigation-7.json", "pointer": "/limitations", "role": "scientific-limitations" },
+        { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/conclusion", "role": "accepted-outcome" },
+        { "path": "verification/p1.35/reports/investigation-7.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "investigation-8",
+      "ordinal": 8,
+      "title": "Site symmetry vs. polyhedral distortion",
+      "milestone": "P1.38",
+      "researchQuestion": "Across the nine frozen MineralVerse structures, do chemically and coordinationally comparable sites with different crystallographic site symmetry exhibit distinguishable polyhedral distortion patterns in Baur distortion Δ, quadratic elongation λ and angular variance σ²?",
+      "principalResult": "CONDITIONAL GO: 21 of 33 asymmetric sites are eligible and 12 are explicitly excluded. The four-site SiO4 stratum from four minerals is the only adequate primary comparison, spanning site-symmetry classes −4, 2 and m; metric ordering is inconsistent. AlO6 and MgO6 provide small supporting strata. The corpus does not establish a monotonic symmetry–distortion relationship.",
+      "verificationStatus": "pass",
+      "scientificOutcome": "conditional-descriptive-result",
+      "findingClass": "descriptive-conditional",
+      "scientificLimitations": [
+        "The curated corpus is small, chemically heterogeneous and confounded by mineral identity, coordination environment and site multiplicity.",
+        "Symmetry-generated copies are not independent observations; site counts are not counts of independent specimens or studies.",
+        "Only CN4 tetrahedral, CN6 octahedral and CN3 oxyanion-centre environments have existing supported distortion definitions; all other sites are excluded.",
+        "The comparison is descriptive and establishes neither causation nor a universal monotonic relationship between site-symmetry order and distortion.",
+        "Missing conditions, coordinate e.s.d.s, covariance and propagated uncertainty prevent statistical uncertainty quantification."
+      ],
+      "evidence": [
+        { "path": "src/data/evidence/investigation-8.json", "pointer": "/question/text", "role": "registered-question" },
+        { "path": "src/data/evidence/investigation-8.json", "pointer": "/results/summary", "role": "accepted-result" },
+        { "path": "src/data/evidence/investigation-8.json", "pointer": "/verification/status", "role": "accepted-verification" },
+        { "path": "src/data/evidence/investigation-8.json", "pointer": "/limitations", "role": "scientific-limitations" },
+        { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/scientificOutcome", "role": "accepted-outcome" },
+        { "path": "verification/p1.35/reports/investigation-8.md", "pointer": "", "role": "accepted-report" }
+      ]
+    }
+  ],
+  "acceptedFollowUps": [
+    {
+      "id": "P1.37",
+      "title": "Site-symmetry verification",
+      "verificationStatus": "pass",
+      "scientificOutcome": "site-symmetry-inventory-verified",
+      "principalResult": "PASS verifies 9 sources, 33 asymmetric sites and 410 supplied operations with zero discrepancies. Beryl Al is the sole rounding-compatible classification; all other sites are confirmed, and all orbit sizes match deposited multiplicities.",
+      "replicationCompleted": false,
+      "notes": [
+        "P1.37 verifies orientation-free site point groups and stabilizer orders only; it does not assign Wyckoff positions, Cartesian directions, tensor properties or geometry-derived symmetry.",
+        "P1.37 does not alter Investigations 1–7 or the accepted Investigation 8 CONDITIONAL GO. The frozen Investigation 8 ledger retains stale gypsum and multiplicity metadata; the accepted P1.38 join and evidence hash remain unchanged."
+      ],
+      "evidence": [
+        { "path": "verification/p1.37/site-symmetry-verification.json", "pointer": "/comparison", "role": "accepted-verification" },
+        { "path": "verification/p1.37/site-symmetry-verification.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "P1.38",
+      "title": "Site symmetry versus distortion",
+      "verificationStatus": "pass",
+      "scientificOutcome": "conditional-descriptive-result",
+      "decision": "CONDITIONAL GO",
+      "principalResult": "PASS independently verifies the accepted Investigation 8 result: 21 of 33 asymmetric sites are eligible, 12 are excluded, and the four-site tetrahedral Si–O4 stratum is the only adequate primary comparison. Metric ordering is inconsistent and no monotonic symmetry–distortion relationship is established.",
+      "replicationCompleted": false,
+      "notes": [
+        "P1.38 is the accepted verification basis for Investigation 8 and strengthens computational reproducibility, not causal, statistical or universal interpretation."
+      ],
+      "evidence": [
+        { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/comparison", "role": "accepted-verification" },
+        { "path": "verification/p1.38/site-symmetry-distortion-verification.md", "pointer": "", "role": "accepted-report" }
+      ]
+    },
+    {
+      "id": "P1.39",
+      "title": "Beryl–grossular source-qualification gate",
+      "verificationStatus": "no-go",
+      "scientificOutcome": "not-evaluated",
+      "decision": "NO-GO",
+      "failureClass": "source-qualification-failure",
+      "principalResult": "No candidate pair establishes primary provenance, source independence and CIF-to-publication consistency for both minerals. The investigation stopped at source qualification; replication calculations and implementation were not started.",
+      "replicationCompleted": false,
+      "notes": [
+        "No replication was completed; replicated values and deviations from P1.34a are null.",
+        "This NO-GO reflects unavailable qualified evidence, not refutation or non-reproducibility of the accepted P1.34a contrast."
+      ],
+      "evidence": [
+        { "path": "verification/p1.39/source-qualification.json", "pointer": "/gateChecks", "role": "accepted-source-gate" },
+        { "path": "verification/p1.39/source-qualification.json", "pointer": "/replication", "role": "replication-status" },
+        { "path": "verification/p1.39/source-qualification.md", "pointer": "", "role": "accepted-report" }
+      ]
+    }
+  ],
+  "relatedReviewUnresolved": [
+    {
+      "id": "P1.25",
+      "title": "Deposited pyrite and gypsum geometry review",
+      "status": "review",
+      "summary": "Related diagnostic evidence remains under review and is not a registered portfolio PASS.",
+      "evidence": [
+        { "path": "verification/p1.25/deposited-geometry-verification.json", "pointer": "", "role": "related-review" },
+        { "path": "verification/p1.25/deposited-geometry-verification.md", "pointer": "", "role": "related-review" }
+      ]
+    },
+    {
+      "id": "P1.25a",
+      "title": "Gypsum symmetry diagnosis review",
+      "status": "review",
+      "summary": "Related diagnostic evidence remains under review and is not a registered portfolio PASS.",
+      "evidence": [
+        { "path": "verification/p1.25a/gypsum-symmetry-diagnosis.json", "pointer": "", "role": "related-review" },
+        { "path": "verification/p1.25a/gypsum-symmetry-diagnosis.md", "pointer": "", "role": "related-review" }
+      ]
+    },
+    {
+      "id": "P1.26",
+      "title": "Gypsum angle-15 diagnosis",
+      "status": "unresolved",
+      "summary": "The angle-15 question is closed as unresolved because authoritative precision-matching evidence is unavailable; it is not an additional registered investigation.",
+      "evidence": [
+        { "path": "verification/p1.26/gypsum-angle-15-diagnosis.json", "pointer": "/decision", "role": "related-unresolved" },
+        { "path": "verification/p1.26/gypsum-angle-15-diagnosis.md", "pointer": "", "role": "related-unresolved" }
+      ]
+    }
+  ],
+  "crossInvestigationFindings": [
+    {
+      "findingClass": "supported",
+      "statement": "Supported findings are bounded: Investigation 1 meets its operational rule but lacks an inspectable independent verifier; Investigation 4 supports λ and σ² but not Δ within four structures; Investigation 6 supports point-estimate ordering across one reference and two specimens from one study.",
+      "investigationIds": ["investigation-1", "investigation-4", "investigation-6"]
+    },
+    {
+      "findingClass": "descriptive-conditional",
+      "statement": "Investigations 3, 7 and 8 describe coordination, point-estimate contrasts or a conditional stratum result. They do not establish causation, statistical significance, uncertainty-aware ranking stability or general laws.",
+      "investigationIds": ["investigation-3", "investigation-7", "investigation-8"]
+    },
+    {
+      "findingClass": "disagreement-metric-dependent",
+      "statement": "Investigations 2 and 5 show that Δ, λ and σ² measure different geometric dimensions and can rank the same sites differently. The accepted work correctly avoids composite scores and forced agreement.",
+      "investigationIds": ["investigation-2", "investigation-5"]
+    },
+    {
+      "findingClass": "review-unresolved",
+      "statement": "P1.25 and P1.25a remain REVIEW, and P1.26 remains UNRESOLVED. These are related diagnostic records, not additional registered investigations, and they do not change the eight-investigation count.",
+      "investigationIds": ["P1.25", "P1.25a", "P1.26"]
+    },
+    {
+      "findingClass": "source-qualification-no-go",
+      "statement": "P1.39 is a source-qualification failure, not a completed replication. The accepted P1.34a contrast remains unchanged and unevaluated by P1.39.",
+      "investigationIds": ["P1.39"]
+    }
+  ],
+  "recurringLimitations": [
+    "Small and dependent samples: most investigations use one determination, one site or symmetry-generated copies that are not independent observations.",
+    "Source provenance and conditions: specimen origins, temperatures and pressures are missing or unreported in multiple records, and P1.39 could not qualify an independent beryl–grossular pair.",
+    "Missing uncertainties: coordinate e.s.d.s and refinement covariance are unavailable or unpropagated, so numerical tolerances cannot support significance or uncertainty-aware ranking claims.",
+    "Coordination coverage: existing distortion definitions support only a subset of environments, and Investigation 8 explicitly excludes 12 of 33 asymmetric sites.",
+    "Mineral-specific confounding: chemistry, topology, coordination, site symmetry, mineral identity and measurement conditions vary together, preventing causal attribution.",
+    "Computational verification is not scientific validation: PASS establishes reproducibility of registered checks, not experimental robustness, causality or universality."
+  ],
+  "nextResearchOpportunities": [
+    {
+      "rank": 1,
+      "title": "Independently recompute Investigation 1 from the frozen CIF bytes",
+      "evidenceReadiness": "high — frozen inputs, the accepted legacy result and the operational rule already exist",
+      "expectedValue": "high — closes the only legacy-unverified computational gap in the eight-investigation portfolio",
+      "rationale": "A standalone verifier can test whether the accepted beryl Si–O1/Si–O2 contrast is reproducible without treating the legacy transcription as verification.",
+      "prerequisites": [
+        "Use the existing frozen CIFs and accepted values only.",
+        "Do not broaden the registered question or add minerals."
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Audit the availability of coordinate uncertainties and refinement covariance",
+      "evidenceReadiness": "medium — metadata gaps are mapped, but covariance availability is not established",
+      "expectedValue": "high — determines whether uncertainty-aware ranking or significance claims are feasible",
+      "rationale": "Missing propagated uncertainty is the most pervasive limit on interpreting small metric differences and apparent replication.",
+      "prerequisites": [
+        "Inventory only primary-source uncertainty information for already registered structures.",
+        "Report unavailable covariance explicitly rather than substituting numerical tolerances."
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Qualify independent study-level forsterite determinations",
+      "evidenceReadiness": "medium-low — P1.32 provides a fixed ordering but no independent study replication",
+      "expectedValue": "high — tests whether the Mg1/Mg2 ordering persists beyond one replication study",
+      "rationale": "PFO and RFO are specimens from one study, so study-level independence remains the central unresolved replication limit.",
+      "prerequisites": [
+        "Require provenance-bearing determinations independent of Hanafi et al. (2024).",
+        "Hold cation, coordination and site correspondence fixed before comparing rankings."
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Revisit beryl–grossular source qualification only if new primary evidence becomes available",
+      "evidenceReadiness": "low — P1.39 exhausted the registered candidate set without a qualified pair",
+      "expectedValue": "high — a qualified independent pair would enable the pre-registered P1.34a replication",
+      "rationale": "The accepted contrast remains descriptive, but P1.39 showed that available candidates cannot support independent replication.",
+      "prerequisites": [
+        "Do not repeat the failed P1.39 source searches.",
+        "Proceed only with new primary evidence that resolves provenance, independence and CIF-to-publication consistency for both minerals."
+      ]
+    }
+  ],
+  "interpretationBoundary": "The accepted evidence supports a set of bounded computational and descriptive findings. It does not support universal distortion laws, causal mechanisms, statistical significance, uncertainty-aware ranking stability or population-level generalization. Independent implementations verify numerical reproducibility; scientific validation would require qualified independent determinations, appropriate uncertainty propagation and pre-registered tests beyond the closed investigations."
+}

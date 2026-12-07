@@ -1,0 +1,30 @@
+# Deliberately inconsistent: quartz cell/contents (Si3O6) but Z declared 4.
+# Z x SiO2 = Si4O8 != cell contents Si3O6 -> must be rejected.
+data_z_mismatch
+_chemical_formula_sum 'O2 Si'
+_space_group_IT_number 154
+_symmetry_space_group_name_H-M 'P 32 2 1'
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+_cell_length_a 4.916
+_cell_length_b 4.916
+_cell_length_c 5.4054
+_cell_formula_units_Z 4
+_cell_volume 113.131
+_exptl_crystal_density_diffrn 2.646
+loop_
+_space_group_symop_operation_xyz
+x,y,z
+y,x,2/3-z
+-y,x-y,2/3+z
+-x,-x+y,1/3-z
+-x+y,-x,1/3+z
+x-y,-y,-z
+loop_
+_atom_site_label
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+Si 0.46970 0.00000 0.00000
+O 0.41350 0.26690 0.11910

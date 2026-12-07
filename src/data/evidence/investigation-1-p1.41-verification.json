@@ -1,0 +1,98 @@
+{
+  "format": "mineralverse-subsequent-verification-record",
+  "recordVersion": 1,
+  "schemaVersion": "1.0.0",
+  "investigationId": "investigation-1",
+  "historicalStatus": "legacy-unverified",
+  "verificationEvent": "P1.41",
+  "status": "pass",
+  "method": {
+    "type": "independent-reconstruction-from-frozen-cif",
+    "implementation": "Standalone P1.41 CIF parser and periodic Si–O enumerator; no production Investigation 1 calculation imports.",
+    "productionCalculationImported": false,
+    "periodicImageSearch": "One core Si site with periodic images enumerated over shifts -1, 0, +1 on each axis."
+  },
+  "frozenEvidence": {
+    "sourceCif": {
+      "path": "src/data/beryl.cif",
+      "sha256": "e8b34d7d7f39c09bf232ecc1cfdd80b7f7ab1dcf1759ebb62b30a1f72ad75e2c",
+      "byteLength": 2561
+    },
+    "evidenceManifest": {
+      "path": "src/data/evidence/investigation-1.json",
+      "sha256": "8169c578ce4103347e56b2719e18a75fdac3fa57aff8fe9cd8aaae69076375c2",
+      "byteLength": 36704
+    },
+    "legacySnapshot": {
+      "path": "verification/p1.35/legacy-investigation-1.snapshot.json",
+      "sha256": "25bb3e9243cfa77a100ddb6c7b8b2670e88b10fcec18b7d6f3cbfcfdf2828666",
+      "byteLength": 9660
+    }
+  },
+  "result": {
+    "o1MeanAngstrom": 1.5947002669367012,
+    "o2MeanAngstrom": 1.6188189773016126,
+    "registeredDeltaAngstrom": 0.024118710364911422,
+    "thresholdAngstrom": 0.01,
+    "registeredQuantity": "mean(Si–O2) − mean(Si–O1)",
+    "outcome": "consistent"
+  },
+  "artifacts": [
+    {
+      "path": "verification/p1.41/report.json",
+      "bundlePath": "evidence/accepted/p1.41/report.json",
+      "sha256": "a946c8bc305a10e8d508fe0e6169ab10729e581b08a48c7f28000d634eda30ec",
+      "byteLength": 8093,
+      "role": "authoritative-machine-readable-verification-report"
+    },
+    {
+      "path": "verification/p1.41/report.md",
+      "bundlePath": "evidence/accepted/p1.41/report.md",
+      "sha256": "f7df4af0ddb5e7eaf884f9a48d6f77fb712b5b40c36bea9e7ed1a01e1d6a1730",
+      "byteLength": 4039,
+      "role": "authoritative-human-readable-verification-report"
+    },
+    {
+      "path": "verification/p1.41/independent-beryl.mjs",
+      "bundlePath": "evidence/accepted/p1.41/independent-beryl.mjs",
+      "sha256": "f2ac403df960dc4fac3911c9bb8084ab1301e404622728124bda5fb8641a32bc",
+      "byteLength": 33993,
+      "role": "standalone-independent-verifier"
+    },
+    {
+      "path": "verification/p1.41/independent-beryl.test.mjs",
+      "bundlePath": "evidence/accepted/p1.41/independent-beryl.test.mjs",
+      "sha256": "22a4083c6ef8a7524ea8dffe4acdbf60dad9d8f543e4ff3e8d244ea7d105dd38",
+      "byteLength": 9739,
+      "role": "standalone-verifier-tests"
+    },
+    {
+      "path": "verification/p1.41/render-report.mjs",
+      "bundlePath": "evidence/accepted/p1.41/render-report.mjs",
+      "sha256": "7df07d36528ee23d0f2b528d2de402bade4ec20ad2bb9b6c6dae25bb41dd049d",
+      "byteLength": 868,
+      "role": "deterministic-report-generator"
+    }
+  ],
+  "tests": {
+    "command": "npm run verify:p1.41",
+    "status": "pass",
+    "testCount": 11,
+    "reportArtifactsByteExact": true
+  },
+  "limitations": [
+    "This is a subsequent computational verification record; it does not modify the frozen Investigation 1 manifest or retroactively change the original investigation.",
+    "It is not experimental replication, statistical significance testing or causal validation.",
+    "This verifies one beryl determination and does not establish universality.",
+    "Symmetry-equivalent oxygen copies are not independent observations.",
+    "The CIF supplies no coordinate covariance or estimated standard deviations for propagation; the 0.010 Å threshold is operational, not scientific uncertainty.",
+    "The registered decision quantity is O2 − O1; the separately requested O1 − O2 value has the opposite sign.",
+    "Periodic images are searched only over shifts -1, 0, +1, which is sufficient for the frozen beryl cell and cutoff but is not a general guarantee for arbitrary skewed cells.",
+    "No replication or reinterpretation of Investigations 2–8 was performed."
+  ],
+  "timestampPolicy": {
+    "generatedAt": null,
+    "policy": "no-current-time",
+    "archiveMtime": "1980-01-01T00:00:00Z"
+  }
+}

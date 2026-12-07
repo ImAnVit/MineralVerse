@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mineralverse.local/schema/subsequent-verification-1.0.0.json",
+  "title": "MineralVerse Subsequent Investigation Verification Record",
+  "description": "Additive timestamp-free record for independent verification after a frozen investigation manifest was accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "recordVersion",
+    "schemaVersion",
+    "investigationId",
+    "historicalStatus",
+    "verificationEvent",
+    "status",
+    "method",
+    "frozenEvidence",
+    "result",
+    "artifacts",
+    "tests",
+    "limitations",
+    "timestampPolicy"
+  ],
+  "properties": {
+    "format": { "const": "mineralverse-subsequent-verification-record" },
+    "recordVersion": { "const": 1 },
+    "schemaVersion": { "const": "1.0.0" },
+    "investigationId": { "const": "investigation-1" },
+    "historicalStatus": { "const": "legacy-unverified" },
+    "verificationEvent": { "const": "P1.41" },
+    "status": { "const": "pass" },
+    "method": { "$ref": "#/definitions/Method" },
+    "frozenEvidence": { "$ref": "#/definitions/FrozenEvidence" },
+    "result": { "$ref": "#/definitions/Result" },
+    "artifacts": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/definitions/Artifact" }
+    },
+    "tests": { "$ref": "#/definitions/Tests" },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "timestampPolicy": { "$ref": "#/definitions/TimestampPolicy" }
+  },
+  "definitions": {
+    "Sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "RepositoryPath": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+" },
+    "EvidenceFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byteLength"],
+      "properties": {
+        "path": { "$ref": "#/definitions/RepositoryPath" },
+        "sha256": { "$ref": "#/definitions/Sha256" },
+        "byteLength": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "Method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "implementation", "productionCalculationImported", "periodicImageSearch"],
+      "properties": {
+        "type": { "const": "independent-reconstruction-from-frozen-cif" },
+        "implementation": { "type": "string", "minLength": 1 },
+        "productionCalculationImported": { "const": false },
+        "periodicImageSearch": { "type": "string", "minLength": 1 }
+      }
+    },
+    "FrozenEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceCif", "evidenceManifest", "legacySnapshot"],
+      "properties": {
+        "sourceCif": { "$ref": "#/definitions/EvidenceFile" },
+        "evidenceManifest": { "$ref": "#/definitions/EvidenceFile" },
+        "legacySnapshot": { "$ref": "#/definitions/EvidenceFile" }
+      }
+    },
+    "Result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["o1MeanAngstrom", "o2MeanAngstrom", "registeredDeltaAngstrom", "thresholdAngstrom", "registeredQuantity", "outcome"],
+      "properties": {
+        "o1MeanAngstrom": { "type": "number" },
+        "o2MeanAngstrom": { "type": "number" },
+        "registeredDeltaAngstrom": { "type": "number" },
+        "thresholdAngstrom": { "const": 0.01 },
+        "registeredQuantity": { "const": "mean(Si–O2) − mean(Si–O1)" },
+        "outcome": { "const": "consistent" }
+      }
+    },
+    "Artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bundlePath", "sha256", "byteLength", "role"],
+      "properties": {
+        "path": { "$ref": "#/definitions/RepositoryPath" },
+        "bundlePath": { "$ref": "#/definitions/RepositoryPath" },
+        "sha256": { "$ref": "#/definitions/Sha256" },
+        "byteLength": { "type": "integer", "minimum": 1 },
+        "role": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "status", "testCount", "reportArtifactsByteExact"],
+      "properties": {
+        "command": { "const": "npm run verify:p1.41" },
+        "status": { "const": "pass" },
+        "testCount": { "const": 11 },
+        "reportArtifactsByteExact": { "const": true }
+      }
+    },
+    "TimestampPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedAt", "policy", "archiveMtime"],
+      "properties": {
+        "generatedAt": { "const": null },
+        "policy": { "const": "no-current-time" },
+        "archiveMtime": { "const": "1980-01-01T00:00:00Z" }
+      }
+    }
+  }
+}

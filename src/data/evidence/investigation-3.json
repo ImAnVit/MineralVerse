@@ -1,0 +1,846 @@
+{
+  "format": "mineralverse-investigation-manifest",
+  "manifestVersion": 1,
+  "schemaVersion": "1.0.0",
+  "investigation": {
+    "id": "investigation-3",
+    "ordinal": 3,
+    "title": "Mg–O coordination in forsterite",
+    "milestone": "P1.23",
+    "milestoneReference": "P1.23 Forsterite Mg coordination comparison in src/lib/forsteriteMgCoordination.ts, accepted by the P1.24 independent verifier",
+    "legacy": false
+  },
+  "question": {
+    "text": "How do the local Mg–O coordination environments of Mg1 and Mg2 differ in forsterite, and how do the observed differences relate to the contrasting distortion metrics reported in Investigation 2?",
+    "scope": "The bundled Smyth & Hazen (1973) synthetic forsterite determination only: src/data/forsterite.cif, COD 9000319, AMCSD 0000328, Pbnm (#62), at 298.15 K. Only Mg1 and Mg2 are compared. The investigation reports oxygen coordination, individual Mg–O distances, mean/min/max/range and octahedral cis-angle count/min/max/span, then relates these descriptions to the existing Investigation 2 metrics. Imported records, other determinations and other minerals are excluded.",
+    "hypothesis": null,
+    "hypothesisStatus": "descriptive-question",
+    "decisionRule": "Evaluate only when both required sites pass the shared source, bond and coordination gates. Describe bond-length and angle differences without treating a mean, range or span as a distortion measure. Reuse, rather than newly calculate or redefine, Investigation 2's Δ, λ and σ² values and directions. Do not infer causation, significance, a composite score or a universal ranking.",
+    "evidence": [
+      {
+        "path": "verification/p1.24/forsterite-verification.json",
+        "pointer": "/mineralverse/sites"
+      },
+      {
+        "path": "verification/p1.24/forsterite-verification.json",
+        "pointer": "/mineralverse/p123DistortionComparisons"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "forsterite",
+      "mineral": "Forsterite",
+      "formula": "Mg2SiO4",
+      "identifiers": [
+        "COD 9000319",
+        "AMCSD 0000328"
+      ],
+      "path": "src/data/forsterite.cif",
+      "bundlePath": "sources/forsterite.cif",
+      "sha256": "550b8c89c617267d39e7cb6a07fe6f55cd2343453c1c45ec77738bf6fd25d9cd",
+      "byteLength": 2490,
+      "role": "Registered synthetic forsterite structure; the SHA-256 and byte length were computed from the actual bundled CIF bytes and match the accepted P1.24 artifact."
+    }
+  ],
+  "sample": {
+    "mineralIds": [
+      "forsterite"
+    ],
+    "structureIds": [
+      "forsterite"
+    ],
+    "sites": [
+      {
+        "sourceId": "forsterite",
+        "label": "Mg1",
+        "siteIndex": 0,
+        "multiplicity": 4,
+        "coordination": 6
+      },
+      {
+        "sourceId": "forsterite",
+        "label": "Mg2",
+        "siteIndex": 1,
+        "multiplicity": 4,
+        "coordination": 6
+      }
+    ],
+    "observationUnit": {
+      "definition": "One crystallographic asymmetric-unit Mg site with its six bonded oxygen ligands and twelve cis O–Mg–O angles; two such sites are registered.",
+      "count": 2,
+      "symmetryCopiesAreIndependent": false,
+      "specimenIndependence": "One structure and one synthetic determination supply both sites. Symmetry copies are not independent observations or independent specimens."
+    }
+  },
+  "specimens": [
+    {
+      "sourceId": "forsterite",
+      "relationship": "single determination",
+      "independence": "single-specimen",
+      "detail": "The two Mg sites are inequivalent positions within the same COD 9000319 determination, not replicate specimens. No second physical specimen is registered."
+    }
+  ],
+  "conditions": [
+    {
+      "sourceId": "forsterite",
+      "field": "temperature",
+      "value": "298.15 K",
+      "status": "reported",
+      "detail": "The CIF reports _diffrn_ambient_temperature 298.15; the accepted P1.24 artifact describes the same determination as 25 °C."
+    },
+    {
+      "sourceId": "forsterite",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The CIF has no _diffrn_ambient_pressure tag and the accepted P1.24 artifact records no pressure. No pressure is inferred."
+    }
+  ],
+  "methods": [
+    {
+      "id": "forsterite-mg-coordination",
+      "name": "Deposited-coordinate paired Mg–O coordination comparison",
+      "version": "P1.23 production comparison with unchanged P1.19 geometry; accepted P1.24 verifier",
+      "definition": "Expand the CIF symmetry operations, remove duplicate positions, and build Mg–O coordination shells in a 1×1×1 core plus one boundary shell. For each supported CN 6 octahedron, retain the six oxygen ligand distances and calculate their mean, minimum, maximum and range (maximum − minimum). Infer opposite vertices from the unique convex-hull topology, exclude three trans pairs, and retain twelve cis O–Mg–O angles; calculate angle minimum, maximum and span (maximum − minimum). Report individual bonds in ascending length with ligand-label tie-breaking. Relate these descriptions to Investigation 2 without redefining distortion. The Δ, λ and σ² values, Mg2 − Mg1 differences and directions in this manifest are reused from the accepted P1.22/P1.23 outputs, not newly calculated for Investigation 3; l₀ is likewise the accepted P1.19 same-volume reference. This manifest transcribes accepted values and does not recalculate them.",
+      "implementationRefs": [
+        {
+          "path": "src/lib/forsteriteMgCoordination.ts",
+          "role": "P1.23 production coordination ranges, angle statistics and reuse of Investigation 2 comparisons"
+        },
+        {
+          "path": "src/lib/forsteriteMgDistortion.ts",
+          "role": "Existing Investigation 2 metric definitions and comparisons reused without recalculation"
+        },
+        {
+          "path": "src/lib/polyhedral.ts",
+          "role": "Unchanged P1.19 octahedral topology, angles and Δ, λ, σ² definitions"
+        },
+        {
+          "path": "src/lib/environment.ts",
+          "role": "Shared production coordination-shell and bond gates"
+        },
+        {
+          "path": "src/data/library.ts",
+          "role": "Registered bundled forsterite record and frozen source identity"
+        },
+        {
+          "path": "verification/p1.24/compare-forsterite.mjs",
+          "role": "Accepted P1.24 production-to-independent comparator reused by both manifests"
+        },
+        {
+          "path": "verification/p1.24/independent-forsterite.mjs",
+          "role": "Accepted independent CIF reader and geometry implementation reused by both manifests"
+        }
+      ],
+      "gates": [
+        "Shared source-identity gate: COD 9000319, AMCSD 0000328, CIF SHA-256 550b8c89c617267d39e7cb6a07fe6f55cd2343453c1c45ec77738bf6fd25d9cd and 2490 bytes must match exactly.",
+        "Shared bond gate: use covalent radii Mg = 1.41 Å and O = 0.66 Å with tolerance 1.25, so 0.4 Å ≤ d(Mg–O) ≤ 2.5875 Å; use orthogonal minimum-image fractional wrapping and a 1×1×1 core plus one boundary shell.",
+        "Shared coordination gate: both Mg1 and Mg2 must be present, each with exactly six oxygen ligands, coordination number 6 and a unique supported octahedral topology. If either required site fails, the whole comparison is not evaluable and no partial bond-length or angle values are reported.",
+        "Shared angle gate: infer opposite vertices from shared convex-hull faces, never from angle proximity; exclude the three trans pairs and require the remaining twelve cis O–Mg–O angles.",
+        "Reuse gate: Investigation 2's Baur Δ, quadratic elongation λ and angle variance σ² must remain unchanged, with the same Mg2 − Mg1 differences and directions; P1.23 adds no distortion metric and forms no composite score."
+      ],
+      "tolerances": [
+        {
+          "quantity": "source and site identity, including labels, ligand identities, multiplicities, coordination and cis-angle counts",
+          "value": 0,
+          "unit": "1",
+          "purpose": "reproducibility",
+          "scientificUncertainty": false
+        },
+        {
+          "quantity": "Mg–O bond lengths",
+          "value": 1e-9,
+          "unit": "Å",
+          "purpose": "reproducibility",
+          "scientificUncertainty": false
+        },
+        {
+          "quantity": "coordination bond-length statistics (mean, min, max and range)",
+          "value": 1e-9,
+          "unit": "Å",
+          "purpose": "reproducibility",
+          "scientificUncertainty": false
+        },
+        {
+          "quantity": "same-volume regular-octahedron reference distance l₀",
+          "value": 1e-9,
+          "unit": "Å",
+          "purpose": "reproducibility",
+          "scientificUncertainty": false
+        },
+        {
+          "quantity": "cis O–Mg–O angles and angle statistics (min, max and span)",
+          "value": 1e-8,
+          "unit": "°",
+          "purpose": "reproducibility",
+          "scientificUncertainty": false
+        },
+        {
+          "quantity": "Baur distortion Δ",
+          "value": 1e-8,
+          "unit": "%",
+          "purpose": "reproducibility",
+          "scientificUncertainty": false
+        },
+        {
+          "quantity": "quadratic elongation λ",
+          "value": 1e-10,
+          "unit": "dimensionless",
+          "purpose": "reproducibility",
+          "scientificUncertainty": false
+        },
+        {
+          "quantity": "angle variance σ²",
+          "value": 1e-8,
+          "unit": "°²",
+          "purpose": "reproducibility",
+          "scientificUncertainty": false
+        }
+      ]
+    }
+  ],
+  "results": {
+    "scientificOutcome": "coordination-differences-described",
+    "outcomeEvidence": {
+      "path": "verification/p1.24/forsterite-verification.json",
+      "pointer": "/mineralverse/sites"
+    },
+    "summary": "Both Mg sites are six-coordinate with six oxygen ligands and twelve cis angles. Mg2 has the longer mean Mg–O distance (2.132672924742429 Å versus 2.094873866581986 Å), the wider bond-length range (0.16315244745730695 Å versus 0.0635903268368514 Å) and the wider cis-angle span (38.26276657056583° versus 30.32200915630139°). These are descriptive geometric differences, not distortion measures. Investigation 2's metrics are reused rather than newly calculated: Δ is larger at Mg2, while λ and σ² are larger at Mg1; thus Mg2's wider absolute bond-length and angular ranges do not imply larger values for every distortion definition, and no causal or composite interpretation is made.",
+    "observations": [
+      {
+        "id": "mg1-coordination",
+        "group": "coordination-gate",
+        "subject": "forsterite Mg1",
+        "quantity": "coordination number",
+        "value": 6,
+        "unit": "1",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/coordination"
+        }
+      },
+      {
+        "id": "mg2-coordination",
+        "group": "coordination-gate",
+        "subject": "forsterite Mg2",
+        "quantity": "coordination number",
+        "value": 6,
+        "unit": "1",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/coordination"
+        }
+      },
+      {
+        "id": "mg1-oxygen-ligand-count",
+        "group": "coordination-gate",
+        "subject": "forsterite Mg1",
+        "quantity": "bonded oxygen ligand count",
+        "value": 6,
+        "unit": "1",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/ligandCounts/0/count"
+        }
+      },
+      {
+        "id": "mg2-oxygen-ligand-count",
+        "group": "coordination-gate",
+        "subject": "forsterite Mg2",
+        "quantity": "bonded oxygen ligand count",
+        "value": 6,
+        "unit": "1",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/ligandCounts/0/count"
+        }
+      },
+      {
+        "id": "mg1-bond-1",
+        "group": "individual-bond",
+        "subject": "forsterite Mg1–O2",
+        "quantity": "Mg–O bond length[1]",
+        "value": 2.0682591823597063,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/bonds/0/length"
+        }
+      },
+      {
+        "id": "mg1-bond-2",
+        "group": "individual-bond",
+        "subject": "forsterite Mg1–O2",
+        "quantity": "Mg–O bond length[2]",
+        "value": 2.0682591823597063,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/bonds/1/length"
+        }
+      },
+      {
+        "id": "mg1-bond-3",
+        "group": "individual-bond",
+        "subject": "forsterite Mg1–O1",
+        "quantity": "Mg–O bond length[3]",
+        "value": 2.084512908189693,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/bonds/2/length"
+        }
+      },
+      {
+        "id": "mg1-bond-4",
+        "group": "individual-bond",
+        "subject": "forsterite Mg1–O1",
+        "quantity": "Mg–O bond length[4]",
+        "value": 2.084512908189693,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/bonds/3/length"
+        }
+      },
+      {
+        "id": "mg1-bond-5",
+        "group": "individual-bond",
+        "subject": "forsterite Mg1–O3",
+        "quantity": "Mg–O bond length[5]",
+        "value": 2.1318495091965572,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/bonds/4/length"
+        }
+      },
+      {
+        "id": "mg1-bond-6",
+        "group": "individual-bond",
+        "subject": "forsterite Mg1–O3",
+        "quantity": "Mg–O bond length[6]",
+        "value": 2.1318495091965577,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/bonds/5/length"
+        }
+      },
+      {
+        "id": "mg2-bond-1",
+        "group": "individual-bond",
+        "subject": "forsterite Mg2–O2",
+        "quantity": "Mg–O bond length[1]",
+        "value": 2.0512088607696684,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/bonds/0/length"
+        }
+      },
+      {
+        "id": "mg2-bond-2",
+        "group": "individual-bond",
+        "subject": "forsterite Mg2–O3",
+        "quantity": "Mg–O bond length[2]",
+        "value": 2.0670147678083484,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/bonds/1/length"
+        }
+      },
+      {
+        "id": "mg2-bond-3",
+        "group": "individual-bond",
+        "subject": "forsterite Mg2–O3",
+        "quantity": "Mg–O bond length[3]",
+        "value": 2.0670147678083484,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/bonds/2/length"
+        }
+      },
+      {
+        "id": "mg2-bond-4",
+        "group": "individual-bond",
+        "subject": "forsterite Mg2–O1",
+        "quantity": "Mg–O bond length[4]",
+        "value": 2.1820765356142595,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/bonds/3/length"
+        }
+      },
+      {
+        "id": "mg2-bond-5",
+        "group": "individual-bond",
+        "subject": "forsterite Mg2–O3",
+        "quantity": "Mg–O bond length[5]",
+        "value": 2.2143613082269753,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/bonds/4/length"
+        }
+      },
+      {
+        "id": "mg2-bond-6",
+        "group": "individual-bond",
+        "subject": "forsterite Mg2–O3",
+        "quantity": "Mg–O bond length[6]",
+        "value": 2.2143613082269753,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/bonds/5/length"
+        }
+      },
+      {
+        "id": "mg1-mean-bond-length",
+        "group": "bond-length-statistic",
+        "subject": "forsterite Mg1",
+        "quantity": "mean Mg–O bond length l̄",
+        "value": 2.094873866581986,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/mean"
+        }
+      },
+      {
+        "id": "mg2-mean-bond-length",
+        "group": "bond-length-statistic",
+        "subject": "forsterite Mg2",
+        "quantity": "mean Mg–O bond length l̄",
+        "value": 2.132672924742429,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/mean"
+        }
+      },
+      {
+        "id": "mg1-min-bond-length",
+        "group": "bond-length-statistic",
+        "subject": "forsterite Mg1",
+        "quantity": "minimum Mg–O bond length",
+        "value": 2.0682591823597063,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/min"
+        }
+      },
+      {
+        "id": "mg2-min-bond-length",
+        "group": "bond-length-statistic",
+        "subject": "forsterite Mg2",
+        "quantity": "minimum Mg–O bond length",
+        "value": 2.0512088607696684,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/min"
+        }
+      },
+      {
+        "id": "mg1-max-bond-length",
+        "group": "bond-length-statistic",
+        "subject": "forsterite Mg1",
+        "quantity": "maximum Mg–O bond length",
+        "value": 2.1318495091965577,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/max"
+        }
+      },
+      {
+        "id": "mg2-max-bond-length",
+        "group": "bond-length-statistic",
+        "subject": "forsterite Mg2",
+        "quantity": "maximum Mg–O bond length",
+        "value": 2.2143613082269753,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/max"
+        }
+      },
+      {
+        "id": "mg1-bond-length-range",
+        "group": "bond-length-statistic",
+        "subject": "forsterite Mg1",
+        "quantity": "Mg–O bond-length range (max − min)",
+        "value": 0.0635903268368514,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/range"
+        }
+      },
+      {
+        "id": "mg2-bond-length-range",
+        "group": "bond-length-statistic",
+        "subject": "forsterite Mg2",
+        "quantity": "Mg–O bond-length range (max − min)",
+        "value": 0.16315244745730695,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/range"
+        }
+      },
+      {
+        "id": "mg1-cis-angle-count",
+        "group": "angle-statistic",
+        "subject": "forsterite Mg1",
+        "quantity": "cis O–Mg–O angle count",
+        "value": 12,
+        "unit": "1",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/angleCount"
+        }
+      },
+      {
+        "id": "mg2-cis-angle-count",
+        "group": "angle-statistic",
+        "subject": "forsterite Mg2",
+        "quantity": "cis O–Mg–O angle count",
+        "value": 12,
+        "unit": "1",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/angleCount"
+        }
+      },
+      {
+        "id": "mg1-min-cis-angle",
+        "group": "angle-statistic",
+        "subject": "forsterite Mg1",
+        "quantity": "minimum cis O–Mg–O angle",
+        "value": 74.8389954218493,
+        "unit": "°",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/angleMin"
+        }
+      },
+      {
+        "id": "mg2-min-cis-angle",
+        "group": "angle-statistic",
+        "subject": "forsterite Mg2",
+        "quantity": "minimum cis O–Mg–O angle",
+        "value": 71.7119748163864,
+        "unit": "°",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/angleMin"
+        }
+      },
+      {
+        "id": "mg1-max-cis-angle",
+        "group": "angle-statistic",
+        "subject": "forsterite Mg1",
+        "quantity": "maximum cis O–Mg–O angle",
+        "value": 105.1610045781507,
+        "unit": "°",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/angleMax"
+        }
+      },
+      {
+        "id": "mg2-max-cis-angle",
+        "group": "angle-statistic",
+        "subject": "forsterite Mg2",
+        "quantity": "maximum cis O–Mg–O angle",
+        "value": 109.97474138695223,
+        "unit": "°",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/angleMax"
+        }
+      },
+      {
+        "id": "mg1-cis-angle-span",
+        "group": "angle-statistic",
+        "subject": "forsterite Mg1",
+        "quantity": "cis O–Mg–O angle span (max − min)",
+        "value": 30.32200915630139,
+        "unit": "°",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg1/observed123/angleSpan"
+        }
+      },
+      {
+        "id": "mg2-cis-angle-span",
+        "group": "angle-statistic",
+        "subject": "forsterite Mg2",
+        "quantity": "cis O–Mg–O angle span (max − min)",
+        "value": 38.26276657056583,
+        "unit": "°",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/internal/Mg2/observed123/angleSpan"
+        }
+      },
+      {
+        "id": "mg1-reference-distance",
+        "group": "reused-coordination-context",
+        "subject": "forsterite Mg1",
+        "quantity": "same-volume regular-octahedron reference distance l₀",
+        "value": 2.0671367026777263,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/sites/Mg1/referenceDistance"
+        }
+      },
+      {
+        "id": "mg2-reference-distance",
+        "group": "reused-coordination-context",
+        "subject": "forsterite Mg2",
+        "quantity": "same-volume regular-octahedron reference distance l₀",
+        "value": 2.106360995291943,
+        "unit": "Å",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/sites/Mg2/referenceDistance"
+        }
+      },
+      {
+        "id": "mg1-reused-baur-distortion",
+        "group": "reused-investigation-2-metric",
+        "subject": "forsterite Mg1",
+        "quantity": "Baur distortion Δ (reused, not newly calculated)",
+        "value": 1.1767022732463877,
+        "unit": "%",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/0/mg1"
+        }
+      },
+      {
+        "id": "mg2-reused-baur-distortion",
+        "group": "reused-investigation-2-metric",
+        "subject": "forsterite Mg2",
+        "quantity": "Baur distortion Δ (reused, not newly calculated)",
+        "value": 3.3257229362635123,
+        "unit": "%",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/0/mg2"
+        }
+      },
+      {
+        "id": "mg1-reused-quadratic-elongation",
+        "group": "reused-investigation-2-metric",
+        "subject": "forsterite Mg1",
+        "quantity": "quadratic elongation λ (reused, not newly calculated)",
+        "value": 1.027186643321888,
+        "unit": "",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/1/mg1"
+        }
+      },
+      {
+        "id": "mg2-reused-quadratic-elongation",
+        "group": "reused-investigation-2-metric",
+        "subject": "forsterite Mg2",
+        "quantity": "quadratic elongation λ (reused, not newly calculated)",
+        "value": 1.026305554060587,
+        "unit": "",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/1/mg2"
+        }
+      },
+      {
+        "id": "mg1-reused-angle-variance",
+        "group": "reused-investigation-2-metric",
+        "subject": "forsterite Mg1",
+        "quantity": "angle variance σ² (reused, not newly calculated)",
+        "value": 96.30492413922353,
+        "unit": "°²",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/2/mg1"
+        }
+      },
+      {
+        "id": "mg2-reused-angle-variance",
+        "group": "reused-investigation-2-metric",
+        "subject": "forsterite Mg2",
+        "quantity": "angle variance σ² (reused, not newly calculated)",
+        "value": 90.57170916567343,
+        "unit": "°²",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/2/mg2"
+        }
+      },
+      {
+        "id": "reused-baur-distortion-difference",
+        "group": "reused-investigation-2-comparison",
+        "subject": "forsterite Mg2 − Mg1",
+        "quantity": "Baur distortion Δ difference (reused, not newly calculated)",
+        "value": 2.149020663017125,
+        "unit": "%",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/0/difference"
+        }
+      },
+      {
+        "id": "reused-quadratic-elongation-difference",
+        "group": "reused-investigation-2-comparison",
+        "subject": "forsterite Mg2 − Mg1",
+        "quantity": "quadratic elongation λ difference (reused, not newly calculated)",
+        "value": -0.0008810892613009269,
+        "unit": "",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/1/difference"
+        }
+      },
+      {
+        "id": "reused-angle-variance-difference",
+        "group": "reused-investigation-2-comparison",
+        "subject": "forsterite Mg2 − Mg1",
+        "quantity": "angle variance σ² difference (reused, not newly calculated)",
+        "value": -5.733214973550105,
+        "unit": "°²",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/2/difference"
+        }
+      },
+      {
+        "id": "reused-baur-distortion-direction",
+        "group": "reused-investigation-2-comparison",
+        "subject": "forsterite Mg1 versus Mg2",
+        "quantity": "site with larger Baur distortion Δ (reused, not newly calculated)",
+        "value": "Mg2",
+        "unit": "",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/0/moreDistorted"
+        }
+      },
+      {
+        "id": "reused-quadratic-elongation-direction",
+        "group": "reused-investigation-2-comparison",
+        "subject": "forsterite Mg1 versus Mg2",
+        "quantity": "site with larger quadratic elongation λ (reused, not newly calculated)",
+        "value": "Mg1",
+        "unit": "",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/1/moreDistorted"
+        }
+      },
+      {
+        "id": "reused-angle-variance-direction",
+        "group": "reused-investigation-2-comparison",
+        "subject": "forsterite Mg1 versus Mg2",
+        "quantity": "site with larger angle variance σ² (reused, not newly calculated)",
+        "value": "Mg1",
+        "unit": "",
+        "evidence": {
+          "path": "verification/p1.24/forsterite-verification.json",
+          "pointer": "/mineralverse/p123DistortionComparisons/2/moreDistorted"
+        }
+      }
+    ]
+  },
+  "verification": {
+    "status": "pass",
+    "independentImplementation": true,
+    "artifacts": [
+      {
+        "path": "verification/p1.24/forsterite-verification.json",
+        "sha256": "42955285555264525999ebb6821fbc3be972eb101614b25407d17c85876cee6e",
+        "kind": "accepted-verifier-json",
+        "role": "Accepted P1.24 independent comparison reused unchanged for Investigation 3; records pass, zero discrepancies, exact source identity, all accepted production metrics and exact P1.22/P1.23 distortion-comparison equality."
+      },
+      {
+        "path": "verification/p1.24/forsterite-verification.md",
+        "sha256": "1a3139ebc252ab7f3bda756302ccc301f3685b1745b1a110b9732760ca3e329f",
+        "kind": "accepted-verifier-markdown",
+        "role": "Human-readable accepted P1.24 report reused unchanged for Investigation 3."
+      }
+    ],
+    "notes": [
+      "Investigation 3 reuses the same accepted P1.24 verifier as Investigation 2: verification/p1.24/compare-forsterite.mjs with verification/p1.24/independent-forsterite.mjs. No new verifier or new metric calculation was created for P1.35.",
+      "The accepted command npm run verify:p1.24 reports pass with an empty discrepancies array. The independent implementation reads CIF bytes directly and imports no MineralVerse geometry, coordination, polyhedral or investigation module; the comparator loads production modules through Vite SSR.",
+      "P1.24 checks source and site identity, six oxygen ligands per Mg site, CN 6, twelve cis angles, every Mg–O bond length, mean/min/max/range, angle extrema/span, Δ, λ, σ², l₀, metric directions and exact P1.19/P1.22/P1.23 consistency.",
+      "Investigation 3's Baur Δ, quadratic elongation λ and angle variance σ² values, Mg2 − Mg1 differences and directions are reused from Investigation 2 rather than newly calculated or redefined. The accepted artifact records exact equality between P1.22 and P1.23 distortion comparisons.",
+      "The manifest preserves full-precision accepted MineralVerse values and their units. Independent and production values may differ only in final floating-point digits within the registered reproducibility tolerances.",
+      "Pass means numerical reproducibility for this frozen source and implementation, not scientific uncertainty, statistical significance, causal evidence or independent-specimen replication."
+    ],
+    "gaps": []
+  },
+  "conclusion": {
+    "text": "In the bundled synthetic forsterite determination, Mg1 and Mg2 are both oxygen-coordinated CN 6 octahedra with twelve cis angles, but Mg2 has the longer mean Mg–O distance, wider absolute bond-length range and wider cis-angle span. The reused Investigation 2 metrics do not order the sites uniformly: Δ is larger at Mg2, while λ and σ² are larger at Mg1. Coordination ranges and angle spans describe the geometry but are not themselves distortion metrics and do not establish a cause for any metric value.",
+    "boundaries": [
+      "The result is descriptive and restricted to COD 9000319 at 298.15 K; it is not generalized to other forsterite determinations, olivines or minerals.",
+      "Mean bond length, bond-length range and angular span are not interpreted as distortion measures.",
+      "Δ, λ and σ² are reused from Investigation 2 without recalculation or redefinition; they are neither averaged nor combined, and none is claimed to be universally superior.",
+      "Wider angular extremes at Mg2 do not imply a larger σ², which averages squared deviations over all twelve cis angles.",
+      "No bond-length or angular feature is identified as the cause of a metric value; no significance, uncertainty, confidence or causal claim is made.",
+      "Symmetry copies are not independent observations, and the two sites are not independent specimens; reproducibility tolerances are not scientific uncertainties."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "Single synthetic forsterite determination at 298.15 K (25 °C); no replicate-specimen or cross-mineral inference.",
+      "Symmetry-equivalent ligand copies are not independent observations. Repeated oxygen labels and multiplicity four at each Mg site do not create independent specimens.",
+      "Minimum-image periodic distances are valid for this orthogonal cell; non-orthogonal cells are outside the accepted verifier's scope.",
+      "The CIF provides no coordinate e.s.d.s and no refinement covariance is available. Values are point estimates; no covariance or uncertainty propagation is performed.",
+      "Numerical tolerances document implementation reproducibility only. They are not scientific uncertainty, error bars or significance thresholds.",
+      "Investigation 3's distortion values are reused from Investigation 2 rather than newly calculated; only the accepted coordination and angle descriptions are attributed to P1.23.",
+      "The accepted artifact contains independent and production floating-point outputs that can differ in the last digits; this manifest uses the accepted production values without display rounding."
+    ],
+    "uncertainty": {
+      "coordinateEsds": "unavailable",
+      "covariance": "unavailable",
+      "propagation": "not-performed",
+      "tolerancesAreScientificUncertainty": false
+    },
+    "independence": "One structure and one determination are represented. Mg1 and Mg2 are crystallographic sites within that determination, and all symmetry copies are non-independent."
+  },
+  "evidenceGaps": [
+    {
+      "id": "coordinate-esds",
+      "status": "not-reported",
+      "detail": "The deposited CIF contains isotropic U values but no coordinate e.s.d.s; the accepted P1.24 artifact does not provide coordinate uncertainties.",
+      "impact": "No coordinate uncertainty can be propagated to bond lengths, angles, Δ, λ or σ²."
+    },
+    {
+      "id": "refinement-covariance",
+      "status": "unavailable",
+      "detail": "No refinement covariance matrix is available in the CIF or accepted P1.24 artifact.",
+      "impact": "No covariance propagation, confidence interval or significance test is supported."
+    },
+    {
+      "id": "ambient-pressure",
+      "status": "not-reported",
+      "detail": "Neither the CIF nor the accepted P1.24 artifact reports ambient pressure.",
+      "impact": "Pressure remains null and no pressure-specific conclusion is made."
+    }
+  ],
+  "timestampPolicy": {
+    "generatedAt": null,
+    "policy": "no-current-time",
+    "archiveMtime": "1980-01-01T00:00:00Z"
+  }
+}

@@ -1,0 +1,533 @@
+{
+  "format": "mineralverse-investigation-manifest",
+  "manifestVersion": 1,
+  "schemaVersion": "1.0.0",
+  "investigation": {
+    "id": "investigation-4",
+    "ordinal": 4,
+    "title": "Si–O connectivity versus tetrahedral distortion",
+    "milestone": "P1.28",
+    "milestoneReference": "Accepted P1.28 verification: verification/p1.28/sio-connectivity-verification.json",
+    "legacy": false
+  },
+  "question": {
+    "text": "Among the four curated SiO4 tetrahedra, does Si–O connectivity produce a consistent ordering of tetrahedral distortion across Baur Δ, quadratic elongation λ and angle variance σ²?",
+    "scope": "The frozen bundled α-quartz, beryl, forsterite and grossular determinations, with exactly one crystallographic Si site per structure; no imported record or wider silicate population is included.",
+    "hypothesis": "Decreasing Si–O bridging separates structures more clearly for λ and σ² than for Δ; λ and σ² follow quartz → beryl → isolated tetrahedra, while no consistent Δ ordering is expected.",
+    "hypothesisStatus": "stated",
+    "decisionRule": "Any validation failure takes precedence and yields not evaluable. For valid observations, λ and σ² must both be supported while Δ is not supported to yield supported; every other valid combination yields not supported. A metric is supported only if both adjacent 4→2 and 2→0 bridging-category ranges are strictly non-overlapping.",
+    "evidence": [
+      {
+        "path": "verification/p1.28/sio-connectivity-verification.json",
+        "pointer": "/question"
+      },
+      {
+        "path": "verification/p1.28/sio-connectivity-verification.json",
+        "pointer": "/hypothesis"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "quartz-alpha",
+      "mineral": "α-Quartz",
+      "formula": "SiO2",
+      "identifiers": ["COD 9000775", "AMCSD 0000789"],
+      "path": "src/data/quartz.cif",
+      "bundlePath": "sources/quartz.cif",
+      "sha256": "573e4a570f2cf9e5c338cfb4f23c94fe6c6254de5ee90d9851204d912aa5ea48",
+      "byteLength": 2354,
+      "role": "Registered experimental structure; raw CIF is imported unchanged into the application bundle."
+    },
+    {
+      "id": "beryl",
+      "mineral": "Beryl",
+      "formula": "Be3Al2Si6O18",
+      "identifiers": ["COD 9001018", "AMCSD 0001040"],
+      "path": "src/data/beryl.cif",
+      "bundlePath": "sources/beryl.cif",
+      "sha256": "e8b34d7d7f39c09bf232ecc1cfdd80b7f7ab1dcf1759ebb62b30a1f72ad75e2c",
+      "byteLength": 2561,
+      "role": "Registered experimental structure; raw CIF is imported unchanged into the application bundle."
+    },
+    {
+      "id": "forsterite",
+      "mineral": "Forsterite",
+      "formula": "Mg2SiO4",
+      "identifiers": ["COD 9000319", "AMCSD 0000328"],
+      "path": "src/data/forsterite.cif",
+      "bundlePath": "sources/forsterite.cif",
+      "sha256": "550b8c89c617267d39e7cb6a07fe6f55cd2343453c1c45ec77738bf6fd25d9cd",
+      "byteLength": 2490,
+      "role": "Registered experimental structure; raw CIF is imported unchanged into the application bundle."
+    },
+    {
+      "id": "grossular",
+      "mineral": "Grossular",
+      "formula": "Ca3Al2Si3O12",
+      "identifiers": ["COD 9000439", "AMCSD 0000450"],
+      "path": "src/data/grossular.cif",
+      "bundlePath": "sources/grossular.cif",
+      "sha256": "8871e6b800ee64ea1ec4c1c04ea746ac463b6a367283357981a6539f6ecf94c8",
+      "byteLength": 4037,
+      "role": "Registered experimental structure; raw CIF is imported unchanged into the application bundle."
+    }
+  ],
+  "sample": {
+    "mineralIds": ["quartz-alpha", "beryl", "forsterite", "grossular"],
+    "structureIds": ["quartz-alpha", "beryl", "forsterite", "grossular"],
+    "sites": [
+      { "sourceId": "quartz-alpha", "label": "Si", "siteIndex": 0, "multiplicity": 3, "coordination": 4 },
+      { "sourceId": "beryl", "label": "Si", "siteIndex": 2, "multiplicity": 12, "coordination": 4 },
+      { "sourceId": "forsterite", "label": "Si", "siteIndex": 2, "multiplicity": 4, "coordination": 4 },
+      { "sourceId": "grossular", "label": "Si", "siteIndex": 2, "multiplicity": 24, "coordination": 4 }
+    ],
+    "observationUnit": {
+      "definition": "One crystallographic Si site and its four bonded oxygen ligands per registered structure, summarized by bridging count, mean Si–O length, Δ, λ and σ².",
+      "count": 4,
+      "symmetryCopiesAreIndependent": false,
+      "specimenIndependence": "Four structure determinations each contribute one crystallographic-site observation. Symmetry-expanded Si and O copies are not independent observations or specimens, and no population-level independence is inferred."
+    }
+  },
+  "specimens": [
+    {
+      "sourceId": "quartz-alpha",
+      "relationship": "single registered structure determination",
+      "independence": "one-site-per-structure",
+      "detail": "α-Quartz, COD 9000775 / AMCSD 0000789; one Si site with multiplicity 3 and four bridging O ligands."
+    },
+    {
+      "sourceId": "beryl",
+      "relationship": "single registered structure determination",
+      "independence": "one-site-per-structure",
+      "detail": "Beryl, COD 9001018 / AMCSD 0001040; one Si site with multiplicity 12, two bridging and two non-bridging O ligands."
+    },
+    {
+      "sourceId": "forsterite",
+      "relationship": "single registered structure determination",
+      "independence": "one-site-per-structure",
+      "detail": "Forsterite, COD 9000319 / AMCSD 0000328; one Si site with multiplicity 4 and four non-bridging O ligands."
+    },
+    {
+      "sourceId": "grossular",
+      "relationship": "single registered structure determination",
+      "independence": "one-site-per-structure",
+      "detail": "Grossular, COD 9000439 / AMCSD 0000450; one Si site with multiplicity 24 and four non-bridging O ligands."
+    }
+  ],
+  "conditions": [
+    {
+      "sourceId": "quartz-alpha",
+      "field": "temperature",
+      "value": null,
+      "status": "not-machine-readable",
+      "detail": "The CIF has no machine-readable ambient-temperature tag; the accepted production sample records only P = 100 kPa. No temperature is inferred."
+    },
+    {
+      "sourceId": "quartz-alpha",
+      "field": "pressure",
+      "value": "100 kPa",
+      "status": "reported",
+      "detail": "_diffrn_ambient_pressure is 100 in the CIF and the accepted production sample records P = 100 kPa."
+    },
+    {
+      "sourceId": "beryl",
+      "field": "temperature",
+      "value": null,
+      "status": "not-machine-readable",
+      "detail": "The CIF has no machine-readable ambient-temperature tag; only Uiso values are reported. No temperature is inferred."
+    },
+    {
+      "sourceId": "beryl",
+      "field": "pressure",
+      "value": "100 kPa",
+      "status": "reported",
+      "detail": "_diffrn_ambient_pressure is 100 in the CIF and the accepted production sample records P = 100 kPa."
+    },
+    {
+      "sourceId": "forsterite",
+      "field": "temperature",
+      "value": "298.15 K",
+      "status": "reported",
+      "detail": "_diffrn_ambient_temperature is 298.15 in the CIF and the accepted production sample records T = 298.15 K."
+    },
+    {
+      "sourceId": "forsterite",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The CIF has no machine-readable pressure tag and the accepted production sample reports temperature only; no pressure is inferred."
+    },
+    {
+      "sourceId": "grossular",
+      "field": "temperature",
+      "value": "298.15 K",
+      "status": "reported",
+      "detail": "_diffrn_ambient_temperature is 298.15 in the CIF and the accepted production sample records T = 298.15 K."
+    },
+    {
+      "sourceId": "grossular",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The CIF has no machine-readable pressure tag and the accepted production sample reports temperature only; no pressure is inferred."
+    }
+  ],
+  "methods": [
+    {
+      "id": "sio-connectivity-tetrahedral-geometry",
+      "name": "Frozen Si–O connectivity and tetrahedral distortion comparison",
+      "version": "P1.28 accepted production and independent implementation",
+      "definition": "Use deposited fractional coordinates and explicit periodic symmetry copies to identify each core Si site's four O ligands under d ≤ 1.25 × (r_cov_i + r_cov_j), with d ≥ 0.4 Å; the Si–O cutoff is 2.2125 Å. Classify an O site as bridging when its maximum Si-neighbour count over periodic copies is at least 2, giving registered counts 0, 2 or 4. Compute Δ = (100/n) Σ|lᵢ − l̄|/l̄; λ = (1/n) Σ(lᵢ/l₀)² with l₀ = ∛(9√3V/8) for the same-volume regular tetrahedron; and σ² = Σ(θᵢ − 109.4712°)²/(m−1) over all six O–Si–O angles (n = 4, m = 6). Compare unrounded metric ranges across 4→2→0 bridging categories without forming a composite score.",
+      "implementationRefs": [
+        { "path": "src/lib/sioConnectivityDistortion.ts", "role": "Registered P1.28 production analysis and decision rule" },
+        { "path": "src/lib/silicate.ts", "role": "Production Si-centred tetrahedra and site-level bridging classification" },
+        { "path": "src/lib/environment.ts", "role": "Production coordination shells and bond criterion" },
+        { "path": "src/lib/crystal.ts", "role": "Production periodic geometry, covalent-radius cutoffs and angles" },
+        { "path": "src/lib/polyhedral.ts", "role": "Production tetrahedral topology gates and distortion formulas" },
+        { "path": "verification/p1.28/independent-cif.mjs", "role": "Accepted independent direct-CIF periodic geometry implementation" },
+        { "path": "verification/p1.28/comparison.mjs", "role": "Accepted independent comparison, tolerances and decision reproduction" },
+        { "path": "src/components/pages/SiOConnectivityDistortionInvestigation.tsx", "role": "Registered Investigation 4 presentation" }
+      ],
+      "gates": [
+        "Require exactly four unique bundled records in the registered COD/AMCSD identities with matching frozen SHA-256 values, exactly one crystallographic Si site per record, and source CIF bytes identical to the application raw-CIF bundle.",
+        "Require exactly one supported SiO4 tetrahedron per record: exactly four bonded O ligands satisfying 0.4 Å ≤ d ≤ 2.2125 Å, finite lengths, and agreement between the silicate and coordination-shell engines.",
+        "Require a registered bridging count of 0, 2 or 4, based on the oxygen site's maximum Si coordination over periodic copies rather than a single boundary copy.",
+        "Require a non-coplanar ligand tetrahedron with positive non-degenerate volume, an enclosed central Si cation, four O ligand counts and six finite O–Si–O angles.",
+        "Require exact site, bond, angle, connectivity and observation-count identities between production and independent calculations, and between 1×1×1 and 2×2×2 calculations.",
+        "Require all numerical production–independent and periodic differences to be no greater than the accepted reproducibility tolerances; these tolerances are not scientific uncertainties.",
+        "Require both adjacent category pairs to be strictly separated: max(metric at 4 bridging) < min(metric at 2 bridging) and max(metric at 2 bridging) < min(metric at 0 bridging).",
+        "Apply validation failure first, then support only the valid outcome with λ and σ² supported and Δ not supported; do not average or combine the metrics."
+      ],
+      "tolerances": [
+        { "quantity": "bondLengthAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleDegrees", "value": 1e-8, "unit": "°", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "bondStatisticsAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleStatisticsDegrees", "value": 1e-8, "unit": "°", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "baurPercent", "value": 1e-8, "unit": "%", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "quadraticElongation", "value": 1e-10, "unit": "dimensionless", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleVarianceDegreesSquared", "value": 1e-8, "unit": "°²", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "referenceDistanceAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "minimum accepted bond distance", "value": 0.4, "unit": "Å", "purpose": "operational-decision", "scientificUncertainty": false }
+      ]
+    }
+  ],
+  "results": {
+    "scientificOutcome": "supported",
+    "outcomeEvidence": {
+      "path": "verification/p1.28/sio-connectivity-verification.json",
+      "pointer": "/overall"
+    },
+    "summary": "Supported within the frozen four-structure sample: λ and σ² strictly separate the 4-, 2- and 0-bridging categories, while Δ separates 4→2 but not 2→0 and is therefore not supported. This is descriptive, not causal.",
+    "observations": [
+      {
+        "id": "quartz-bridging-count",
+        "group": "primary",
+        "subject": "quartz-alpha Si",
+        "quantity": "bridging oxygen count",
+        "value": 4,
+        "unit": "count",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/0/bridgingCount" }
+      },
+      {
+        "id": "quartz-mean-bond-length",
+        "group": "primary",
+        "subject": "quartz-alpha Si",
+        "quantity": "mean Si–O bond length",
+        "value": 1.6091449353283065,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/0/bondStatistics/mean" }
+      },
+      {
+        "id": "quartz-delta",
+        "group": "primary",
+        "subject": "quartz-alpha Si",
+        "quantity": "Baur distortion Δ",
+        "value": 0.28048315097422766,
+        "unit": "%",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/0/metrics/bondLengthDistortion" }
+      },
+      {
+        "id": "quartz-lambda",
+        "group": "primary",
+        "subject": "quartz-alpha Si",
+        "quantity": "quadratic elongation λ",
+        "value": 1.000189257475407,
+        "unit": "dimensionless",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/0/metrics/quadraticElongation" }
+      },
+      {
+        "id": "quartz-sigma2",
+        "group": "primary",
+        "subject": "quartz-alpha Si",
+        "quantity": "angle variance σ²",
+        "value": 0.6784919889137975,
+        "unit": "°²",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/0/metrics/angularVariance" }
+      },
+      {
+        "id": "beryl-bridging-count",
+        "group": "primary",
+        "subject": "beryl Si",
+        "quantity": "bridging oxygen count",
+        "value": 2,
+        "unit": "count",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/1/bridgingCount" }
+      },
+      {
+        "id": "beryl-mean-bond-length",
+        "group": "primary",
+        "subject": "beryl Si",
+        "quantity": "mean Si–O bond length",
+        "value": 1.6067596221191573,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/1/bondStatistics/mean" }
+      },
+      {
+        "id": "beryl-delta",
+        "group": "primary",
+        "subject": "beryl Si",
+        "quantity": "Baur distortion Δ",
+        "value": 0.7505388495231546,
+        "unit": "%",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/1/metrics/bondLengthDistortion" }
+      },
+      {
+        "id": "beryl-lambda",
+        "group": "primary",
+        "subject": "beryl Si",
+        "quantity": "quadratic elongation λ",
+        "value": 1.0005674220761418,
+        "unit": "dimensionless",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/1/metrics/quadraticElongation" }
+      },
+      {
+        "id": "beryl-sigma2",
+        "group": "primary",
+        "subject": "beryl Si",
+        "quantity": "angle variance σ²",
+        "value": 1.5133459936626148,
+        "unit": "°²",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/1/metrics/angularVariance" }
+      },
+      {
+        "id": "forsterite-bridging-count",
+        "group": "primary",
+        "subject": "forsterite Si",
+        "quantity": "bridging oxygen count",
+        "value": 0,
+        "unit": "count",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/2/bridgingCount" }
+      },
+      {
+        "id": "forsterite-mean-bond-length",
+        "group": "primary",
+        "subject": "forsterite Si",
+        "quantity": "mean Si–O bond length",
+        "value": 1.634649594177572,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/2/bondStatistics/mean" }
+      },
+      {
+        "id": "forsterite-delta",
+        "group": "primary",
+        "subject": "forsterite Si",
+        "quantity": "Baur distortion Δ",
+        "value": 0.604179177293822,
+        "unit": "%",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/2/metrics/bondLengthDistortion" }
+      },
+      {
+        "id": "forsterite-lambda",
+        "group": "primary",
+        "subject": "forsterite Si",
+        "quantity": "quadratic elongation λ",
+        "value": 1.0111086147049886,
+        "unit": "dimensionless",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/2/metrics/quadraticElongation" }
+      },
+      {
+        "id": "forsterite-sigma2",
+        "group": "primary",
+        "subject": "forsterite Si",
+        "quantity": "angle variance σ²",
+        "value": 49.08348757999841,
+        "unit": "°²",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/2/metrics/angularVariance" }
+      },
+      {
+        "id": "grossular-bridging-count",
+        "group": "primary",
+        "subject": "grossular Si",
+        "quantity": "bridging oxygen count",
+        "value": 0,
+        "unit": "count",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/3/bridgingCount" }
+      },
+      {
+        "id": "grossular-mean-bond-length",
+        "group": "primary",
+        "subject": "grossular Si",
+        "quantity": "mean Si–O bond length",
+        "value": 1.6469148334195916,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/3/bondStatistics/mean" }
+      },
+      {
+        "id": "grossular-delta",
+        "group": "primary",
+        "subject": "grossular Si",
+        "quantity": "Baur distortion Δ",
+        "value": 1.0111843691879909e-14,
+        "unit": "%",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/3/metrics/bondLengthDistortion" }
+      },
+      {
+        "id": "grossular-lambda",
+        "group": "primary",
+        "subject": "grossular Si",
+        "quantity": "quadratic elongation λ",
+        "value": 1.0072982747384542,
+        "unit": "dimensionless",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/3/metrics/quadraticElongation" }
+      },
+      {
+        "id": "grossular-sigma2",
+        "group": "primary",
+        "subject": "grossular Si",
+        "quantity": "angle variance σ²",
+        "value": 29.58823567484895,
+        "unit": "°²",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/samples/3/metrics/angularVariance" }
+      },
+      {
+        "id": "delta-category-outcome",
+        "group": "metric-outcome",
+        "subject": "all four Si sites",
+        "quantity": "Baur Δ registered category-separation outcome",
+        "value": "not supported",
+        "unit": "",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/metrics/0/status" }
+      },
+      {
+        "id": "lambda-category-outcome",
+        "group": "metric-outcome",
+        "subject": "all four Si sites",
+        "quantity": "quadratic elongation λ registered category-separation outcome",
+        "value": "supported",
+        "unit": "",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/metrics/1/status" }
+      },
+      {
+        "id": "sigma2-category-outcome",
+        "group": "metric-outcome",
+        "subject": "all four Si sites",
+        "quantity": "angle variance σ² registered category-separation outcome",
+        "value": "supported",
+        "unit": "",
+        "evidence": { "path": "verification/p1.28/sio-connectivity-verification.json", "pointer": "/productionResult/metrics/2/status" }
+      }
+    ]
+  },
+  "verification": {
+    "status": "pass",
+    "independentImplementation": true,
+    "artifacts": [
+      {
+        "path": "verification/p1.28/sio-connectivity-verification.json",
+        "sha256": "0b5d8862e970e5d74cc151b79efd2fed45adea138133dbed292ba8efb8a40d89",
+        "kind": "accepted-verifier-json",
+        "role": "Accepted machine-readable P1.28 production, independent, comparison, tolerance and limitation ledger."
+      },
+      {
+        "path": "verification/p1.28/sio-connectivity-verification.md",
+        "sha256": "d0fe4ee192fbef9df077c0ad57379b2e14067f56afac192d50932bbca0f5285a",
+        "kind": "accepted-verifier-markdown",
+        "role": "Accepted human-readable P1.28 verification report."
+      }
+    ],
+    "notes": [
+      "The accepted JSON records status pass, comparison status pass and zero discrepancies.",
+      "The independent implementation parses the CIFs directly and imports no MineralVerse production geometry, silicate, environment, polyhedral or investigation module.",
+      "All four source files are byte-identical to their bundled raw-CIF records.",
+      "Production and independent periodic checks verify 1×1×1 against 2×2×2 within the accepted reproducibility tolerances.",
+      "All manifest observations and both result outcomes point into the accepted P1.28 JSON."
+    ],
+    "gaps": [
+      "Temperature is not machine-readable for quartz and beryl; pressure is not reported for forsterite and grossular.",
+      "Coordinate e.s.d.s and covariance are unavailable for the registered metric comparison; no e.s.d. or covariance propagation was performed.",
+      "The frozen sample has one 4-bridging structure, one 2-bridging structure and only two 0-bridging structures."
+    ]
+  },
+  "conclusion": {
+    "text": "Supported within this frozen four-structure sample: λ and σ² strictly separate the 4-, 2- and 0-bridging categories, while Δ does not. This is descriptive, not causal.",
+    "boundaries": [
+      "No causal effect of Si–O connectivity is identified; framework topology, counter-cation chemistry and site symmetry are confounded with connectivity.",
+      "No universal connectivity–distortion law or claim about silicates outside the four registered structures is made.",
+      "Symmetry-expanded copies are not independent observations, and the two isolated tetrahedra do not estimate population variability.",
+      "No uncertainty propagation, significance test, correlation, regression, composite score or forced metric agreement is claimed."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "The sample is exactly four curated structures with one crystallographic Si site each; symmetry-expanded copies are not independent observations.",
+      "The isolated-tetrahedron category contains only forsterite and grossular.",
+      "Connectivity is confounded with framework topology, counter-cation chemistry and site symmetry; the result is descriptive, not causal.",
+      "Coordinate e.s.d.s and covariance are unavailable for the registered metric comparison; no e.s.d. or covariance propagation is performed.",
+      "Numerical tolerances are reproducibility checks, not scientific uncertainties.",
+      "No uncertainty propagation, significance testing, correlation, regression, composite score or universal mineral law is claimed.",
+      "The accepted grossular Δ value 1.0111843691879909e-14 % is retained at full precision; it is floating-point residue from nominally equal Si–O lengths, not resolved physical distortion.",
+      "Missing temperature or pressure metadata prevents a fully condition-matched cross-structure comparison."
+    ],
+    "uncertainty": {
+      "coordinateEsds": "Unavailable for the registered metric comparison; no coordinate e.s.d. propagation is performed.",
+      "covariance": "Unavailable for the registered metric comparison; no covariance propagation is performed.",
+      "propagation": "not-performed",
+      "tolerancesAreScientificUncertainty": false
+    },
+    "independence": "Exactly one crystallographic Si site per structure contributes to the four observations. Symmetry copies are not independent, multiplicities are context rather than sample size, and specimen-level independence is not established."
+  },
+  "evidenceGaps": [
+    {
+      "id": "quartz-temperature",
+      "status": "not-machine-readable",
+      "detail": "The quartz CIF has no machine-readable ambient-temperature value and the accepted sample records only P = 100 kPa.",
+      "impact": "A temperature-matched comparison cannot be asserted and no temperature is imputed."
+    },
+    {
+      "id": "beryl-temperature",
+      "status": "not-machine-readable",
+      "detail": "The beryl CIF has no machine-readable ambient-temperature value; only Uiso values are present.",
+      "impact": "A temperature-matched comparison cannot be asserted and no temperature is imputed."
+    },
+    {
+      "id": "forsterite-pressure",
+      "status": "not-reported",
+      "detail": "The forsterite CIF and accepted sample provide T = 298.15 K but no pressure value.",
+      "impact": "Pressure matching cannot be asserted and no pressure is imputed."
+    },
+    {
+      "id": "grossular-pressure",
+      "status": "not-reported",
+      "detail": "The grossular CIF and accepted sample provide T = 298.15 K but no pressure value.",
+      "impact": "Pressure matching cannot be asserted and no pressure is imputed."
+    },
+    {
+      "id": "coordinate-esds-and-covariance",
+      "status": "not-established",
+      "detail": "Coordinate e.s.d.s and covariance are unavailable for the registered metric comparison, and no e.s.d. or covariance propagation was performed.",
+      "impact": "Metric scientific uncertainties and significance cannot be inferred from the numerical reproducibility tolerances."
+    },
+    {
+      "id": "uncertainty-propagation",
+      "status": "not-performed",
+      "detail": "The accepted P1.28 method performs no coordinate-uncertainty propagation or significance testing.",
+      "impact": "The outcome is a descriptive ordering within the frozen sample, not a statistical or causal inference."
+    }
+  ],
+  "timestampPolicy": {
+    "generatedAt": null,
+    "policy": "no-current-time",
+    "archiveMtime": "1980-01-01T00:00:00Z"
+  }
+}

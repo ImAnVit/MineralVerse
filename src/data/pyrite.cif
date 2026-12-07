@@ -1,0 +1,142 @@
+data_NEW5minmill_phase_0
+# Information for phase 0
+_pd_block_id  2021-08-04T18:39|NEW5minmill|phase_0|McDougallHamish
+# GSAS-II edited template follows Phase_Template
+#==============================================================================
+# 7. CHEMICAL, STRUCTURAL AND CRYSTAL DATA
+
+_pd_char_particle_morphology      ?
+
+_chemical_name_systematic
+; ?
+;
+_chemical_name_common             ?
+_chemical_formula_moiety          ?        
+_chemical_formula_structural      ?        
+_chemical_formula_analytical      ?
+_chemical_melting_point           ?
+_chemical_compound_source         ?       # for minerals and 
+                                          # natural products
+_symmetry_space_group_name_Hall   ?
+
+_exptl_crystal_F_000               ?
+_exptl_crystal_density_meas        ?
+_exptl_crystal_density_method      ?
+
+_cell_measurement_temperature     300        
+
+_cell_special_details
+; ?
+;
+
+_geom_special_details             ?
+
+# The following item identifies the program(s) used (if appropriate).
+_computing_structure_solution     ?        
+
+#==============================================================================
+
+# 8. Phase information from GSAS-II
+
+
+
+# phase info for FeS2 follows
+_pd_phase_name  FeS2
+_cell_length_a  5.419730(29)
+_cell_length_b  5.419730(29)
+_cell_length_c  5.419730(29)
+_cell_angle_alpha  90
+_cell_angle_beta   90
+_cell_angle_gamma  90
+_cell_volume  159.1963(26)
+_exptl_crystal_density_diffrn  5.0054
+_symmetry_cell_setting  cubic
+_symmetry_space_group_name_H-M  "P a -3"
+loop_
+    _space_group_symop_id
+    _space_group_symop_operation_xyz
+     1  x,y,z
+     2  z,x,y
+     3  y,z,x
+     4  1/2+x,y,1/2-z
+     5  1/2-z,1/2+x,y
+     6  y,1/2-z,1/2+x
+     7  -z,1/2+x,1/2-y
+     8  1/2-y,-z,1/2+x
+     9  1/2+y,1/2-z,-x
+    10  -x,1/2+y,1/2-z
+    11  1/2-z,-x,1/2+y
+    12  1/2+x,1/2-y,-z
+    13  -x,-y,-z
+    14  -z,-x,-y
+    15  -y,-z,-x
+    16  1/2-x,-y,1/2+z
+    17  1/2+z,1/2-x,-y
+    18  -y,1/2+z,1/2-x
+    19  z,1/2-x,1/2+y
+    20  1/2+y,z,1/2-x
+    21  1/2-y,1/2+z,x
+    22  x,1/2-y,1/2+z
+    23  1/2+z,x,1/2-y
+    24  1/2-x,1/2+y,z
+
+# ATOMIC COORDINATES AND DISPLACEMENT PARAMETERS
+loop_ 
+   _atom_site_label
+   _atom_site_type_symbol
+   _atom_site_fract_x
+   _atom_site_fract_y
+   _atom_site_fract_z
+   _atom_site_occupancy
+   _atom_site_adp_type
+   _atom_site_U_iso_or_equiv
+   _atom_site_symmetry_multiplicity
+Fe1    Fe   0.00000     0.00000     0.00000     1.000      Uiso 0.0079(3)  4   
+S2     S    0.38533(11) 0.38533     0.38533     1.000      Uiso 0.0097(3)  8   
+
+loop_  _atom_type_symbol _atom_type_number_in_cell
+        _atom_type_scat_Cromer_Mann_a1 _atom_type_scat_Cromer_Mann_a2 _atom_type_scat_Cromer_Mann_a3
+        _atom_type_scat_Cromer_Mann_a4 _atom_type_scat_Cromer_Mann_b1 _atom_type_scat_Cromer_Mann_b2
+        _atom_type_scat_Cromer_Mann_b3 _atom_type_scat_Cromer_Mann_b4 _atom_type_scat_Cromer_Mann_c
+        _atom_type_scat_length_neutron _atom_type_scat_source
+  Fe   4      11.7695    7.3573     3.5222     2.3045     4.7611     0.3072     15.3535    76.8805    1.0369     0.945
+      https://subversion.xray.aps.anl.gov/pyGSAS/trunk/atmdata.py
+  S    8      6.9053     5.2034     1.4379     1.5863     1.4679     22.2151    0.2536     56.172     0.8669     0.2847
+      https://subversion.xray.aps.anl.gov/pyGSAS/trunk/atmdata.py
+
+# Note that Z affects _cell_formula_sum and _weight
+_cell_formula_units_Z  4
+_chemical_formula_sum  "Fe S2"
+_chemical_formula_weight  119.97
+
+# MOLECULAR GEOMETRY
+loop_
+   _geom_bond_atom_site_label_1
+   _geom_bond_atom_site_label_2
+   _geom_bond_distance
+   _geom_bond_site_symmetry_1
+   _geom_bond_site_symmetry_2
+   _geom_bond_publ_flag
+  Fe1    S2     2.26580(16)   1_555    4_455 yes
+  Fe1    S2     2.26580(16)   1_555    5_545 yes
+  Fe1    S2     2.26580(16)   1_555    6_554 yes
+  Fe1    S2     2.26580(16)   1_555    7_545 yes
+  Fe1    S2     2.26580(16)   1_555    8_554 yes
+  Fe1    S2     2.2658(5)    1_555    9_455 yes
+  S2     Fe1    2.26580(16)   1_555    4_555 yes
+  S2     Fe1    2.26580(16)   1_555    5_555 yes
+  S2     Fe1    2.2658(5)    1_555    6_555 yes
+  S2     S2     2.1528(7)    1_555   13_666 yes
+_pd_proc_ls_pref_orient_corr
+   "March-Dollase correction coef. = 1.000 axis = [0, 0, 1]"
+_pd_proc_ls_profile_function
+;
+  Crystallite size in microns with "isotropic" model:
+  parameters: Size, G/L mix
+    0.2144(14), 1.000, 
+  Microstrain, "isotropic" model (10^6^ * delta Q/Q)
+    parameters: Mustrain, G/L mix
+    0.000, 1.000, 
+
+;
+

@@ -1,0 +1,500 @@
+{
+  "format": "mineralverse-investigation-manifest",
+  "manifestVersion": 1,
+  "schemaVersion": "1.0.0",
+  "investigation": {
+    "id": "investigation-5",
+    "ordinal": 5,
+    "title": "Beryl BeO4 versus SiO4 distortion",
+    "milestone": "P1.29",
+    "milestoneReference": "Accepted P1.29 verification: verification/p1.29/beryl-be-si-verification.json",
+    "legacy": false
+  },
+  "question": {
+    "text": "How do BeO4 and SiO4 tetrahedra in beryl differ in radial and angular distortion, and do Baur Δ, quadratic elongation λ and angle variance σ² agree on their relative distortion?",
+    "scope": "Exactly one crystallographic BeO4 tetrahedron and one crystallographic SiO4 tetrahedron in the frozen bundled beryl determination, COD 9001018 / AMCSD 0001040; no other beryl specimen or determination is included.",
+    "hypothesis": null,
+    "hypothesisStatus": "descriptive-question",
+    "decisionRule": "After identity and tetrahedral-geometry validation, compare Δ, λ and σ² independently at full precision. The scientific outcome is disagreement if the three higher-value tetrahedron identities are not all identical, and agreement otherwise. A validation failure yields not evaluable. No composite score or forced metric agreement is used.",
+    "evidence": [
+      {
+        "path": "verification/p1.29/beryl-be-si-verification.json",
+        "pointer": "/question"
+      },
+      {
+        "path": "verification/p1.29/beryl-be-si-verification.json",
+        "pointer": "/productionResult/metricsDisagree"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "beryl",
+      "mineral": "Beryl",
+      "formula": "Be3Al2Si6O18",
+      "identifiers": ["COD 9001018", "AMCSD 0001040"],
+      "path": "src/data/beryl.cif",
+      "bundlePath": "sources/beryl.cif",
+      "sha256": "e8b34d7d7f39c09bf232ecc1cfdd80b7f7ab1dcf1759ebb62b30a1f72ad75e2c",
+      "byteLength": 2561,
+      "role": "Registered experimental structure; actual raw CIF bytes are hash-verified, reparsed and imported unchanged into the application bundle."
+    }
+  ],
+  "sample": {
+    "mineralIds": ["beryl"],
+    "structureIds": ["beryl"],
+    "sites": [
+      { "sourceId": "beryl", "label": "Be", "siteIndex": 0, "multiplicity": 6, "coordination": 4 },
+      { "sourceId": "beryl", "label": "Si", "siteIndex": 2, "multiplicity": 12, "coordination": 4 }
+    ],
+    "observationUnit": {
+      "definition": "One crystallographic BeO4 tetrahedron and one crystallographic SiO4 tetrahedron in the same beryl determination, each with four bonded O ligands, six O–cation–O angles and independent Δ, λ and σ² metrics.",
+      "count": 2,
+      "symmetryCopiesAreIndependent": false,
+      "specimenIndependence": "The two tetrahedra share one crystallographic determination and are not independent specimens. Symmetry-expanded cation and oxygen copies are not independent observations."
+    }
+  },
+  "specimens": [
+    {
+      "sourceId": "beryl",
+      "relationship": "two crystallographic tetrahedra in a single registered structure determination",
+      "independence": "single-specimen-paired-sites",
+      "detail": "Be site 0 (multiplicity 6) and Si site 2 (multiplicity 12) come from the same beryl CIF. Their different central elements and chemical environments are retained as a descriptive comparison, not treated as independent specimens or a causal contrast."
+    }
+  ],
+  "conditions": [
+    {
+      "sourceId": "beryl",
+      "field": "temperature",
+      "value": null,
+      "status": "not-machine-readable",
+      "detail": "The CIF has no _diffrn_ambient_temperature tag or machine-readable temperature statement; only Uiso values are reported. No temperature is inferred."
+    },
+    {
+      "sourceId": "beryl",
+      "field": "pressure",
+      "value": "100 kPa",
+      "status": "reported",
+      "detail": "The CIF reports _diffrn_ambient_pressure 100 and the publication section states Pressure = .001 kbar, equivalent to 100 kPa."
+    }
+  ],
+  "methods": [
+    {
+      "id": "beryl-be-si-tetrahedral-geometry",
+      "name": "Frozen beryl BeO4–SiO4 radial, quadratic and angular distortion comparison",
+      "version": "P1.29 accepted production and independent implementation",
+      "definition": "Hash-verify and reparse the deposited beryl CIF, expand explicit periodic symmetry copies with special-position deduplication, and identify the four O ligands around each core Be and Si site under d ≤ 1.25 × (r_cov_i + r_cov_j), with d ≥ 0.4 Å. The Be–O cutoff is 2.1 Å and the Si–O cutoff is 2.2125 Å. Retain Si-bridging classifications from the silicate engine and leave Be bridging unclassified. Compute Δ = (100/n) Σ|lᵢ − l̄|/l̄; λ = (1/n) Σ(lᵢ/l₀)² with l₀ = ∛(9√3V/8) for the same-volume regular tetrahedron; and σ² = Σ(θᵢ − 109.4712°)²/(m−1) over all six O–cation–O angles (n = 4, m = 6). Calculate each Be-minus-Si difference and higher-value identity independently, without rounding, zero-clamping or forming a composite score.",
+      "implementationRefs": [
+        { "path": "src/lib/berylBeSiDistortion.ts", "role": "Registered P1.29 production analysis, paired metric comparison and disagreement rule" },
+        { "path": "src/lib/environment.ts", "role": "Production coordination shells and bond criterion" },
+        { "path": "src/lib/silicate.ts", "role": "Production SiO4 ligands and Si-bridging classification" },
+        { "path": "src/lib/crystal.ts", "role": "Production periodic geometry, covalent-radius cutoffs and angles" },
+        { "path": "src/lib/polyhedral.ts", "role": "Production tetrahedral topology gates and distortion formulas" },
+        { "path": "verification/p1.29/independent-cif.mjs", "role": "Accepted independent direct-CIF periodic geometry implementation" },
+        { "path": "verification/p1.29/comparison.mjs", "role": "Accepted independent comparison, tolerances and decision reproduction" },
+        { "path": "src/components/pages/BerylBeSiDistortionInvestigation.tsx", "role": "Registered Investigation 5 presentation" }
+      ],
+      "gates": [
+        "Require exactly one bundled beryl record with registered name, formula, COD 9001018, AMCSD 0001040, filename and frozen SHA-256; verify the actual raw CIF hash and reparse those verified bytes before analysis.",
+        "Require source CIF bytes identical to the application raw-CIF bundle and exactly one crystallographic Be site plus one crystallographic Si site.",
+        "Require exactly four bonded O ligands around each cation, satisfying 0.4 Å ≤ d ≤ 2.1 Å for Be–O and 0.4 Å ≤ d ≤ 2.2125 Å for Si–O, with finite lengths and four distinct periodic ligand-image identities.",
+        "Require matching SiO4 ligand identities between the silicate and coordination-shell engines; preserve Si bridging and do not invent a Be-bridging classification.",
+        "Require a non-coplanar ligand tetrahedron with positive non-degenerate volume, an enclosed central cation, four O ligand counts and six finite O–cation–O angles.",
+        "Require exact site, bond, angle and observation-count identities between production and independent calculations, and between 1×1×1 and 2×2×2 calculations.",
+        "Require all numerical production–independent and periodic differences to be no greater than the accepted reproducibility tolerances; these tolerances are not scientific uncertainties.",
+        "Compare unrounded Be and Si metric values, retain signed Be-minus-Si differences, and declare disagreement only when the three independent higher-value identities are not all identical.",
+        "Retain the tiny nonzero Be Δ as floating-point residue rather than rounding it to physical zero or treating it as a resolved measurement."
+      ],
+      "tolerances": [
+        { "quantity": "bondLengthAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleDegrees", "value": 1e-8, "unit": "°", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "bondStatisticsAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleStatisticsDegrees", "value": 1e-8, "unit": "°", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "baurPercent", "value": 1e-8, "unit": "%", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "quadraticElongation", "value": 1e-10, "unit": "dimensionless", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleVarianceDegreesSquared", "value": 1e-8, "unit": "°²", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "referenceDistanceAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "minimum accepted bond distance", "value": 0.4, "unit": "Å", "purpose": "operational-decision", "scientificUncertainty": false }
+      ]
+    }
+  ],
+  "results": {
+    "scientificOutcome": "disagreement",
+    "outcomeEvidence": {
+      "path": "verification/p1.29/beryl-be-si-verification.json",
+      "pointer": "/overall"
+    },
+    "summary": "Baur Δ identifies SiO4 as more radially distorted; quadratic elongation λ identifies BeO4 as more elongated; and angle variance σ² identifies BeO4 as more angularly distorted. The metrics therefore disagree on relative distortion. The tiny Be Δ is floating-point residue, not resolved physical radial distortion. This is descriptive, not causal.",
+    "observations": [
+      {
+        "id": "be-mean-bond-length",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "mean Be–O bond length",
+        "value": 1.6557646237982018,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/bondStatistics/mean" }
+      },
+      {
+        "id": "be-min-bond-length",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "minimum Be–O bond length",
+        "value": 1.6557646237982013,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/bondStatistics/min" }
+      },
+      {
+        "id": "be-max-bond-length",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "maximum Be–O bond length",
+        "value": 1.655764623798202,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/bondStatistics/max" }
+      },
+      {
+        "id": "be-bond-length-range",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "Be–O bond-length range",
+        "value": 6.661338147750939e-16,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/bondStatistics/range" }
+      },
+      {
+        "id": "be-mean-angle",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "mean O–Be–O angle",
+        "value": 110.36565993245576,
+        "unit": "°",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/angleStatistics/mean" }
+      },
+      {
+        "id": "be-min-angle",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "minimum O–Be–O angle",
+        "value": 90.94891821912849,
+        "unit": "°",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/angleStatistics/min" }
+      },
+      {
+        "id": "be-max-angle",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "maximum O–Be–O angle",
+        "value": 131.1885473189161,
+        "unit": "°",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/angleStatistics/max" }
+      },
+      {
+        "id": "be-angle-range",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "O–Be–O angle range",
+        "value": 40.23962909978762,
+        "unit": "°",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/angleStatistics/range" }
+      },
+      {
+        "id": "be-reference-distance",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "same-volume regular-tetrahedron reference distance l₀",
+        "value": 1.5835082510430147,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/metrics/referenceDistance" }
+      },
+      {
+        "id": "be-delta",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "Baur distortion Δ",
+        "value": 1.3410396727505713e-14,
+        "unit": "%",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/metrics/bondLengthDistortion" }
+      },
+      {
+        "id": "be-lambda",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "quadratic elongation λ",
+        "value": 1.0933432739428635,
+        "unit": "dimensionless",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/metrics/quadraticElongation" }
+      },
+      {
+        "id": "be-sigma2",
+        "group": "primary",
+        "subject": "beryl BeO4",
+        "quantity": "angle variance σ²",
+        "value": 325.9919676950595,
+        "unit": "°²",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/0/metrics/angularVariance" }
+      },
+      {
+        "id": "si-mean-bond-length",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "mean Si–O bond length",
+        "value": 1.6067596221191573,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/bondStatistics/mean" }
+      },
+      {
+        "id": "si-min-bond-length",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "minimum Si–O bond length",
+        "value": 1.5940638441736767,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/bondStatistics/min" }
+      },
+      {
+        "id": "si-max-bond-length",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "maximum Si–O bond length",
+        "value": 1.6188189773016133,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/bondStatistics/max" }
+      },
+      {
+        "id": "si-bond-length-range",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "Si–O bond-length range",
+        "value": 0.024755133127936535,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/bondStatistics/range" }
+      },
+      {
+        "id": "si-mean-angle",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "mean O–Si–O angle",
+        "value": 109.4596612475052,
+        "unit": "°",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/angleStatistics/mean" }
+      },
+      {
+        "id": "si-min-angle",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "minimum O–Si–O angle",
+        "value": 108.37187006064485,
+        "unit": "°",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/angleStatistics/min" }
+      },
+      {
+        "id": "si-max-angle",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "maximum O–Si–O angle",
+        "value": 111.11322036541051,
+        "unit": "°",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/angleStatistics/max" }
+      },
+      {
+        "id": "si-angle-range",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "O–Si–O angle range",
+        "value": 2.7413503047656604,
+        "unit": "°",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/angleStatistics/range" }
+      },
+      {
+        "id": "si-reference-distance",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "same-volume regular-tetrahedron reference distance l₀",
+        "value": 1.6063492651864435,
+        "unit": "Å",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/metrics/referenceDistance" }
+      },
+      {
+        "id": "si-delta",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "Baur distortion Δ",
+        "value": 0.7505388495231546,
+        "unit": "%",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/metrics/bondLengthDistortion" }
+      },
+      {
+        "id": "si-lambda",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "quadratic elongation λ",
+        "value": 1.0005674220761418,
+        "unit": "dimensionless",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/metrics/quadraticElongation" }
+      },
+      {
+        "id": "si-sigma2",
+        "group": "primary",
+        "subject": "beryl SiO4",
+        "quantity": "angle variance σ²",
+        "value": 1.5133459936626148,
+        "unit": "°²",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/samples/1/metrics/angularVariance" }
+      },
+      {
+        "id": "delta-be-minus-si",
+        "group": "comparison",
+        "subject": "beryl BeO4 minus SiO4",
+        "quantity": "Baur distortion Δ difference (Be − Si)",
+        "value": -0.7505388495231412,
+        "unit": "%",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/metrics/0/differenceBeMinusSi" }
+      },
+      {
+        "id": "lambda-be-minus-si",
+        "group": "comparison",
+        "subject": "beryl BeO4 minus SiO4",
+        "quantity": "quadratic elongation λ difference (Be − Si)",
+        "value": 0.09277585186672166,
+        "unit": "dimensionless",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/metrics/1/differenceBeMinusSi" }
+      },
+      {
+        "id": "sigma2-be-minus-si",
+        "group": "comparison",
+        "subject": "beryl BeO4 minus SiO4",
+        "quantity": "angle variance σ² difference (Be − Si)",
+        "value": 324.4786217013969,
+        "unit": "°²",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/metrics/2/differenceBeMinusSi" }
+      },
+      {
+        "id": "delta-higher-tetrahedron",
+        "group": "metric-outcome",
+        "subject": "beryl BeO4 versus SiO4",
+        "quantity": "tetrahedron with higher Baur distortion Δ",
+        "value": "SiO4",
+        "unit": "",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/metrics/0/moreDistorted" }
+      },
+      {
+        "id": "lambda-higher-tetrahedron",
+        "group": "metric-outcome",
+        "subject": "beryl BeO4 versus SiO4",
+        "quantity": "tetrahedron with higher quadratic elongation λ",
+        "value": "BeO4",
+        "unit": "",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/metrics/1/moreDistorted" }
+      },
+      {
+        "id": "sigma2-higher-tetrahedron",
+        "group": "metric-outcome",
+        "subject": "beryl BeO4 versus SiO4",
+        "quantity": "tetrahedron with higher angle variance σ²",
+        "value": "BeO4",
+        "unit": "",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/metrics/2/moreDistorted" }
+      },
+      {
+        "id": "metrics-disagree",
+        "group": "metric-outcome",
+        "subject": "beryl BeO4 versus SiO4",
+        "quantity": "independent metric-ordering disagreement",
+        "value": true,
+        "unit": "",
+        "evidence": { "path": "verification/p1.29/beryl-be-si-verification.json", "pointer": "/productionResult/metricsDisagree" }
+      }
+    ]
+  },
+  "verification": {
+    "status": "pass",
+    "independentImplementation": true,
+    "artifacts": [
+      {
+        "path": "verification/p1.29/beryl-be-si-verification.json",
+        "sha256": "5282bba35dc487c6d0b8222f1a4241827af264f187f2491c95db9d9eedcf013e",
+        "kind": "accepted-verifier-json",
+        "role": "Accepted machine-readable P1.29 production, independent, comparison, tolerance and limitation ledger."
+      },
+      {
+        "path": "verification/p1.29/beryl-be-si-verification.md",
+        "sha256": "1105c33f7f8a3d11bef1129c195a86d7e4d02f73e245aa194de5ec0044bc2a69",
+        "kind": "accepted-verifier-markdown",
+        "role": "Accepted human-readable P1.29 verification report."
+      }
+    ],
+    "notes": [
+      "The accepted JSON records status pass, comparison status pass and zero discrepancies.",
+      "The actual beryl raw CIF hash matches the frozen SHA-256 and the source file is byte-identical to the bundled raw-CIF record.",
+      "The independent implementation parses the CIF directly and imports no MineralVerse production geometry, environment, silicate, polyhedral or investigation module.",
+      "Production and independent periodic checks verify 1×1×1 against 2×2×2 within the accepted reproducibility tolerances.",
+      "All manifest observations and the scientific outcome point into the accepted P1.29 JSON."
+    ],
+    "gaps": [
+      "Beryl temperature is not machine-readable and no temperature is imputed.",
+      "Coordinate e.s.d.s and covariance are unavailable for the registered comparison; no e.s.d. or covariance propagation was performed.",
+      "Only two tetrahedra from one crystallographic determination are compared, with no independent second specimen."
+    ]
+  },
+  "conclusion": {
+    "text": "Baur Δ identifies SiO4 as more radially distorted; quadratic elongation λ identifies BeO4 as more elongated; and angle variance σ² identifies BeO4 as more angularly distorted. The metrics disagree on relative distortion: radial bond-length dispersion and angular/quadratic geometry need not rank the two tetrahedra identically. This is a descriptive result, not a causal explanation.",
+    "boundaries": [
+      "No causal explanation is identified for the difference between central elements and chemical bonding environments.",
+      "Metric disagreement does not establish that any metric is universally superior.",
+      "No composite score, correlation, regression, significance test or general beryl distortion law is claimed.",
+      "The tiny Be Δ is floating-point residue from nominally equal Be–O lengths, not resolved physical radial distortion or scientific uncertainty.",
+      "No Be-bridging classification is asserted, and symmetry-expanded copies are not independent observations."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "Only two tetrahedra from one crystallographic determination are compared; symmetry-expanded copies are not independent observations.",
+      "Be and Si have different central elements and chemical bonding environments; the measured radial and angular differences are descriptive, not causal.",
+      "No coordinate e.s.d. or covariance propagation and no statistical significance test are performed.",
+      "Metric disagreement does not establish that one metric is universally superior.",
+      "No composite score, correlation, regression or general beryl distortion law is claimed.",
+      "Numerical tolerances are reproducibility checks, not scientific uncertainties.",
+      "The accepted Be Δ = 1.3410396727505713e-14 % and Be-minus-Si Δ = -0.7505388495231412 % are retained exactly. The tiny Be value is floating-point residue from nominally equal Be–O lengths, not resolved physical radial distortion.",
+      "The CIF does not provide a machine-readable temperature, so no temperature is inferred."
+    ],
+    "uncertainty": {
+      "coordinateEsds": "Unavailable for the registered metric comparison; no coordinate e.s.d. propagation is performed.",
+      "covariance": "Unavailable for the registered metric comparison; no covariance propagation is performed.",
+      "propagation": "not-performed",
+      "tolerancesAreScientificUncertainty": false
+    },
+    "independence": "BeO4 and SiO4 are paired crystallographic sites in one beryl determination, not independent specimens. Symmetry-expanded cation and oxygen copies are not independent observations, and site multiplicities are context rather than sample size."
+  },
+  "evidenceGaps": [
+    {
+      "id": "beryl-temperature",
+      "status": "not-machine-readable",
+      "detail": "The CIF reports pressure but has no _diffrn_ambient_temperature tag or machine-readable temperature statement; only Uiso values are present.",
+      "impact": "No experimental temperature is recorded or inferred for the registered determination."
+    },
+    {
+      "id": "coordinate-esds-and-covariance",
+      "status": "not-established",
+      "detail": "Coordinate e.s.d.s and covariance are unavailable for the registered metric comparison, and no e.s.d. or covariance propagation was performed.",
+      "impact": "The metric differences have no propagated scientific uncertainty, and reproducibility tolerances cannot supply one."
+    },
+    {
+      "id": "uncertainty-propagation",
+      "status": "not-performed",
+      "detail": "The accepted P1.29 method performs no coordinate-uncertainty propagation or significance testing.",
+      "impact": "The disagreement is descriptive and cannot be interpreted as a statistically established or causal difference."
+    },
+    {
+      "id": "independent-second-specimen",
+      "status": "unavailable",
+      "detail": "The registered evidence contains one beryl CIF and its two crystallographic tetrahedra, not a second independent specimen.",
+      "impact": "No specimen-level replication or population variability is claimed."
+    }
+  ],
+  "timestampPolicy": {
+    "generatedAt": null,
+    "policy": "no-current-time",
+    "archiveMtime": "1980-01-01T00:00:00Z"
+  }
+}

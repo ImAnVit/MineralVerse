@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.p1.10-scratch/
+.p1.14-scratch/
+docs/
+p1.45/
+p1.46/
+
+# Only the public verification report used by the site is published.
+verification/*
+!verification/p1.41/
+verification/p1.41/*
+!verification/p1.41/report.md
+
+# Local environment, editor and build metadata
+.env
+.env.*
+.vscode/
+.idea/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

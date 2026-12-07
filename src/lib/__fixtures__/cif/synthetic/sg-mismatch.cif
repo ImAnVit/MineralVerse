@@ -1,0 +1,25 @@
+# Deliberately inconsistent: IT number 136 (tetragonal) but HM symbol P 21/c (#14).
+# Symbol/number mismatch -> must be rejected. Symops are a valid P21/c set.
+data_sg_mismatch
+_chemical_formula_sum 'Na'
+_space_group_IT_number 136
+_symmetry_space_group_name_H-M 'P 21/c'
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_cell_length_a 5.0
+_cell_length_b 5.0
+_cell_length_c 5.0
+_cell_formula_units_Z 4
+loop_
+_space_group_symop_operation_xyz
+x,y,z
+-x,y+1/2,-z+1/2
+-x,-y,-z
+x,-y-1/2,z-1/2
+loop_
+_atom_site_label
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+Na 0.1 0.2 0.3

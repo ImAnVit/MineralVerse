@@ -1,0 +1,184 @@
+{
+  "format": "mineralverse-investigation-manifest",
+  "manifestVersion": 1,
+  "schemaVersion": "1.0.0",
+  "investigation": {
+    "id": "investigation-8",
+    "ordinal": 8,
+    "title": "Site symmetry vs. polyhedral distortion",
+    "milestone": "P1.38",
+    "milestoneReference": "Accepted P1.38 verification: verification/p1.38/site-symmetry-distortion-verification.json",
+    "legacy": false
+  },
+  "question": {
+    "text": "Across the nine frozen MineralVerse structures, do chemically and coordinationally comparable sites with different crystallographic site symmetry exhibit distinguishable polyhedral distortion patterns in Baur distortion Δ, quadratic elongation λ and angular variance σ²?",
+    "scope": "Descriptive site-level comparison across the existing nine bundled determinations. Polyhedral kind, central species and exact ligand chemistry define strata; Δ, λ and σ² remain separate. One asymmetric site is the observation unit.",
+    "hypothesis": null,
+    "hypothesisStatus": "descriptive-question",
+    "decisionRule": "An adequate chemistry-matched stratum has at least three eligible sites, at least two site-symmetry classes, one ligand element and all three metrics available at every site. GO requires at least two adequate strata, CONDITIONAL GO exactly one and NO-GO none. Singleton and mixed-ligand strata remain descriptive inventory. No composite score, significance test or causal inference is used.",
+    "evidence": [
+      { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/question" },
+      { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/comparisonRules" }
+    ]
+  },
+  "sources": [
+    { "id": "quartz-alpha", "mineral": "α-Quartz", "formula": "SiO2", "identifiers": ["COD 9000775", "AMCSD 0000789"], "path": "src/data/quartz.cif", "bundlePath": "sources/quartz.cif", "sha256": "573e4a570f2cf9e5c338cfb4f23c94fe6c6254de5ee90d9851204d912aa5ea48", "byteLength": 2354, "role": "Frozen bundled determination; Levien, Prewitt and Weidner (1980)" },
+    { "id": "halite", "mineral": "Halite", "formula": "NaCl", "identifiers": ["COD 9000629", "AMCSD 0000641"], "path": "src/data/halite.cif", "bundlePath": "sources/halite.cif", "sha256": "13e13dd4ffecc864efe30f4d0e3b008e670c697053bc56a4c9e50bca1bd95d61", "byteLength": 4632, "role": "Frozen bundled determination at 3.2 GPa; Finger and King (1978)" },
+    { "id": "calcite", "mineral": "Calcite", "formula": "CaCO3", "identifiers": ["COD 9000965", "AMCSD 0000984"], "path": "src/data/calcite.cif", "bundlePath": "sources/calcite.cif", "sha256": "c596e4a99149426e0ec393bc53cc6048f3ab3a682f65a8da83668ea16777a112", "byteLength": 3087, "role": "Frozen bundled 24 °C determination; Markgraf and Reeder (1985)" },
+    { "id": "beryl", "mineral": "Beryl", "formula": "Be3Al2Si6O18", "identifiers": ["COD 9001018", "AMCSD 0001040"], "path": "src/data/beryl.cif", "bundlePath": "sources/beryl.cif", "sha256": "e8b34d7d7f39c09bf232ecc1cfdd80b7f7ab1dcf1759ebb62b30a1f72ad75e2c", "byteLength": 2561, "role": "Frozen bundled determination at 100 kPa; Hazen, Au and Finger (1986)" },
+    { "id": "rutile", "mineral": "Rutile", "formula": "TiO2", "identifiers": ["COD 9004141", "AMCSD 0005164"], "path": "src/data/rutile.cif", "bundlePath": "sources/rutile.cif", "sha256": "ce9abab142351e802bde3eb40dbb554bb3ccec08e8c6ddc4299c0c532e9794ce", "byteLength": 2672, "role": "Frozen bundled determination; Meagher and Lager (1979)" },
+    { "id": "gypsum", "mineral": "Gypsum", "formula": "CaSO4·2H2O", "identifiers": ["COD 2300258"], "path": "src/data/gypsum.cif", "bundlePath": "sources/gypsum.cif", "sha256": "7974b03dd8eecddb694edab459a1e808ee4b5f8515b78cd42410cd98c8528b3b", "byteLength": 8924, "role": "Frozen bundled neutron powder determination; existing unresolved P1.37 results are not reinterpreted" },
+    { "id": "pyrite", "mineral": "Pyrite", "formula": "FeS2", "identifiers": [], "path": "src/data/pyrite.cif", "bundlePath": "sources/pyrite.cif", "sha256": "218c4c99d66682ecd162eba949e8c2ec062091bf4393bab3fff85038259415d2", "byteLength": 4618, "role": "Frozen bundled powder determination" },
+    { "id": "forsterite", "mineral": "Forsterite", "formula": "Mg2SiO4", "identifiers": [], "path": "src/data/forsterite.cif", "bundlePath": "sources/forsterite.cif", "sha256": "550b8c89c617267d39e7cb6a07fe6f55cd2343453c1c45ec77738bf6fd25d9cd", "byteLength": 2490, "role": "Frozen bundled synthetic end-member determination; Smyth and Hazen (1973)" },
+    { "id": "grossular", "mineral": "Grossular", "formula": "Ca3Al2Si3O12", "identifiers": ["COD 9000439", "AMCSD 0000450"], "path": "src/data/grossular.cif", "bundlePath": "sources/grossular.cif", "sha256": "8871e6b800ee64ea1ec4c1c04ea746ac463b6a367283357981a6539f6ecf94c8", "byteLength": 4037, "role": "Frozen bundled near-end-member determination; Meagher (1975)" }
+  ],
+  "sample": {
+    "mineralIds": ["quartz-alpha", "halite", "calcite", "beryl", "rutile", "gypsum", "pyrite", "forsterite", "grossular"],
+    "structureIds": ["quartz-alpha", "halite", "calcite", "beryl", "rutile", "gypsum", "pyrite", "forsterite", "grossular"],
+    "sites": [
+      { "sourceId": "quartz-alpha", "label": "Si", "siteIndex": 0, "multiplicity": 3, "coordination": 4 },
+      { "sourceId": "halite", "label": "Na", "siteIndex": 0, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "halite", "label": "Cl", "siteIndex": 1, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "calcite", "label": "Ca", "siteIndex": 0, "multiplicity": 6, "coordination": 6 },
+      { "sourceId": "calcite", "label": "C", "siteIndex": 1, "multiplicity": 6, "coordination": 3 },
+      { "sourceId": "beryl", "label": "Be", "siteIndex": 0, "multiplicity": 12, "coordination": 4 },
+      { "sourceId": "beryl", "label": "Al", "siteIndex": 1, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "beryl", "label": "Si", "siteIndex": 2, "multiplicity": 12, "coordination": 4 },
+      { "sourceId": "rutile", "label": "Ti", "siteIndex": 0, "multiplicity": 2, "coordination": 6 },
+      { "sourceId": "gypsum", "label": "S2", "siteIndex": 2, "multiplicity": 8, "coordination": 4 },
+      { "sourceId": "pyrite", "label": "Fe1", "siteIndex": 0, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "pyrite", "label": "S2", "siteIndex": 1, "multiplicity": 12, "coordination": 4 },
+      { "sourceId": "forsterite", "label": "Mg1", "siteIndex": 0, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "forsterite", "label": "Mg2", "siteIndex": 1, "multiplicity": 8, "coordination": 6 },
+      { "sourceId": "forsterite", "label": "Si", "siteIndex": 2, "multiplicity": 4, "coordination": 4 },
+      { "sourceId": "forsterite", "label": "O1", "siteIndex": 3, "multiplicity": 4, "coordination": 4 },
+      { "sourceId": "forsterite", "label": "O2", "siteIndex": 4, "multiplicity": 4, "coordination": 4 },
+      { "sourceId": "forsterite", "label": "O3", "siteIndex": 5, "multiplicity": 8, "coordination": 4 },
+      { "sourceId": "grossular", "label": "Al", "siteIndex": 1, "multiplicity": 16, "coordination": 6 },
+      { "sourceId": "grossular", "label": "Si", "siteIndex": 2, "multiplicity": 24, "coordination": 4 },
+      { "sourceId": "grossular", "label": "O", "siteIndex": 3, "multiplicity": 96, "coordination": 4 }
+    ],
+    "observationUnit": {
+      "definition": "One eligible crystallographic asymmetric site per bundled structure, giving 21 site-level observations. Twelve additional sites are retained as explicit exclusions rather than assigned fabricated metrics.",
+      "count": 21,
+      "symmetryCopiesAreIndependent": false,
+      "specimenIndependence": "Nine distinct bundled mineral determinations are descriptive context, not repeated specimens, controlled substitutions or independent study replications."
+    }
+  },
+  "specimens": [
+    { "sourceId": "quartz-alpha", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "Space group P 31 2 1 or P 32 2 1 as deposited; no additional specimen replication is asserted." },
+    { "sourceId": "halite", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "Measured at 3.2 GPa, not ambient pressure; mineral identity and conditions confound cross-stratum comparisons." },
+    { "sourceId": "calcite", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "The 24 °C determination is used as frozen." },
+    { "sourceId": "beryl", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "Pressure 100 kPa; temperature is not machine-readable." },
+    { "sourceId": "rutile", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "Sample origin is not established by the bundled record." },
+    { "sourceId": "gypsum", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "Neutron powder record; unresolved site-symmetry results are preserved, not reinterpreted." },
+    { "sourceId": "pyrite", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "Powder diffraction record; no specimen replication is asserted." },
+    { "sourceId": "forsterite", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "Synthetic end-member determination, not the manganoan hortonolite from the same paper." },
+    { "sourceId": "grossular", "relationship": "Single bundled determination", "independence": "distinct-mineral-determination", "detail": "Near-end-member composition with minor Mg/Ti substitution; idealized formula is retained." }
+  ],
+  "conditions": [],
+  "methods": [
+    {
+      "id": "site-symmetry-distortion-stratified-description",
+      "name": "Frozen site-symmetry and distortion comparison",
+      "version": "P1.38 accepted production and independent implementations",
+      "definition": "Reuse the unchanged P1.37 site-symmetry and P1.19 coordination/distortion engines. Join by siteIndex within each mineral and validate label, element and multiplicity. Use the existing d ≤ 1.25(r_cov_i + r_cov_j), d ≥ 0.4 Å bond rule and existing CN3 oxyanion, CN4 tetrahedral and CN6 octahedral definitions. Δ = 100/n × Σ|lᵢ − l̄|/l̄; λ = (1/n) × Σ(lᵢ/l₀)²; σ² uses the existing topology-specific angles and denominator m − 1. Stratify by polyhedral kind, central element and exact sorted ligand counts; compare Δ, λ and σ² separately within chemistry-matched strata. Trigonal-oxyanion λ is not applicable.",
+      "implementationRefs": [
+        { "path": "src/lib/siteSymmetryDistortion.ts", "role": "Registered production eligibility, joins, strata, summaries and verdict" },
+        { "path": "src/lib/siteSymmetry.ts", "role": "Unchanged P1.37 site-symmetry engine" },
+        { "path": "src/lib/polyhedral.ts", "role": "Unchanged P1.19 distortion metric engine" },
+        { "path": "src/lib/environment.ts", "role": "Unchanged production coordination-shell definitions" },
+        { "path": "verification/p1.38/independent-cif.mjs", "role": "Independent direct-CIF parser, symmetry expansion, periodic geometry, topology and metric recomputation" },
+        { "path": "verification/p1.38/comparison.mjs", "role": "Independent canonical observation and comparison reaggregation" }
+      ],
+      "gates": [
+        "Exactly the nine registered bundled record IDs must be present; missing, duplicate or unexpected identities are refused.",
+        "Every actual raw CIF must match its frozen SHA-256 and UTF-8 byte length before analysis.",
+        "Both existing analysis inventories must match the deposited asymmetric-site inventory and agree on siteIndex, label, element and multiplicity.",
+        "Only confirmed or rounding-compatible P1.37 classifications with a supported point-group label are eligible.",
+        "Only existing supported finite distortion results are eligible; λ must be finite when non-null.",
+        "Trigonal-oxyanion λ remains null and is excluded only from λ summaries; Δ and σ² remain available.",
+        "Symmetry-generated copies are not independent observations; one asymmetric site is one observation.",
+        "Mixed-ligand strata remain descriptive and cannot qualify as adequate primary or supporting chemistry strata.",
+        "Independent and production canonical observations, exclusions, strata, class ranges, same-class ranges and verdict must agree within frozen reproducibility tolerances."
+      ],
+      "tolerances": [
+        { "quantity": "baurPercent", "value": 1e-8, "unit": "%", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "quadraticElongation", "value": 1e-10, "unit": "dimensionless", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angularVarianceDegreesSquared", "value": 1e-8, "unit": "degree²", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "summaryStatistic", "value": 1e-8, "unit": "metric-dependent", "purpose": "reproducibility", "scientificUncertainty": false }
+      ]
+    }
+  ],
+  "results": {
+    "scientificOutcome": "conditional-descriptive-result",
+    "outcomeEvidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/scientificOutcome" },
+    "summary": "CONDITIONAL GO: 21 of 33 asymmetric sites are eligible and 12 are explicitly excluded. The four-site SiO4 stratum from four minerals is the only adequate primary comparison, spanning site-symmetry classes −4, 2 and m; metric ordering is inconsistent. AlO6 and MgO6 provide small supporting strata. The corpus does not establish a monotonic symmetry–distortion relationship.",
+    "observations": [
+      { "id": "site-count", "group": "sample", "subject": "frozen corpus", "quantity": "Asymmetric sites", "value": 33, "unit": "sites", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/siteCount" } },
+      { "id": "eligible-site-count", "group": "sample", "subject": "frozen corpus", "quantity": "Eligible sites", "value": 21, "unit": "sites", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/eligibleSiteCount" } },
+      { "id": "excluded-site-count", "group": "sample", "subject": "frozen corpus", "quantity": "Excluded sites", "value": 12, "unit": "sites", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/excludedSiteCount" } },
+      { "id": "verdict", "group": "decision", "subject": "registered comparison", "quantity": "Verdict", "value": "CONDITIONAL GO", "unit": "", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/verdict" } },
+      { "id": "primary-stratum", "group": "decision", "subject": "registered comparison", "quantity": "Primary stratum", "value": "tetrahedral|Si|O4", "unit": "", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/primaryStratumId" } },
+      { "id": "quartz-si-delta", "group": "primary", "subject": "quartz Si site 0", "quantity": "Baur distortion Δ", "value": 0.28048315097422766, "unit": "%", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/eligibleObservations/0/metrics/delta" } },
+      { "id": "quartz-si-lambda", "group": "primary", "subject": "quartz Si site 0", "quantity": "Quadratic elongation λ", "value": 1.000189257475407, "unit": "dimensionless", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/eligibleObservations/0/metrics/lambda" } },
+      { "id": "quartz-si-sigma2", "group": "primary", "subject": "quartz Si site 0", "quantity": "Angular variance σ²", "value": 0.6784919889137975, "unit": "degree²", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/eligibleObservations/0/metrics/sigma2" } },
+      { "id": "beryl-al-sigma2", "group": "supporting", "subject": "beryl Al site 1", "quantity": "Angular variance σ²", "value": 74.79297477595946, "unit": "degree²", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/eligibleObservations/6/metrics/sigma2" } },
+      { "id": "forsterite-mg1-sigma2", "group": "supporting", "subject": "forsterite Mg1 site 0", "quantity": "Angular variance σ²", "value": 96.30492413922353, "unit": "degree²", "evidence": { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "pointer": "/productionResult/eligibleObservations/12/metrics/sigma2" } }
+    ]
+  },
+  "verification": {
+    "status": "pass",
+    "independentImplementation": true,
+    "artifacts": [
+      { "path": "verification/p1.38/site-symmetry-distortion-verification.json", "sha256": "e919f0e9989343b9a9daaa5b4e12313017abb25531944fd6bb2bd10f22cfd655", "kind": "accepted-verifier-json", "role": "Accepted machine-readable canonical observations, comparisons, verdict, exclusions, tolerances and limitations" },
+      { "path": "verification/p1.38/site-symmetry-distortion-verification.md", "sha256": "1fb70d58300d37e84cb5704eda0459f472c39f68db0fd286f68b64e47e64235f", "kind": "accepted-verifier-markdown", "role": "Accepted deterministic human-readable verification report" }
+    ],
+    "notes": [
+      "P1.38 status is pass with zero unexplained production–independent discrepancies across 33 sites.",
+      "The independent verifier parses CIFs directly and imports no production P1.38 investigation module.",
+      "The comparator independently reaggregates chemistry strata, symmetry classes, metric summaries, same-class ranges and the verdict.",
+      "All nine live raw CIFs are byte-identical to their frozen source files and provenance hashes.",
+      "The result is CONDITIONAL GO with one adequate primary stratum, not evidence for a general symmetry–distortion law."
+    ],
+    "gaps": [
+      "The curated corpus is small, dependent within minerals and confounded by mineral identity, coordination and measurement conditions.",
+      "Coordinate e.s.d.s and covariance are unavailable, so no uncertainty propagation or significance testing is supported.",
+      "Only CN3 oxyanion centres, CN4 tetrahedra and CN6 octahedra have existing supported distortion definitions.",
+      "Mixed-ligand and singleton strata cannot isolate site symmetry as a causal variable.",
+      "P1.37 gypsum classifications are retained as accepted; unresolved results are not reinterpreted."
+    ]
+  },
+  "conclusion": {
+    "text": "CONDITIONAL GO: the frozen corpus supports one adequate descriptive SiO4 comparison across three site-symmetry classes, with separate Δ, λ and σ² values and inconsistent metric ordering. It does not support a general monotonic relationship between site-symmetry order and polyhedral distortion.",
+    "boundaries": [
+      "Exactly one adequate primary stratum meets the pre-registered rule; AlO6 and MgO6 are supporting descriptions only.",
+      "Δ, λ and σ² remain separate and no composite distortion score is formed.",
+      "The 21 eligible sites are asymmetric-site observations, not independent specimens or studies.",
+      "Mineral identity, coordination environment and conditions remain confounded with site symmetry.",
+      "No causal, universal, statistical-significance or Wyckoff-position claim is made.",
+      "Existing CIFs, coordination definitions, P1.19 distortion formulas and P1.37 calculations remain unchanged."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "The curated corpus is small, chemically heterogeneous and confounded by mineral identity, coordination environment and site multiplicity.",
+      "Symmetry-generated copies are not independent observations; site counts are not counts of independent specimens or studies.",
+      "Only CN4 tetrahedral, CN6 octahedral and CN3 oxyanion-centre environments have existing supported distortion definitions; all other sites are excluded.",
+      "The comparison is descriptive and establishes neither causation nor a universal monotonic relationship between site-symmetry order and distortion.",
+      "Point-group labels and stabilizer orders come from the existing P1.37 engine; no Wyckoff positions are assigned and symmetry is not inferred from geometry.",
+      "Metric values reuse the existing P1.19 engine without changing coordination definitions, bond criteria or distortion formulas.",
+      "Missing conditions, coordinate e.s.d.s, covariance and propagated uncertainty prevent statistical uncertainty quantification.",
+      "Operational symmetry tolerances and numerical comparisons are reproducibility devices, not scientific uncertainty estimates."
+    ],
+    "uncertainty": { "coordinateEsds": "unavailable", "covariance": "unavailable", "propagation": "not-performed", "tolerancesAreScientificUncertainty": false },
+    "independence": "Nine distinct bundled mineral determinations provide 21 eligible asymmetric-site observations. They are not repeated specimens or a controlled substitution design, and symmetry-generated copies are not independent observations."
+  },
+  "evidenceGaps": [
+    { "id": "coordinate-covariance", "status": "unavailable", "detail": "Coordinate covariance and coordinate e.s.d. values are unavailable for uncertainty propagation.", "impact": "No significance test or uncertainty-aware symmetry–distortion ranking is supported." },
+    { "id": "adequate-matched-strata", "status": "not-established", "detail": "Only the four-site SiO4 stratum meets all pre-registered adequacy criteria.", "impact": "The scientific outcome is CONDITIONAL GO rather than GO." },
+    { "id": "controlled-symmetry-contrast", "status": "not-established", "detail": "Mineral identity, coordination, ligand chemistry and conditions are not held controlled across site-symmetry classes.", "impact": "Site symmetry cannot be isolated as a causal explanation." },
+    { "id": "gypsum-site-symmetry", "status": "unavailable", "detail": "Existing unresolved gypsum site-symmetry results are outside the accepted classification envelope.", "impact": "Affected sites remain explicitly excluded and are not reinterpreted." }
+  ],
+  "timestampPolicy": { "generatedAt": null, "policy": "no-current-time", "archiveMtime": "1980-01-01T00:00:00Z" }
+}

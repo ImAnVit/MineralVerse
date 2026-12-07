@@ -1,0 +1,1047 @@
+{
+  "format": "mineralverse-coordinate-uncertainty-evidence",
+  "milestone": "P1.43",
+  "scope": {
+    "kind": "bounded-evidence-availability-investigation",
+    "mineralCount": 9,
+    "description": "Evidence-availability audit for the nine existing curated minerals and their exact accepted CIF determinations. No scientific metric, distortion value, covariance matrix, uncertainty value, accepted result or historical interpretation is calculated or changed.",
+    "excludedActivities": [
+      "Modifying any CIF",
+      "Changing any accepted investigation or result",
+      "Changing the P1.35 manifest or P1.40 synthesis",
+      "Reopening P1.25, P1.25a or P1.26",
+      "Repeating failed P1.39 source searches",
+      "Adding minerals or investigations",
+      "Implementing covariance propagation",
+      "Introducing new distortion metrics",
+      "Making statistical significance or causal claims",
+      "Open-ended literature searching"
+    ]
+  },
+  "evidenceHierarchy": [
+    { "level": 1, "description": "Original crystallographic publication and supplementary material." },
+    { "level": 2, "description": "Deposited refinement files or original experimental data." },
+    { "level": 3, "description": "Authoritative crystallographic database records with traceable provenance." },
+    { "level": 4, "description": "Accepted CIF contents." }
+  ],
+  "statusDefinitions": {
+    "explicitly-available": "The inspected evidence states the requested information directly for the accepted determination.",
+    "partially-available": "The inspected evidence states some requested information, but coverage is incomplete, approximate or limited by symmetry.",
+    "reported-but-inaccessible": "A source reports that the material exists, but the material itself could not be inspected in this bounded audit.",
+    "not-reported-in-inspected-primary-source": "The matched primary source was inspected and the requested information was not found there; this is not a claim about every possible supplementary or archive source.",
+    "unknown-primary-source-inaccessible-or-unmatched": "The accepted CIF was inspected, but the matched primary source or supplement needed to decide publication-level availability was inaccessible or could not be matched."
+  },
+  "overall": {
+    "verdict": "evidence-boundary-established",
+    "summary": "Four minerals have usable coordinate e.s.d. evidence at the CIF or matched-primary-source level: gypsum and forsterite explicitly, and pyrite and grossular partially. No inspected source provides a coordinate covariance or refinement covariance matrix. Consequently no accepted determination supports full uncertainty propagation, and CIF-only data are insufficient for uncertainty-aware ranking across the nine-mineral inventory.",
+    "mineralsWithUsableCoordinateEsds": ["gypsum", "pyrite", "forsterite", "grossular"],
+    "mineralsWithCoordinateCovariance": [],
+    "mineralsWithRefinementCovariance": [],
+    "fullUncertaintyPropagationSupported": false,
+    "cifOnlySufficientForUncertaintyAwareRanking": false
+  },
+  "sources": [
+    {
+      "id": "cif-quartz",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted quartz CIF, COD 9000775 / AMCSD 0000789",
+      "accessibility": "accessible",
+      "path": "src/data/quartz.cif",
+      "sha256": "573e4a570f2cf9e5c338cfb4f23c94fe6c6254de5ee90d9851204d912aa5ea48",
+      "byteLength": 2354
+    },
+    {
+      "id": "cif-halite",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted halite CIF, COD 9000629 / AMCSD 0000641",
+      "accessibility": "accessible",
+      "path": "src/data/halite.cif",
+      "sha256": "13e13dd4ffecc864efe30f4d0e3b008e670c697053bc56a4c9e50bca1bd95d61",
+      "byteLength": 4632
+    },
+    {
+      "id": "cif-calcite",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted calcite CIF, COD 9000965 / AMCSD 0000984",
+      "accessibility": "accessible",
+      "path": "src/data/calcite.cif",
+      "sha256": "c596e4a99149426e0ec393bc53cc6048f3ab3a682f65a8da83668ea16777a112",
+      "byteLength": 3087
+    },
+    {
+      "id": "cif-beryl",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted beryl CIF, COD 9001018 / AMCSD 0001040",
+      "accessibility": "accessible",
+      "path": "src/data/beryl.cif",
+      "sha256": "e8b34d7d7f39c09bf232ecc1cfdd80b7f7ab1dcf1759ebb62b30a1f72ad75e2c",
+      "byteLength": 2561
+    },
+    {
+      "id": "cif-rutile",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted rutile CIF, COD 9004141 / AMCSD 0005164",
+      "accessibility": "accessible",
+      "path": "src/data/rutile.cif",
+      "sha256": "ce9abab142351e802bde3eb40dbb554bb3ccec08e8c6ddc4299c0c532e9794ce",
+      "byteLength": 2672
+    },
+    {
+      "id": "cif-gypsum",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted gypsum CIF, COD 2300258",
+      "accessibility": "accessible",
+      "path": "src/data/gypsum.cif",
+      "sha256": "7974b03dd8eecddb694edab459a1e808ee4b5f8515b78cd42410cd98c8528b3b",
+      "byteLength": 8924
+    },
+    {
+      "id": "cif-pyrite",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted pyrite datablock derivative, data_NEW5minmill_phase_0",
+      "accessibility": "accessible",
+      "path": "src/data/pyrite.cif",
+      "sha256": "218c4c99d66682ecd162eba949e8c2ec062091bf4393bab3fff85038259415d2",
+      "byteLength": 4618
+    },
+    {
+      "id": "cif-forsterite",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted forsterite CIF, COD 9000319 / AMCSD 0000328",
+      "accessibility": "accessible",
+      "path": "src/data/forsterite.cif",
+      "sha256": "550b8c89c617267d39e7cb6a07fe6f55cd2343453c1c45ec77738bf6fd25d9cd",
+      "byteLength": 2490
+    },
+    {
+      "id": "cif-grossular",
+      "hierarchyLevel": 4,
+      "kind": "accepted-cif",
+      "reference": "Accepted grossular CIF, COD 9000439 / AMCSD 0000450",
+      "accessibility": "accessible",
+      "path": "src/data/grossular.cif",
+      "sha256": "8871e6b800ee64ea1ec4c1c04ea746ac463b6a367283357981a6539f6ecf94c8",
+      "byteLength": 4037
+    },
+    {
+      "id": "pub-quartz",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "Levien, Prewitt & Weidner (1980), Structure and elastic properties of quartz at pressure P = 1 atm, American Mineralogist 65, 920-930",
+      "accessibility": "inaccessible",
+      "url": "http://www.minsocam.org/ammin/AM65/AM65_920.pdf",
+      "notes": "The established original-scan URL did not download within the single bounded attempt; no alternative route was searched."
+    },
+    {
+      "id": "pub-halite",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "Finger & King (1978), A revised method of operation of the single-crystal diamond cell and refinement of the structure of NaCl at 32 kbar, American Mineralogist 63, 337-342",
+      "accessibility": "inaccessible",
+      "url": "http://www.minsocam.org/ammin/AM63/AM63_337.pdf",
+      "notes": "The established original-scan URL did not download within the single bounded attempt; no alternative route was searched."
+    },
+    {
+      "id": "pub-calcite",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "Markgraf & Reeder (1985), High-temperature structure refinements of calcite and magnesite, American Mineralogist 70, 590-600",
+      "accessibility": "inaccessible",
+      "url": "http://www.minsocam.org/ammin/AM70/AM70_590.pdf",
+      "notes": "The established original-scan URL did not download within the single bounded attempt; no alternative route was searched."
+    },
+    {
+      "id": "pub-beryl",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "Hazen, Au & Finger (1986), High-pressure crystal chemistry of beryl and euclase, American Mineralogist 71, 977-984",
+      "accessibility": "inaccessible",
+      "url": "http://www.minsocam.org/ammin/AM71/AM71_977.pdf",
+      "notes": "The established original-scan URL did not download within the single bounded attempt; no alternative route was searched."
+    },
+    {
+      "id": "pub-rutile",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "Meagher & Lager (1979), Polyhedral thermal expansion in the TiO2 polymorphs: refinement of the crystal structure of rutile and brookite at high temperature, The Canadian Mineralogist 17, 77-85",
+      "accessibility": "unmatched",
+      "notes": "The publication is established in project provenance, but no primary URL was established in the bounded evidence set; no open-ended search was performed."
+    },
+    {
+      "id": "pub-gypsum",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "Henry, Weller & Wilson (2009), Neutron powder diffraction in materials with incoherent scattering, Journal of Applied Crystallography 42, 1176-1188",
+      "accessibility": "inaccessible",
+      "url": "https://doi.org/10.1107/S0021889809043210",
+      "doi": "10.1107/S0021889809043210",
+      "notes": "The DOI resolved to the publisher page, which returned HTTP 403; the route was not retried."
+    },
+    {
+      "id": "pub-pyrite",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "McDougall et al. (2022), Preparation of pyrite concentrate powder from the Thackaringa mine for quantitative phase analysis using X-ray diffraction, Journal of Applied Crystallography 55, 1572-1582",
+      "accessibility": "accessible",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9721321/",
+      "doi": "10.1107/S1600576722009888",
+      "notes": "Sections 2.3 and 3.3 were inspected for refinement and repeatability wording."
+    },
+    {
+      "id": "sup-pyrite",
+      "hierarchyLevel": 1,
+      "kind": "supplementary-file",
+      "reference": "j-55-01572-sup8.cif, publisher supplement to McDougall et al. (2022)",
+      "accessibility": "inaccessible",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/9721321/bin/j-55-01572-sup8.cif",
+      "sha256": "9650df5dfc6bf7ff094de2deadbef4e874076bf2d6bb7608bae3156cf6d23f28",
+      "byteLength": 353526,
+      "notes": "The original supplement hash and byte length are frozen project provenance. The live URL returned a proof-of-work challenge during P1.43, so the full supplement was not re-inspected."
+    },
+    {
+      "id": "pub-forsterite",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "Smyth & Hazen (1973), The crystal structures of forsterite and hortonolite at several temperatures up to 900 C, American Mineralogist 58, 588-593",
+      "accessibility": "accessible",
+      "path": ".p1.10-scratch/ra2_AM58_588.pdf",
+      "url": "http://www.minsocam.org/ammin/AM58/AM58_588.pdf",
+      "sha256": "d40aef09710202e22ddd5253dbb81b7e2f908591414f6c100afa457349f7ba62",
+      "byteLength": 595268,
+      "notes": "Preserved primary scan; printed pages 588-590 and Tables 3-4 were inspected."
+    },
+    {
+      "id": "pub-grossular",
+      "hierarchyLevel": 1,
+      "kind": "primary-publication",
+      "reference": "Meagher (1975), The crystal structures of pyrope and grossularite at elevated temperatures, American Mineralogist 60, 218-228",
+      "accessibility": "accessible",
+      "path": ".p1.10-scratch/AM60_218.pdf",
+      "url": "http://www.minsocam.org/ammin/AM60/AM60_218.pdf",
+      "sha256": "46ea7412827a2900997c59c3e6f6dfe1977a083edf5bf4b44b4e350b3732ed9a",
+      "byteLength": 1163986,
+      "notes": "Preserved primary scan; printed pages 219-220 and Tables 1-2 were inspected."
+    }
+  ],
+  "minerals": [
+    {
+      "mineral": "quartz",
+      "acceptedCif": {
+        "path": "src/data/quartz.cif",
+        "sha256": "573e4a570f2cf9e5c338cfb4f23c94fe6c6254de5ee90d9851204d912aa5ea48",
+        "byteLength": 2354
+      },
+      "sourceIdentifiers": [
+        { "database": "COD", "identifier": "9000775" },
+        { "database": "AMCSD", "identifier": "0000789" }
+      ],
+      "primaryPublication": {
+        "reference": "Levien, Prewitt & Weidner (1980), American Mineralogist 65, 920-930",
+        "sourceId": "pub-quartz"
+      },
+      "primarySourceAccessibility": "inaccessible",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF has no parenthetical fractional-coordinate e.s.d.s; the matched primary scan could not be inspected.",
+          "evidenceReferences": [
+            { "sourceId": "cif-quartz", "location": "lines 68-72, _atom_site_fract_x/y/z loop and Si/O rows" },
+            { "sourceId": "pub-quartz", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["CIF absence does not establish publication-level absence."]
+        },
+        "unitCellUncertainty": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF gives cell lengths and angles without parenthetical e.s.d.s; publication-level cell uncertainties are unknown.",
+          "evidenceReferences": [
+            { "sourceId": "cif-quartz", "location": "lines 35-40, _cell_angle_* and _cell_length_*" },
+            { "sourceId": "pub-quartz", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No numerical uncertainty is inferred from printed decimal precision."]
+        },
+        "coordinateCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No coordinate covariance tag or matrix is present in the accepted CIF; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-quartz", "location": "whole CIF; no covariance tags" },
+            { "sourceId": "pub-quartz", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["Marginal e.s.d.s, if later found, would not determine covariance."]
+        },
+        "refinementCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement covariance is present in the accepted CIF, and the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-quartz", "location": "whole CIF; no _refine_ls_* covariance fields" },
+            { "sourceId": "pub-quartz", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No refinement-file archive was established in the bounded audit."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF does not describe the refinement uncertainty model; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-quartz", "location": "whole CIF" },
+            { "sourceId": "pub-quartz", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["Database metadata alone is not treated as proof of an uncertainty model."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement file or supplement was established for inspection.",
+          "evidenceReferences": [
+            { "sourceId": "pub-quartz", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No open-ended repository search was performed."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "COD 9000775 and AMCSD 0000789 link the accepted CIF to the Levien, Prewitt & Weidner determination.",
+          "evidenceReferences": [
+            { "sourceId": "cif-quartz", "location": "COD/AMCSD identifiers and _publ_author/_publ_title fields" }
+          ],
+          "limitations": ["The bibliographic link is explicit; primary-source numerical reconciliation was not possible."]
+        }
+      },
+      "qualificationStatus": "cif-only-primary-inaccessible",
+      "limitations": [
+        "Publication-level coordinate, cell, covariance and uncertainty-model availability remain unknown.",
+        "The accepted CIF alone cannot support uncertainty-aware ranking."
+      ]
+    },
+    {
+      "mineral": "halite",
+      "acceptedCif": {
+        "path": "src/data/halite.cif",
+        "sha256": "13e13dd4ffecc864efe30f4d0e3b008e670c697053bc56a4c9e50bca1bd95d61",
+        "byteLength": 4632
+      },
+      "sourceIdentifiers": [
+        { "database": "COD", "identifier": "9000629" },
+        { "database": "AMCSD", "identifier": "0000641" }
+      ],
+      "primaryPublication": {
+        "reference": "Finger & King (1978), American Mineralogist 63, 337-342, NaCl at 32 kbar",
+        "sourceId": "pub-halite"
+      },
+      "primarySourceAccessibility": "inaccessible",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF has no parenthetical fractional-coordinate e.s.d.s; both sites are symmetry-fixed special positions.",
+          "evidenceReferences": [
+            { "sourceId": "cif-halite", "location": "lines 244-249, _atom_site_fract_x/y/z loop and Na/Cl rows" },
+            { "sourceId": "pub-halite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["Symmetry-fixed coordinates do not acquire separate e.s.d.s, but publication-level treatment is unknown."]
+        },
+        "unitCellUncertainty": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF gives a = b = c = 5.4533 without e.s.d.s; publication-level cell uncertainty is unknown.",
+          "evidenceReferences": [
+            { "sourceId": "cif-halite", "location": "lines 35-40, _cell_angle_* and _cell_length_*" },
+            { "sourceId": "pub-halite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No uncertainty is inferred from decimal places."]
+        },
+        "coordinateCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No coordinate covariance is present in the accepted CIF; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-halite", "location": "whole CIF; no covariance tags" },
+            { "sourceId": "pub-halite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No covariance is inferred from fixed coordinates or cell precision."]
+        },
+        "refinementCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement covariance is present in the accepted CIF; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-halite", "location": "whole CIF; no _refine_ls_* covariance fields" },
+            { "sourceId": "pub-halite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No refinement-file archive was established."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF does not describe the refinement uncertainty model; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-halite", "location": "whole CIF" },
+            { "sourceId": "pub-halite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["High-pressure conditions alone do not establish an uncertainty model."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement file or supplement was established for inspection.",
+          "evidenceReferences": [
+            { "sourceId": "pub-halite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No open-ended repository search was performed."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "COD 9000629 and AMCSD 0000641 link the accepted CIF to the Finger & King 32 kbar determination.",
+          "evidenceReferences": [
+            { "sourceId": "cif-halite", "location": "COD/AMCSD identifiers and publication fields" }
+          ],
+          "limitations": ["The accepted record is high-pressure, not an ambient halite determination."]
+        }
+      },
+      "qualificationStatus": "cif-only-primary-inaccessible",
+      "limitations": [
+        "Publication-level coordinate, cell, covariance and uncertainty-model availability remain unknown.",
+        "The accepted CIF alone cannot support uncertainty-aware ranking."
+      ]
+    },
+    {
+      "mineral": "calcite",
+      "acceptedCif": {
+        "path": "src/data/calcite.cif",
+        "sha256": "c596e4a99149426e0ec393bc53cc6048f3ab3a682f65a8da83668ea16777a112",
+        "byteLength": 3087
+      },
+      "sourceIdentifiers": [
+        { "database": "COD", "identifier": "9000965" },
+        { "database": "AMCSD", "identifier": "0000984" }
+      ],
+      "primaryPublication": {
+        "reference": "Markgraf & Reeder (1985), American Mineralogist 70, 590-600, calcite at 24 C",
+        "sourceId": "pub-calcite"
+      },
+      "primarySourceAccessibility": "inaccessible",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF has no parenthetical fractional-coordinate e.s.d.s; the matched primary scan could not be inspected.",
+          "evidenceReferences": [
+            { "sourceId": "cif-calcite", "location": "lines 101-106, _atom_site_fract_x/y/z loop and Ca/C/O rows" },
+            { "sourceId": "pub-calcite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["CIF absence does not establish publication-level absence."]
+        },
+        "unitCellUncertainty": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF gives cell lengths and angles without parenthetical e.s.d.s; publication-level uncertainties are unknown.",
+          "evidenceReferences": [
+            { "sourceId": "cif-calcite", "location": "lines 36-41, _cell_angle_* and _cell_length_*" },
+            { "sourceId": "pub-calcite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No uncertainty is inferred from decimal precision."]
+        },
+        "coordinateCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No coordinate covariance is present in the accepted CIF; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-calcite", "location": "whole CIF; no covariance tags" },
+            { "sourceId": "pub-calcite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No covariance is inferred from ADP tensors or coordinate precision."]
+        },
+        "refinementCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement covariance is present in the accepted CIF; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-calcite", "location": "whole CIF; no _refine_ls_* covariance fields" },
+            { "sourceId": "pub-calcite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No refinement-file archive was established."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF does not describe the refinement uncertainty model; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-calcite", "location": "whole CIF" },
+            { "sourceId": "pub-calcite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["Anisotropic ADPs are not a covariance matrix."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement file or supplement was established for inspection.",
+          "evidenceReferences": [
+            { "sourceId": "pub-calcite", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No open-ended repository search was performed."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "COD 9000965 and AMCSD 0000984 link the accepted CIF to the Markgraf & Reeder 24 C determination.",
+          "evidenceReferences": [
+            { "sourceId": "cif-calcite", "location": "COD/AMCSD identifiers and publication fields" }
+          ],
+          "limitations": ["Primary-source numerical reconciliation was not possible."]
+        }
+      },
+      "qualificationStatus": "cif-only-primary-inaccessible",
+      "limitations": [
+        "Publication-level coordinate, cell, covariance and uncertainty-model availability remain unknown.",
+        "The accepted CIF alone cannot support uncertainty-aware ranking."
+      ]
+    },
+    {
+      "mineral": "beryl",
+      "acceptedCif": {
+        "path": "src/data/beryl.cif",
+        "sha256": "e8b34d7d7f39c09bf232ecc1cfdd80b7f7ab1dcf1759ebb62b30a1f72ad75e2c",
+        "byteLength": 2561
+      },
+      "sourceIdentifiers": [
+        { "database": "COD", "identifier": "9001018" },
+        { "database": "AMCSD", "identifier": "0001040" }
+      ],
+      "primaryPublication": {
+        "reference": "Hazen, Au & Finger (1986), American Mineralogist 71, 977-984, beryl at 100 kPa",
+        "sourceId": "pub-beryl"
+      },
+      "primarySourceAccessibility": "inaccessible",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF has no parenthetical fractional-coordinate e.s.d.s; the matched primary scan could not be inspected.",
+          "evidenceReferences": [
+            { "sourceId": "cif-beryl", "location": "lines 77-85, _atom_site_fract_x/y/z loop and Be/Al/Si/O1/O2 rows" },
+            { "sourceId": "pub-beryl", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["CIF absence does not establish publication-level absence."]
+        },
+        "unitCellUncertainty": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF gives cell lengths and angles without parenthetical e.s.d.s; publication-level uncertainties are unknown.",
+          "evidenceReferences": [
+            { "sourceId": "cif-beryl", "location": "lines 36-41, _cell_angle_* and _cell_length_*" },
+            { "sourceId": "pub-beryl", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No uncertainty is inferred from decimal precision."]
+        },
+        "coordinateCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No coordinate covariance is present in the accepted CIF; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-beryl", "location": "whole CIF; no covariance tags" },
+            { "sourceId": "pub-beryl", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["Anisotropic ADPs are not coordinate covariance."]
+        },
+        "refinementCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement covariance is present in the accepted CIF; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-beryl", "location": "whole CIF; no _refine_ls_* covariance fields" },
+            { "sourceId": "pub-beryl", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No refinement-file archive was established."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF does not describe the refinement uncertainty model; the primary source was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-beryl", "location": "whole CIF" },
+            { "sourceId": "pub-beryl", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["P1.41 numerical reproduction does not supply experimental uncertainty."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement file or supplement was established for inspection.",
+          "evidenceReferences": [
+            { "sourceId": "pub-beryl", "location": "whole article; original scan inaccessible" }
+          ],
+          "limitations": ["No open-ended repository search was performed."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "COD 9001018 and AMCSD 0001040 link the accepted CIF to the Hazen, Au & Finger 100 kPa determination.",
+          "evidenceReferences": [
+            { "sourceId": "cif-beryl", "location": "COD/AMCSD identifiers and publication fields" }
+          ],
+          "limitations": ["Primary-source numerical reconciliation was not possible."]
+        }
+      },
+      "qualificationStatus": "cif-only-primary-inaccessible",
+      "limitations": [
+        "Publication-level coordinate, cell, covariance and uncertainty-model availability remain unknown.",
+        "P1.41 verifies the point-estimate Si-O result, not its experimental uncertainty."
+      ]
+    },
+    {
+      "mineral": "rutile",
+      "acceptedCif": {
+        "path": "src/data/rutile.cif",
+        "sha256": "ce9abab142351e802bde3eb40dbb554bb3ccec08e8c6ddc4299c0c532e9794ce",
+        "byteLength": 2672
+      },
+      "sourceIdentifiers": [
+        { "database": "COD", "identifier": "9004141" },
+        { "database": "AMCSD", "identifier": "0005164" }
+      ],
+      "primaryPublication": {
+        "reference": "Meagher & Lager (1979), The Canadian Mineralogist 17, 77-85, rutile at 25 C",
+        "sourceId": "pub-rutile"
+      },
+      "primarySourceAccessibility": "unmatched",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF has no parenthetical fractional-coordinate e.s.d.s; no primary URL was established for inspection.",
+          "evidenceReferences": [
+            { "sourceId": "cif-rutile", "location": "lines 79-84, _atom_site_fract_x/y/z loop and Ti/O rows" },
+            { "sourceId": "pub-rutile", "location": "whole article; primary source unmatched" }
+          ],
+          "limitations": ["CIF absence does not establish publication-level absence."]
+        },
+        "unitCellUncertainty": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF gives cell lengths and angles without parenthetical e.s.d.s; publication-level uncertainties are unknown.",
+          "evidenceReferences": [
+            { "sourceId": "cif-rutile", "location": "lines 37-41, _cell_angle_* and _cell_length_*" },
+            { "sourceId": "pub-rutile", "location": "whole article; primary source unmatched" }
+          ],
+          "limitations": ["The 25 C condition is publication-title metadata, not an uncertainty statement."]
+        },
+        "coordinateCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No coordinate covariance is present in the accepted CIF; the primary source was unmatched.",
+          "evidenceReferences": [
+            { "sourceId": "cif-rutile", "location": "whole CIF; no covariance tags" },
+            { "sourceId": "pub-rutile", "location": "whole article; primary source unmatched" }
+          ],
+          "limitations": ["Anisotropic ADPs are not coordinate covariance."]
+        },
+        "refinementCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement covariance is present in the accepted CIF; the primary source was unmatched.",
+          "evidenceReferences": [
+            { "sourceId": "cif-rutile", "location": "whole CIF; no _refine_ls_* covariance fields" },
+            { "sourceId": "pub-rutile", "location": "whole article; primary source unmatched" }
+          ],
+          "limitations": ["No refinement-file archive was established."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF does not describe the refinement uncertainty model; the primary source was unmatched.",
+          "evidenceReferences": [
+            { "sourceId": "cif-rutile", "location": "whole CIF" },
+            { "sourceId": "pub-rutile", "location": "whole article; primary source unmatched" }
+          ],
+          "limitations": ["No open-ended search was performed to locate a primary URL."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement file or supplement was established for inspection.",
+          "evidenceReferences": [
+            { "sourceId": "pub-rutile", "location": "whole article; primary source unmatched" }
+          ],
+          "limitations": ["No open-ended repository search was performed."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "COD 9004141 and AMCSD 0005164 link the accepted CIF to the Meagher & Lager determination.",
+          "evidenceReferences": [
+            { "sourceId": "cif-rutile", "location": "COD/AMCSD identifiers and publication fields" }
+          ],
+          "limitations": ["The bibliographic link is explicit; primary-source numerical reconciliation was not possible."]
+        }
+      },
+      "qualificationStatus": "primary-source-unmatched",
+      "limitations": [
+        "Publication-level coordinate, cell, covariance and uncertainty-model availability remain unknown.",
+        "The accepted CIF alone cannot support uncertainty-aware ranking."
+      ]
+    },
+    {
+      "mineral": "gypsum",
+      "acceptedCif": {
+        "path": "src/data/gypsum.cif",
+        "sha256": "7974b03dd8eecddb694edab459a1e808ee4b5f8515b78cd42410cd98c8528b3b",
+        "byteLength": 8924
+      },
+      "sourceIdentifiers": [
+        { "database": "COD", "identifier": "2300258" }
+      ],
+      "primaryPublication": {
+        "reference": "Henry, Weller & Wilson (2009), Journal of Applied Crystallography 42, 1176-1188",
+        "sourceId": "pub-gypsum",
+        "doi": "10.1107/S0021889809043210"
+      },
+      "primarySourceAccessibility": "inaccessible",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "explicitly-available",
+          "summary": "Parenthetical coordinate e.s.d.s are present for the free coordinates of all seven asymmetric sites in the accepted CIF.",
+          "evidenceReferences": [
+            { "sourceId": "cif-gypsum", "location": "lines 122-128, Ca/S/O/H coordinate rows" }
+          ],
+          "limitations": ["Symmetry-fixed components do not have separate e.s.d.s; no covariance accompanies the marginal values."]
+        },
+        "unitCellUncertainty": {
+          "status": "partially-available",
+          "summary": "The accepted CIF gives e.s.d.s for beta, a, b, c and volume; alpha and gamma are fixed at 90.0 without e.s.d.s.",
+          "evidenceReferences": [
+            { "sourceId": "cif-gypsum", "location": "lines 42-50, _cell_angle_*, _cell_length_* and _cell_volume" }
+          ],
+          "limitations": ["Coverage is partial because alpha and gamma carry no separate e.s.d.s."]
+        },
+        "coordinateCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No coordinate covariance tag or matrix is present in the accepted CIF; the primary article was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-gypsum", "location": "whole CIF; no covariance tags" },
+            { "sourceId": "pub-gypsum", "location": "whole article; publisher page HTTP 403" }
+          ],
+          "limitations": ["Coordinate e.s.d.s do not determine off-diagonal covariance."]
+        },
+        "refinementCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement covariance is present in the accepted CIF; the primary article was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-gypsum", "location": "whole CIF; no _refine_ls_* covariance fields" },
+            { "sourceId": "pub-gypsum", "location": "whole article; publisher page HTTP 403" }
+          ],
+          "limitations": ["No supplement or refinement file was available for inspection."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The accepted CIF contains e.s.d.s but does not describe the refinement uncertainty model; the primary article was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "cif-gypsum", "location": "whole CIF" },
+            { "sourceId": "pub-gypsum", "location": "whole article; publisher page HTTP 403" }
+          ],
+          "limitations": ["The presence of e.s.d.s is not a complete uncertainty-model description."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No refinement file or supplement was established for inspection.",
+          "evidenceReferences": [
+            { "sourceId": "pub-gypsum", "location": "whole article; publisher page HTTP 403" }
+          ],
+          "limitations": ["The blocked route was not retried."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "COD 2300258 and the CIF publication fields link the accepted file to Henry, Weller & Wilson (2009).",
+          "evidenceReferences": [
+            { "sourceId": "cif-gypsum", "location": "COD identifier and _publ_* fields" }
+          ],
+          "limitations": ["The citation and DOI are transcribed from the CIF and were not independently publisher-verified."]
+        }
+      },
+      "qualificationStatus": "cif-only-primary-inaccessible",
+      "limitations": [
+        "Coordinate and partial cell e.s.d.s are usable as marginal uncertainties only.",
+        "Covariance and the refinement uncertainty model remain unknown because the primary article was inaccessible."
+      ]
+    },
+    {
+      "mineral": "pyrite",
+      "acceptedCif": {
+        "path": "src/data/pyrite.cif",
+        "sha256": "218c4c99d66682ecd162eba949e8c2ec062091bf4393bab3fff85038259415d2",
+        "byteLength": 4618
+      },
+      "sourceIdentifiers": [
+        { "database": "publisher-supplement", "identifier": "j-55-01572-sup8.cif#data_NEW5minmill_phase_0" }
+      ],
+      "primaryPublication": {
+        "reference": "McDougall et al. (2022), Journal of Applied Crystallography 55, 1572-1582",
+        "sourceId": "pub-pyrite",
+        "doi": "10.1107/S1600576722009888"
+      },
+      "primarySourceAccessibility": "article-accessible-supplement-inaccessible",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "partially-available",
+          "summary": "The accepted CIF gives an e.s.d. for the single independent sulfur coordinate, 0.38533(11); symmetry-equivalent y/z components and fixed Fe coordinates have no separate e.s.d.s.",
+          "evidenceReferences": [
+            { "sourceId": "cif-pyrite", "location": "lines 94-95, Fe1 and S2 coordinate rows" },
+            { "sourceId": "pub-pyrite", "location": "Section 2.3, refinement of pyrite coordinates and ADPs" }
+          ],
+          "limitations": ["This is one independent coordinate e.s.d., not a full coordinate covariance matrix."]
+        },
+        "unitCellUncertainty": {
+          "status": "partially-available",
+          "summary": "The accepted CIF gives e.s.d.s for a, b, c and volume; the cubic angles are fixed at 90 without e.s.d.s.",
+          "evidenceReferences": [
+            { "sourceId": "cif-pyrite", "location": "lines 45-51, _cell_length_*, _cell_angle_* and _cell_volume" }
+          ],
+          "limitations": ["Angles carry no separate e.s.d.s."]
+        },
+        "coordinateCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "No coordinate covariance was found in the inspected article or accepted CIF; the full supplement could not be re-inspected.",
+          "evidenceReferences": [
+            { "sourceId": "pub-pyrite", "location": "Sections 2.3 and 3.3; no coordinate covariance matrix reported" },
+            { "sourceId": "cif-pyrite", "location": "whole CIF; no covariance tags" },
+            { "sourceId": "sup-pyrite", "location": "whole supplement; live URL returned a proof-of-work challenge" }
+          ],
+          "limitations": ["Supplement-level absence cannot be claimed without inspecting the full file."]
+        },
+        "refinementCovariance": {
+          "status": "unknown-primary-source-inaccessible-or-unmatched",
+          "summary": "The article describes GSAS-II Rietveld refinement and repeat-measurement standard deviations, but no refinement covariance matrix; the supplement was inaccessible.",
+          "evidenceReferences": [
+            { "sourceId": "pub-pyrite", "location": "Section 2.3 and Section 3.3/Table 4" },
+            { "sourceId": "sup-pyrite", "location": "whole supplement; live URL returned a proof-of-work challenge" }
+          ],
+          "limitations": ["Repeatability of phase fractions or crystallite sizes is not coordinate covariance."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "partially-available",
+          "summary": "The article identifies GSAS-II Rietveld refinement, refined pyrite coordinates/ADPs, and five-repeat sample standard deviations for selected QPA parameters.",
+          "evidenceReferences": [
+            { "sourceId": "pub-pyrite", "location": "Section 2.3; Section 3.3; Figures 5-6; Table 4" }
+          ],
+          "limitations": ["The coordinate-level uncertainty model and correlation structure are not specified in the inspected article."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "reported-but-inaccessible",
+          "summary": "The publisher supplement j-55-01572-sup8.cif is explicitly linked and its original hash is frozen, but the live URL returned a proof-of-work challenge.",
+          "evidenceReferences": [
+            { "sourceId": "pub-pyrite", "location": "supporting-information links and Section 2.3" },
+            { "sourceId": "sup-pyrite", "location": "whole supplement; live URL returned a proof-of-work challenge" }
+          ],
+          "limitations": ["The accepted pyrite CIF is a preserved byte-identical datablock slice, not a fresh inspection of all supplement blocks."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "The accepted CIF is the byte-identical data_NEW5minmill_phase_0 slice [6072, 10690) of the frozen publisher supplement.",
+          "evidenceReferences": [
+            { "sourceId": "cif-pyrite", "location": "whole accepted datablock" },
+            { "sourceId": "sup-pyrite", "location": "original bytes [6072, 10690); SHA-256 9650df5d...f28" }
+          ],
+          "limitations": ["The full supplement was not re-downloaded during P1.43; linkage relies on frozen acquisition provenance."]
+        }
+      },
+      "qualificationStatus": "primary-article-qualified-supplement-inaccessible",
+      "limitations": [
+        "Only one independent sulfur coordinate carries an e.s.d. in the accepted CIF.",
+        "Covariance availability remains unknown because the full supplement was inaccessible.",
+        "The article's repeatability statistics concern selected QPA parameters, not coordinate covariance."
+      ]
+    },
+    {
+      "mineral": "forsterite",
+      "acceptedCif": {
+        "path": "src/data/forsterite.cif",
+        "sha256": "550b8c89c617267d39e7cb6a07fe6f55cd2343453c1c45ec77738bf6fd25d9cd",
+        "byteLength": 2490
+      },
+      "sourceIdentifiers": [
+        { "database": "COD", "identifier": "9000319" },
+        { "database": "AMCSD", "identifier": "0000328" }
+      ],
+      "primaryPublication": {
+        "reference": "Smyth & Hazen (1973), American Mineralogist 58, 588-593, forsterite at 25 C",
+        "sourceId": "pub-forsterite"
+      },
+      "primarySourceAccessibility": "accessible",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "explicitly-available",
+          "summary": "Table 4 reports parenthetical e.s.d.s for the eight free room-temperature fractional coordinate values; symmetry-fixed components have no separate e.s.d.s.",
+          "evidenceReferences": [
+            { "sourceId": "pub-forsterite", "location": "printed page 590, Table 4 and footnote defining parenthesized e.s.d.s" },
+            { "sourceId": "cif-forsterite", "location": "lines 63-71, coordinate loop; CIF itself omits the e.s.d.s" }
+          ],
+          "limitations": ["The e.s.d.s are in the primary table, not the accepted CIF; no covariance accompanies them."]
+        },
+        "unitCellUncertainty": {
+          "status": "partially-available",
+          "summary": "Table 3 states that unit-cell errors were estimated at one part per thousand; it does not give component-specific numerical e.s.d.s in the accepted CIF.",
+          "evidenceReferences": [
+            { "sourceId": "pub-forsterite", "location": "printed page 590, Table 3 footnote" },
+            { "sourceId": "cif-forsterite", "location": "lines 42-44, _cell_length_* without e.s.d.s" }
+          ],
+          "limitations": ["The approximate one-part-per-thousand statement is not a component-specific covariance or exact e.s.d. vector."]
+        },
+        "coordinateCovariance": {
+          "status": "not-reported-in-inspected-primary-source",
+          "summary": "No coordinate covariance matrix was found in the inspected primary article.",
+          "evidenceReferences": [
+            { "sourceId": "pub-forsterite", "location": "printed pages 588-593, including Tables 3-4" },
+            { "sourceId": "cif-forsterite", "location": "whole CIF; no covariance tags" }
+          ],
+          "limitations": ["This is an inspected-source finding, not proof that no archive could ever contain a matrix."]
+        },
+        "refinementCovariance": {
+          "status": "not-reported-in-inspected-primary-source",
+          "summary": "The article describes full-matrix least-squares refinement but does not report a refinement covariance matrix.",
+          "evidenceReferences": [
+            { "sourceId": "pub-forsterite", "location": "printed page 589, refinement method; pages 588-593 inspected" }
+          ],
+          "limitations": ["A full-matrix algorithm does not imply that its covariance matrix was published."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "partially-available",
+          "summary": "The article describes full-matrix least-squares refinement, weighting and standard-error estimation, but not a complete covariance model.",
+          "evidenceReferences": [
+            { "sourceId": "pub-forsterite", "location": "printed page 589, refinement method; page 590, Table 4 footnote" }
+          ],
+          "limitations": ["Marginal standard errors do not specify correlations among refined parameters."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "not-reported-in-inspected-primary-source",
+          "summary": "No refinement file or covariance supplement is reported in the inspected article.",
+          "evidenceReferences": [
+            { "sourceId": "pub-forsterite", "location": "printed pages 588-593" }
+          ],
+          "limitations": ["No external archive search was performed."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "COD 9000319 / AMCSD 0000328 and the project's value-by-value reconciliation link the accepted CIF to Smyth & Hazen Table 4.",
+          "evidenceReferences": [
+            { "sourceId": "cif-forsterite", "location": "COD/AMCSD identifiers and publication fields" },
+            { "sourceId": "pub-forsterite", "location": "printed page 590, Table 4 room-temperature block" }
+          ],
+          "limitations": ["The CIF omits e.s.d.s that are present in the primary table."]
+        }
+      },
+      "qualificationStatus": "primary-source-qualified",
+      "limitations": [
+        "Coordinate e.s.d.s are available only through the matched primary table, not the accepted CIF.",
+        "Cell uncertainty is approximate and covariance is not reported in the inspected source.",
+        "Marginal e.s.d.s alone do not support full uncertainty propagation."
+      ]
+    },
+    {
+      "mineral": "grossular",
+      "acceptedCif": {
+        "path": "src/data/grossular.cif",
+        "sha256": "8871e6b800ee64ea1ec4c1c04ea746ac463b6a367283357981a6539f6ecf94c8",
+        "byteLength": 4037
+      },
+      "sourceIdentifiers": [
+        { "database": "COD", "identifier": "9000439" },
+        { "database": "AMCSD", "identifier": "0000450" }
+      ],
+      "primaryPublication": {
+        "reference": "Meagher (1975), American Mineralogist 60, 218-228, grossularite at 25 C",
+        "sourceId": "pub-grossular"
+      },
+      "primarySourceAccessibility": "accessible",
+      "evidence": {
+        "coordinateEsd": {
+          "status": "partially-available",
+          "summary": "Table 2 gives parenthetical e.s.d.s for the oxygen positional parameters; cation positions are symmetry-fixed special positions.",
+          "evidenceReferences": [
+            { "sourceId": "pub-grossular", "location": "printed page 220, Table 2 and footnote" },
+            { "sourceId": "cif-grossular", "location": "lines 160-167, coordinate loop; CIF itself omits e.s.d.s" }
+          ],
+          "limitations": ["Only the structurally free oxygen position carries coordinate e.s.d.s; no covariance is reported."]
+        },
+        "unitCellUncertainty": {
+          "status": "explicitly-available",
+          "summary": "Table 1 gives the 25 C grossularite cubic cell edge as 11.845(2) A.",
+          "evidenceReferences": [
+            { "sourceId": "pub-grossular", "location": "printed page 219, Table 1 and e.s.d. footnote" },
+            { "sourceId": "cif-grossular", "location": "lines 39-41, CIF value 11.846 without e.s.d." }
+          ],
+          "limitations": ["The publication value 11.845(2) A differs in the last digit from the accepted CIF value 11.846 A; the discrepancy is preserved, not corrected."]
+        },
+        "coordinateCovariance": {
+          "status": "not-reported-in-inspected-primary-source",
+          "summary": "No coordinate covariance matrix was found in the inspected primary article.",
+          "evidenceReferences": [
+            { "sourceId": "pub-grossular", "location": "printed pages 218-228, including Tables 1-6" },
+            { "sourceId": "cif-grossular", "location": "whole CIF; no covariance tags" }
+          ],
+          "limitations": ["This is an inspected-source finding, not proof that no archive could ever contain a matrix."]
+        },
+        "refinementCovariance": {
+          "status": "not-reported-in-inspected-primary-source",
+          "summary": "The article describes full-matrix least-squares refinement and standard-error calculation but does not report a refinement covariance matrix.",
+          "evidenceReferences": [
+            { "sourceId": "pub-grossular", "location": "printed pages 219-220, Refinements section and Table 2 footnote" }
+          ],
+          "limitations": ["A full-matrix algorithm and marginal standard errors do not establish published covariance."]
+        },
+        "refinementUncertaintyModel": {
+          "status": "partially-available",
+          "summary": "The article describes modified ORRFS full-matrix least-squares refinement, weighting and ORRFS standard-error calculation.",
+          "evidenceReferences": [
+            { "sourceId": "pub-grossular", "location": "printed page 219, Refinements section; page 220, standard-error statement" }
+          ],
+          "limitations": ["The correlation structure among refined parameters is not reported."]
+        },
+        "refinementFilesAndSupplements": {
+          "status": "not-reported-in-inspected-primary-source",
+          "summary": "No refinement file or covariance supplement is reported in the inspected article.",
+          "evidenceReferences": [
+            { "sourceId": "pub-grossular", "location": "printed pages 218-228" }
+          ],
+          "limitations": ["No external archive search was performed."]
+        },
+        "determinationLinkage": {
+          "status": "explicitly-available",
+          "summary": "COD 9000439 / AMCSD 0000450 and the project's primary-source reconciliation link the accepted CIF to Meagher's grossularite determination.",
+          "evidenceReferences": [
+            { "sourceId": "cif-grossular", "location": "COD/AMCSD identifiers and publication fields" },
+            { "sourceId": "pub-grossular", "location": "printed pages 219-220, Tables 1-2" }
+          ],
+          "limitations": ["The CIF omits the primary-table e.s.d.s and differs from the publication cell edge in the last digit."]
+        }
+      },
+      "qualificationStatus": "primary-source-qualified",
+      "limitations": [
+        "Only oxygen positional e.s.d.s are available because cation positions are symmetry-fixed.",
+        "The publication/CIF cell-edge last-digit discrepancy remains unresolved.",
+        "Covariance is not reported in the inspected source, so full uncertainty propagation is unsupported."
+      ]
+    }
+  ],
+  "scientificImplications": [
+    {
+      "id": "usable-coordinate-esds",
+      "conclusion": "Gypsum and forsterite have explicit coordinate e.s.d. evidence, while pyrite and grossular have partial coordinate e.s.d. evidence. These marginal values are usable evidence inputs but are not covariance matrices.",
+      "affectedInvestigations": ["investigation-2", "investigation-3", "investigation-4", "investigation-6", "investigation-7", "investigation-8"],
+      "limitations": ["No propagation was performed.", "Symmetry-fixed coordinates do not acquire independent e.s.d.s.", "Marginal e.s.d.s omit correlations."]
+    },
+    {
+      "id": "forsterite-primary-qualification",
+      "conclusion": "The matched forsterite primary table supplies coordinate e.s.d.s that are absent from the accepted CIF. This materially improves the evidence map for the reference determination used in Investigations 2, 3 and 6, but does not by itself establish ranking stability.",
+      "affectedInvestigations": ["investigation-2", "investigation-3", "investigation-6"],
+      "limitations": ["The P1.40 statement that the CIF provides no coordinate e.s.d.s remains true and is not retrospectively edited.", "The PFO/RFO replication CIFs are outside the nine-mineral P1.43 scope.", "No covariance is reported in the inspected forsterite source."]
+    },
+    {
+      "id": "grossular-primary-qualification",
+      "conclusion": "The matched grossular primary source supplies oxygen positional e.s.d.s and a cell-edge e.s.d., but the beryl side of Investigation 7 remains primary-inaccessible and neither side has inspected covariance evidence.",
+      "affectedInvestigations": ["investigation-4", "investigation-7", "investigation-8"],
+      "limitations": ["The improvement is one-sided for Investigation 7.", "The publication/CIF cell-edge discrepancy is preserved.", "No significance or ranking-stability claim follows."]
+    },
+    {
+      "id": "covariance-boundary",
+      "conclusion": "No inspected source provides a coordinate covariance or refinement covariance matrix for any of the nine accepted determinations. Full uncertainty propagation into bond lengths, angles or distortion metrics is therefore unsupported.",
+      "affectedInvestigations": ["investigation-1", "investigation-2", "investigation-3", "investigation-4", "investigation-5", "investigation-6", "investigation-7", "investigation-8"],
+      "limitations": ["For six minerals the primary source is inaccessible or unmatched, so their covariance status is unknown rather than proven absent.", "For forsterite and grossular, absence is limited to the inspected primary source.", "For pyrite, the inaccessible supplement prevents a supplement-level absence claim."]
+    },
+    {
+      "id": "cif-only-insufficiency",
+      "conclusion": "CIF-only data are insufficient for uncertainty-aware ranking across the nine-mineral inventory: seven accepted CIFs lack coordinate e.s.d.s, gypsum and pyrite provide only marginal e.s.d.s, and none provides covariance.",
+      "affectedInvestigations": ["investigation-1", "investigation-2", "investigation-3", "investigation-4", "investigation-5", "investigation-6", "investigation-7", "investigation-8"],
+      "limitations": ["Operational tolerances are not statistical thresholds.", "No uncertainty propagation or significance calculation was performed."]
+    },
+    {
+      "id": "primary-source-gaps",
+      "conclusion": "Quartz, halite, calcite, beryl, rutile and gypsum remain limited by inaccessible or unmatched primary evidence. Investigations dominated by beryl, including Investigations 1, 5 and 7, gain no new experimental uncertainty evidence from P1.43.",
+      "affectedInvestigations": ["investigation-1", "investigation-4", "investigation-5", "investigation-7", "investigation-8"],
+      "limitations": ["A failed bounded retrieval is recorded as unknown, not as proof that uncertainties were never published.", "No failed P1.39 search was repeated."]
+    }
+  ],
+  "limitations": [
+    "This is an evidence-availability audit, not an uncertainty calculation or statistical analysis.",
+    "Primary-source accessibility is point-in-time and environment-specific.",
+    "No covariance matrix, correlation coefficient or uncertainty value was invented or inferred.",
+    "Database metadata and CIF decimal precision are not treated as proof that covariance exists.",
+    "The accepted CIFs, eight investigation manifests, P1.35 manifest, P1.40 synthesis and all accepted results remain unchanged.",
+    "P1.43 is additive qualification of the evidence boundary and does not reopen P1.25, P1.25a, P1.26 or P1.39."
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mineralverse.local/schema/investigation-manifest-1.0.0.json",
+  "title": "MineralVerse Investigation Evidence Manifest",
+  "description": "Deterministic, timestamp-free evidence ledger for one registered investigation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "manifestVersion",
+    "schemaVersion",
+    "investigation",
+    "question",
+    "sources",
+    "sample",
+    "specimens",
+    "conditions",
+    "methods",
+    "results",
+    "verification",
+    "conclusion",
+    "limitations",
+    "evidenceGaps",
+    "timestampPolicy"
+  ],
+  "properties": {
+    "format": { "const": "mineralverse-investigation-manifest" },
+    "manifestVersion": { "const": 1 },
+    "schemaVersion": { "const": "1.0.0" },
+    "investigation": { "$ref": "#/definitions/Investigation" },
+    "question": { "$ref": "#/definitions/Question" },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/Source" } },
+    "sample": { "$ref": "#/definitions/Sample" },
+    "specimens": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/Specimen" } },
+    "conditions": { "type": "array", "items": { "$ref": "#/definitions/Condition" } },
+    "methods": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/Method" } },
+    "results": { "$ref": "#/definitions/Results" },
+    "verification": { "$ref": "#/definitions/Verification" },
+    "conclusion": { "$ref": "#/definitions/Conclusion" },
+    "limitations": { "$ref": "#/definitions/Limitations" },
+    "evidenceGaps": { "type": "array", "items": { "$ref": "#/definitions/EvidenceGap" } },
+    "timestampPolicy": { "$ref": "#/definitions/TimestampPolicy" }
+  },
+  "definitions": {
+    "Text": { "type": "string" },
+    "NullableText": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "StringList": { "type": "array", "items": { "type": "string" } },
+    "Sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "RepositoryPath": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+" },
+    "EvidencePointer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "pointer"],
+      "properties": {
+        "path": { "$ref": "#/definitions/RepositoryPath" },
+        "pointer": { "type": "string" }
+      }
+    },
+    "ImplementationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "role"],
+      "properties": {
+        "path": { "$ref": "#/definitions/RepositoryPath" },
+        "role": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Investigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "ordinal", "title", "milestone", "milestoneReference", "legacy"],
+      "properties": {
+        "id": { "enum": ["investigation-1", "investigation-2", "investigation-3", "investigation-4", "investigation-5", "investigation-6", "investigation-7", "investigation-8"] },
+        "ordinal": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "title": { "type": "string", "minLength": 1 },
+        "milestone": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+        "milestoneReference": { "type": "string", "minLength": 1 },
+        "legacy": { "type": "boolean" }
+      }
+    },
+    "Question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "scope", "hypothesis", "hypothesisStatus", "decisionRule", "evidence"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 },
+        "hypothesis": { "$ref": "#/definitions/NullableText" },
+        "hypothesisStatus": { "enum": ["stated", "not-stated", "descriptive-question"] },
+        "decisionRule": { "$ref": "#/definitions/NullableText" },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/EvidencePointer" } }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mineral", "formula", "identifiers", "path", "bundlePath", "sha256", "byteLength", "role"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "mineral": { "type": "string", "minLength": 1 },
+        "formula": { "type": "string", "minLength": 1 },
+        "identifiers": { "$ref": "#/definitions/StringList" },
+        "path": { "$ref": "#/definitions/RepositoryPath" },
+        "bundlePath": { "$ref": "#/definitions/RepositoryPath" },
+        "sha256": { "$ref": "#/definitions/Sha256" },
+        "byteLength": { "type": "integer", "minimum": 1 },
+        "role": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "label", "siteIndex", "multiplicity", "coordination"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "siteIndex": { "type": "integer", "minimum": 0 },
+        "multiplicity": { "type": "integer", "minimum": 1 },
+        "coordination": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "ObservationUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definition", "count", "symmetryCopiesAreIndependent", "specimenIndependence"],
+      "properties": {
+        "definition": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 1 },
+        "symmetryCopiesAreIndependent": { "const": false },
+        "specimenIndependence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mineralIds", "structureIds", "sites", "observationUnit"],
+      "properties": {
+        "mineralIds": { "$ref": "#/definitions/StringList" },
+        "structureIds": { "$ref": "#/definitions/StringList" },
+        "sites": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/Site" } },
+        "observationUnit": { "$ref": "#/definitions/ObservationUnit" }
+      }
+    },
+    "Specimen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "relationship", "independence", "detail"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "relationship": { "type": "string", "minLength": 1 },
+        "independence": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "field", "value", "status", "detail"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "field": { "type": "string", "minLength": 1 },
+        "value": { "$ref": "#/definitions/NullableText" },
+        "status": { "enum": ["reported", "not-machine-readable", "not-reported", "not-applicable", "unknown"] },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quantity", "value", "unit", "purpose", "scientificUncertainty"],
+      "properties": {
+        "quantity": { "type": "string", "minLength": 1 },
+        "value": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "minLength": 1 },
+        "purpose": { "enum": ["reproducibility", "operational-decision"] },
+        "scientificUncertainty": { "const": false }
+      }
+    },
+    "Method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "version", "definition", "implementationRefs", "gates", "tolerances"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "definition": { "type": "string", "minLength": 1 },
+        "implementationRefs": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/ImplementationRef" } },
+        "gates": { "$ref": "#/definitions/StringList" },
+        "tolerances": { "type": "array", "items": { "$ref": "#/definitions/Tolerance" } }
+      }
+    },
+    "Observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "group", "subject", "quantity", "value", "unit", "evidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "group": { "type": "string", "minLength": 1 },
+        "subject": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "string", "minLength": 1 },
+        "value": { "anyOf": [{ "type": "number" }, { "type": "string" }, { "type": "boolean" }] },
+        "unit": { "type": "string" },
+        "evidence": { "$ref": "#/definitions/EvidencePointer" }
+      }
+    },
+    "Results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scientificOutcome", "outcomeEvidence", "summary", "observations"],
+      "properties": {
+        "scientificOutcome": { "type": "string", "minLength": 1 },
+        "outcomeEvidence": { "$ref": "#/definitions/EvidencePointer" },
+        "summary": { "type": "string", "minLength": 1 },
+        "observations": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/Observation" } }
+      }
+    },
+    "VerificationArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "kind", "role"],
+      "properties": {
+        "path": { "$ref": "#/definitions/RepositoryPath" },
+        "sha256": { "$ref": "#/definitions/Sha256" },
+        "kind": { "enum": ["accepted-verifier-json", "accepted-verifier-markdown", "legacy-transcription", "browser-evidence", "related-review", "related-unresolved"] },
+        "role": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "independentImplementation", "artifacts", "notes", "gaps"],
+      "properties": {
+        "status": { "enum": ["pass", "legacy-unverified", "review", "unresolved", "fail", "not-established"] },
+        "independentImplementation": { "type": "boolean" },
+        "artifacts": { "type": "array", "items": { "$ref": "#/definitions/VerificationArtifact" } },
+        "notes": { "$ref": "#/definitions/StringList" },
+        "gaps": { "$ref": "#/definitions/StringList" }
+      }
+    },
+    "Conclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "boundaries"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "boundaries": { "$ref": "#/definitions/StringList" }
+      }
+    },
+    "Uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinateEsds", "covariance", "propagation", "tolerancesAreScientificUncertainty"],
+      "properties": {
+        "coordinateEsds": { "$ref": "#/definitions/NullableText" },
+        "covariance": { "$ref": "#/definitions/NullableText" },
+        "propagation": { "const": "not-performed" },
+        "tolerancesAreScientificUncertainty": { "const": false }
+      }
+    },
+    "Limitations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items", "uncertainty", "independence"],
+      "properties": {
+        "items": { "$ref": "#/definitions/StringList" },
+        "uncertainty": { "$ref": "#/definitions/Uncertainty" },
+        "independence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "EvidenceGap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "detail", "impact"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "status": { "enum": ["missing-artifact", "not-reported", "not-machine-readable", "not-established", "unavailable", "not-performed", "omitted-large-artifact"] },
+        "detail": { "type": "string", "minLength": 1 },
+        "impact": { "type": "string", "minLength": 1 }
+      }
+    },
+    "TimestampPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedAt", "policy", "archiveMtime"],
+      "properties": {
+        "generatedAt": { "const": null },
+        "policy": { "const": "no-current-time" },
+        "archiveMtime": { "const": "1980-01-01T00:00:00Z" }
+      }
+    }
+  }
+}

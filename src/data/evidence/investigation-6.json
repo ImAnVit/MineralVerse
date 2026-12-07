@@ -1,0 +1,310 @@
+{
+  "format": "mineralverse-investigation-manifest",
+  "manifestVersion": 1,
+  "schemaVersion": "1.0.0",
+  "investigation": {
+    "id": "investigation-6",
+    "ordinal": 6,
+    "title": "Registered forsterite Mg1/Mg2 replication",
+    "milestone": "P1.32",
+    "milestoneReference": "Accepted P1.32 verification: verification/p1.32/forsterite-mg-replication-verification.json",
+    "legacy": false
+  },
+  "question": {
+    "text": "Do PFO and RFO reproduce the reference Mg1/Mg2 metric ordering?",
+    "scope": "Point-estimate comparison of one accepted reference determination and two separately synthesised replication specimens. PFO and RFO come from one 2024 study and are not independent replications of that study.",
+    "hypothesis": "In the reference, PFO and RFO, Baur distortion Δ is higher at Mg2, while quadratic elongation λ and angular variance σ² are higher at Mg1.",
+    "hypothesisStatus": "stated",
+    "decisionRule": "Every frozen CIF must pass identity, parse, Pnma symmetry, site-correspondence, oxygen-only CN6, octahedral-topology and tetrahedral Si–O sanity gates. Each determination must then satisfy Δ(Mg2) > Δ(Mg1), λ(Mg1) > λ(Mg2) and σ²(Mg1) > σ²(Mg2). Only then is overall point-estimate replication supported. Exact point estimates decide the ordering; reproducibility tolerances apply only to production–independent numerical comparison.",
+    "evidence": [
+      {
+        "path": "verification/p1.32/forsterite-mg-replication-verification.json",
+        "pointer": "/question"
+      },
+      {
+        "path": "verification/p1.32/forsterite-mg-replication-verification.json",
+        "pointer": "/productionResult/limitations/1"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "reference",
+      "mineral": "Forsterite",
+      "formula": "Mg2SiO4",
+      "identifiers": ["COD 9000319", "AMCSD 0000328"],
+      "path": "src/data/forsterite.cif",
+      "bundlePath": "sources/forsterite.cif",
+      "sha256": "550b8c89c617267d39e7cb6a07fe6f55cd2343453c1c45ec77738bf6fd25d9cd",
+      "byteLength": 2490,
+      "role": "Accepted synthetic-forsterite reference determination; Smyth and Hazen (1973)"
+    },
+    {
+      "id": "pfo",
+      "mineral": "Forsterite",
+      "formula": "Mg2SiO4",
+      "identifiers": ["COD 1572968"],
+      "path": "src/data/forsterite-pfo.cif",
+      "bundlePath": "sources/forsterite-pfo.cif",
+      "sha256": "6e42f9b34a974b35fc1ea90a5a224f5fb1efbb3cb3dce3daa8488cef32d74151",
+      "byteLength": 5245,
+      "role": "PFO replication specimen synthesised by ball milling; Hanafi et al. (2024)"
+    },
+    {
+      "id": "rfo",
+      "mineral": "Forsterite",
+      "formula": "Mg2SiO4",
+      "identifiers": ["COD 1572969"],
+      "path": "src/data/forsterite-rfo.cif",
+      "bundlePath": "sources/forsterite-rfo.cif",
+      "sha256": "3b4bd2cb7ea445b606eed750e6ab67cde94a764a83682b12436b74420013d9cc",
+      "byteLength": 5289,
+      "role": "RFO replication specimen synthesised by reverse-strike co-precipitation; Hanafi et al. (2024)"
+    }
+  ],
+  "sample": {
+    "mineralIds": ["forsterite"],
+    "structureIds": ["reference", "pfo", "rfo"],
+    "sites": [
+      { "sourceId": "reference", "label": "Mg1", "siteIndex": 0, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "reference", "label": "Mg2", "siteIndex": 1, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "reference", "label": "Si", "siteIndex": 2, "multiplicity": 4, "coordination": 4 },
+      { "sourceId": "pfo", "label": "Mg1", "siteIndex": 0, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "pfo", "label": "Mg2", "siteIndex": 1, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "pfo", "label": "Si1", "siteIndex": 2, "multiplicity": 4, "coordination": 4 },
+      { "sourceId": "rfo", "label": "Mg1", "siteIndex": 0, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "rfo", "label": "Mg2", "siteIndex": 1, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "rfo", "label": "Si1", "siteIndex": 2, "multiplicity": 4, "coordination": 4 }
+    ],
+    "observationUnit": {
+      "definition": "One crystallographic Mg1/Mg2 site pair per determination, giving six MgO6 octahedral observations across three determinations. The single SiO4 tetrahedron in each determination is a structural sanity gate, not an additional specimen or distortion endpoint.",
+      "count": 6,
+      "symmetryCopiesAreIndependent": false,
+      "specimenIndependence": "Three determinations represent three synthesised specimens. PFO and RFO are separate specimens from the same 2024 study, not independent study replications; symmetry copies and multiplicities are not independent observations."
+    }
+  },
+  "specimens": [
+    {
+      "sourceId": "reference",
+      "relationship": "Accepted reference determination",
+      "independence": "single-reference-specimen",
+      "detail": "Pure synthetic forsterite from Smyth and Hazen (1973), COD 9000319, revision 303136."
+    },
+    {
+      "sourceId": "pfo",
+      "relationship": "Replication specimen",
+      "independence": "separately-synthesised-specimen-not-independent-study",
+      "detail": "Pure forsterite synthesised by ball milling in Hanafi et al. (2024), COD 1572968, revision 295660."
+    },
+    {
+      "sourceId": "rfo",
+      "relationship": "Replication specimen",
+      "independence": "separately-synthesised-specimen-not-independent-study",
+      "detail": "Regolith forsterite synthesised by reverse-strike co-precipitation in the same Hanafi et al. (2024) study as PFO, COD 1572969, revision 295660."
+    }
+  ],
+  "conditions": [
+    {
+      "sourceId": "reference",
+      "field": "temperature",
+      "value": "298.15 K",
+      "status": "reported",
+      "detail": "The accepted registration and CIF report 298.15 K."
+    },
+    {
+      "sourceId": "reference",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The accepted P1.32 registration records pressure as null; no pressure is inferred."
+    },
+    {
+      "sourceId": "pfo",
+      "field": "temperature",
+      "value": "295(2) K",
+      "status": "reported",
+      "detail": "The accepted registration and CIF report 295(2) K."
+    },
+    {
+      "sourceId": "pfo",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The accepted P1.32 registration records pressure as null; no pressure is inferred."
+    },
+    {
+      "sourceId": "rfo",
+      "field": "temperature",
+      "value": "295(2) K",
+      "status": "reported",
+      "detail": "The accepted registration and CIF report 295(2) K."
+    },
+    {
+      "sourceId": "rfo",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The accepted P1.32 registration records pressure as null; no pressure is inferred."
+    }
+  ],
+  "methods": [
+    {
+      "id": "forsterite-mgo6-sio4-geometry",
+      "name": "Frozen forsterite MgO6 geometry with SiO4 sanity gate",
+      "version": "P1.32 accepted production and independent implementations",
+      "definition": "Bond rule: d ≤ 1.25 × (r_cov_i + r_cov_j), with d ≥ 0.4 Å. Use a 1×1×1 core plus one boundary shell and the fixed Mg–O cutoff 2.5875 Å. For each oxygen-only CN6 Mg octahedron, l̄ = Σlᵢ/6, Δ = (100/6)Σ|lᵢ − l̄|/l̄, λ = (1/6)Σ(lᵢ/l₀)² with l₀ = ∛(3V/4), and σ² = Σ(θᵢ − 90°)²/11 over twelve topology-defined cis angles. Three trans pairs are excluded by topology, never angle proximity. The single SiO4 tetrahedron per CIF must contain exactly four oxygen ligands with all finite Si–O distances in 1.55–1.85 Å; it is a structural gate and no tetrahedral distortion value is reported. For context, the shared tetrahedral metric definitions use six angles about 109.4712°, σ² denominator 5 and l₀ = ∛(9√3V/8). Analyse each determination separately; do not pool raw magnitudes or form a composite score.",
+      "implementationRefs": [
+        { "path": "src/lib/forsteriteMgReplication.ts", "role": "Registered production analysis and structural gates" },
+        { "path": "src/lib/environment.ts", "role": "Production covalent-radius bond rule and coordination shells" },
+        { "path": "src/lib/polyhedral.ts", "role": "Production octahedral and tetrahedral metric definitions" },
+        { "path": "verification/p1.32/independent-cif.mjs", "role": "Independent direct-CIF parser, symmetry expansion and geometry" },
+        { "path": "verification/p1.32/comparison.mjs", "role": "Independent comparison, registered outcomes and reproducibility tolerances" }
+      ],
+      "gates": [
+        "All three actual bundled CIF byte strings must match their frozen SHA-256 identities before analysis proceeds.",
+        "Each CIF must parse and symmetry-expand without errors as closed Pnma (#62), orthorhombic, with eight valid operations including identity.",
+        "Each determination must contain exactly one Mg1 and one Mg2 site, both multiplicity 4. Mg1 must be the inversion site at (0,0,0); Mg2 must correspond to the registered mirror site near x = 0, y = 0.2774, with z = 0.25 or the equivalent 0.75 representation.",
+        "Under the bond rule and 2.5875 Å Mg–O cutoff, Mg1 and Mg2 must each have exactly six finite oxygen-only bonds.",
+        "Each Mg shell must have a unique octahedral topology, an enclosed centre, three disjoint trans pairs, twelve cis angles and finite supporting geometry and metrics.",
+        "Tetrahedral sanity gate: exactly one crystallographic Si site with exactly four finite oxygen-only Si–O bonds, all within 1.55–1.85 Å.",
+        "Each metric ordering is evaluated at full precision. An exact equality is a tie, not the expected higher-site ordering; display rounding does not affect the decision.",
+        "Production and independent bond, angle, mean bond length, reference distance, Δ, λ, σ² and minimum Si–O observations must agree within the frozen reproducibility tolerances, with zero unexplained discrepancies."
+      ],
+      "tolerances": [
+        { "quantity": "bondLengthAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleDegrees", "value": 1e-8, "unit": "°", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "meanBondLengthAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "referenceDistanceAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "baurPercent", "value": 1e-8, "unit": "%", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "quadraticElongation", "value": 1e-10, "unit": "dimensionless", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleVarianceDegreesSquared", "value": 1e-8, "unit": "°²", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "siOBondLengthAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false }
+      ]
+    }
+  ],
+  "results": {
+    "scientificOutcome": "supported",
+    "outcomeEvidence": {
+      "path": "verification/p1.32/forsterite-mg-replication-verification.json",
+      "pointer": "/overall"
+    },
+    "summary": "Overall point-estimate replication is supported: the reference, PFO and RFO each reproduce Δ → Mg2, λ → Mg1 and σ² → Mg1. PFO and RFO are two specimens from one 2024 study, not independent study replications.",
+    "observations": [
+      { "id": "reference-mg1-delta", "group": "reference", "subject": "reference Mg1", "quantity": "Baur distortion Δ", "value": 1.1767022732463877, "unit": "%", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/0/mg1" } },
+      { "id": "reference-mg2-delta", "group": "reference", "subject": "reference Mg2", "quantity": "Baur distortion Δ", "value": 3.3257229362635123, "unit": "%", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/0/mg2" } },
+      { "id": "reference-mg1-lambda", "group": "reference", "subject": "reference Mg1", "quantity": "Quadratic elongation λ", "value": 1.027186643321888, "unit": "dimensionless", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/1/mg1" } },
+      { "id": "reference-mg2-lambda", "group": "reference", "subject": "reference Mg2", "quantity": "Quadratic elongation λ", "value": 1.026305554060587, "unit": "dimensionless", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/1/mg2" } },
+      { "id": "reference-mg1-sigma2", "group": "reference", "subject": "reference Mg1", "quantity": "Angular variance σ²", "value": 96.30492413922353, "unit": "°²", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/2/mg1" } },
+      { "id": "reference-mg2-sigma2", "group": "reference", "subject": "reference Mg2", "quantity": "Angular variance σ²", "value": 90.57170916567343, "unit": "°²", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/2/mg2" } },
+      { "id": "pfo-mg1-delta", "group": "pfo", "subject": "PFO Mg1", "quantity": "Baur distortion Δ", "value": 1.124731049414523, "unit": "%", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/0/mg1" } },
+      { "id": "pfo-mg2-delta", "group": "pfo", "subject": "PFO Mg2", "quantity": "Baur distortion Δ", "value": 3.061003150430206, "unit": "%", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/0/mg2" } },
+      { "id": "pfo-mg1-lambda", "group": "pfo", "subject": "PFO Mg1", "quantity": "Quadratic elongation λ", "value": 1.0315209911370793, "unit": "dimensionless", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/1/mg1" } },
+      { "id": "pfo-mg2-lambda", "group": "pfo", "subject": "PFO Mg2", "quantity": "Quadratic elongation λ", "value": 1.0279552584727902, "unit": "dimensionless", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/1/mg2" } },
+      { "id": "pfo-mg1-sigma2", "group": "pfo", "subject": "PFO Mg1", "quantity": "Angular variance σ²", "value": 110.95717610840994, "unit": "°²", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/2/mg1" } },
+      { "id": "pfo-mg2-sigma2", "group": "pfo", "subject": "PFO Mg2", "quantity": "Angular variance σ²", "value": 97.21632807561281, "unit": "°²", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/2/mg2" } },
+      { "id": "rfo-mg1-delta", "group": "rfo", "subject": "RFO Mg1", "quantity": "Baur distortion Δ", "value": 1.0535000203164682, "unit": "%", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/0/mg1" } },
+      { "id": "rfo-mg2-delta", "group": "rfo", "subject": "RFO Mg2", "quantity": "Baur distortion Δ", "value": 3.0938334931437197, "unit": "%", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/0/mg2" } },
+      { "id": "rfo-mg1-lambda", "group": "rfo", "subject": "RFO Mg1", "quantity": "Quadratic elongation λ", "value": 1.0306754706084564, "unit": "dimensionless", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/1/mg1" } },
+      { "id": "rfo-mg2-lambda", "group": "rfo", "subject": "RFO Mg2", "quantity": "Quadratic elongation λ", "value": 1.0279195699744352, "unit": "dimensionless", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/1/mg2" } },
+      { "id": "rfo-mg1-sigma2", "group": "rfo", "subject": "RFO Mg1", "quantity": "Angular variance σ²", "value": 108.3665908662163, "unit": "°²", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/2/mg1" } },
+      { "id": "rfo-mg2-sigma2", "group": "rfo", "subject": "RFO Mg2", "quantity": "Angular variance σ²", "value": 96.87901347354469, "unit": "°²", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/2/mg2" } },
+      { "id": "reference-delta-outcome", "group": "metric-outcome", "subject": "reference Δ", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/0/outcome" } },
+      { "id": "reference-lambda-outcome", "group": "metric-outcome", "subject": "reference λ", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/1/outcome" } },
+      { "id": "reference-sigma2-outcome", "group": "metric-outcome", "subject": "reference σ²", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/metrics/2/outcome" } },
+      { "id": "pfo-delta-outcome", "group": "metric-outcome", "subject": "PFO Δ", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/0/outcome" } },
+      { "id": "pfo-lambda-outcome", "group": "metric-outcome", "subject": "PFO λ", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/1/outcome" } },
+      { "id": "pfo-sigma2-outcome", "group": "metric-outcome", "subject": "PFO σ²", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/metrics/2/outcome" } },
+      { "id": "rfo-delta-outcome", "group": "metric-outcome", "subject": "RFO Δ", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/0/outcome" } },
+      { "id": "rfo-lambda-outcome", "group": "metric-outcome", "subject": "RFO λ", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/1/outcome" } },
+      { "id": "rfo-sigma2-outcome", "group": "metric-outcome", "subject": "RFO σ²", "quantity": "Registered metric outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/metrics/2/outcome" } },
+      { "id": "reference-determination-outcome", "group": "determination-outcome", "subject": "reference", "quantity": "Registered determination outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/0/overall" } },
+      { "id": "pfo-determination-outcome", "group": "determination-outcome", "subject": "PFO", "quantity": "Registered determination outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/1/overall" } },
+      { "id": "rfo-determination-outcome", "group": "determination-outcome", "subject": "RFO", "quantity": "Registered determination outcome", "value": "reproduced", "unit": "", "evidence": { "path": "verification/p1.32/forsterite-mg-replication-verification.json", "pointer": "/productionResult/determinations/2/overall" } }
+    ]
+  },
+  "verification": {
+    "status": "pass",
+    "independentImplementation": true,
+    "artifacts": [
+      {
+        "path": "verification/p1.32/forsterite-mg-replication-verification.json",
+        "sha256": "b75d03d002da306d4961de36183c3b6e3c96dcbe02249d68f82d9d809e66afd5",
+        "kind": "accepted-verifier-json",
+        "role": "Accepted P1.32 machine-readable verification, values, decisions, tolerances and limitations"
+      },
+      {
+        "path": "verification/p1.32/forsterite-mg-replication-verification.md",
+        "sha256": "a8909ce06e8b7c9897b51b293224a0085349e80e4c20da600b6602416f9d7f04",
+        "kind": "accepted-verifier-markdown",
+        "role": "Accepted human-readable P1.32 verification report"
+      }
+    ],
+    "notes": [
+      "P1.32 status is pass with zero unexplained production–independent discrepancies.",
+      "The independent verifier parses the frozen CIFs directly and imports no production geometry or analysis module.",
+      "The reference, PFO and RFO each reproduce all three registered point-estimate orderings.",
+      "The frozen numerical tolerances are reproducibility checks, not scientific uncertainties."
+    ],
+    "gaps": [
+      "Refinement covariance is unavailable, so no e.s.d. propagation, significance test or uncertainty-aware ranking is supported.",
+      "Pressure is null for all three accepted registrations.",
+      "PFO and RFO share one 2024 study and cannot establish independent study-level replication."
+    ]
+  },
+  "conclusion": {
+    "text": "Point-estimate replication is supported for the registered forsterite Mg1/Mg2 orderings in the reference, PFO and RFO determinations.",
+    "boundaries": [
+      "PFO and RFO are two specimens from one 2024 study, not independent replications of the study.",
+      "The result concerns point estimates only and does not establish uncertainty-aware ranking stability or statistical significance.",
+      "Symmetry copies and crystallographic multiplicities are not independent observations.",
+      "No causal or universal conclusion about forsterite distortion is drawn.",
+      "Raw metric magnitudes are not pooled across determinations and no composite score is formed.",
+      "CFO, HFO and COD 9000535 are excluded and do not increase sample size."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "Only two separately synthesised replication specimens are compared with one accepted reference determination.",
+      "PFO and RFO both originate from Hanafi et al. (2024), so they are not independent replications of the study itself.",
+      "Reference temperature is 298.15 K and PFO/RFO temperatures are 295(2) K; pressure is null for all three registrations.",
+      "No refinement covariance is available. Coordinate e.s.d. values, where present in the CIFs, are not propagated and no uncertainty-aware ranking or significance test is supported.",
+      "Point-estimate agreement is not uncertainty-aware ranking stability; small numerical differences carry no significance claim.",
+      "Symmetry copies and site multiplicities are not independent observations.",
+      "No causal or universal conclusion about forsterite distortion is drawn.",
+      "No raw metric magnitudes are pooled across determinations and no composite score is formed.",
+      "Numerical tolerances are reproducibility thresholds, not scientific uncertainties."
+    ],
+    "uncertainty": {
+      "coordinateEsds": "Reference coordinates report no e.s.d.; PFO and RFO coordinate e.s.d. values appear in CIF parentheses, but refinement covariance is unavailable.",
+      "covariance": "unavailable",
+      "propagation": "not-performed",
+      "tolerancesAreScientificUncertainty": false
+    },
+    "independence": "Three synthesised specimens are represented. PFO and RFO are separate specimens from one 2024 study, not independent study replications; symmetry-generated copies are not independent observations."
+  },
+  "evidenceGaps": [
+    {
+      "id": "refinement-covariance",
+      "status": "unavailable",
+      "detail": "No refinement covariance is available for the three determinations; coordinate e.s.d. values are not propagated.",
+      "impact": "Uncertainty propagation, statistical significance and uncertainty-aware ranking stability cannot be claimed."
+    },
+    {
+      "id": "pressure-conditions",
+      "status": "not-reported",
+      "detail": "Pressure is null in each accepted P1.32 registration.",
+      "impact": "The comparison cannot be described as pressure-matched."
+    },
+    {
+      "id": "independent-study-replication",
+      "status": "not-established",
+      "detail": "PFO and RFO are two specimens from the same Hanafi et al. (2024) study.",
+      "impact": "The evidence supports specimen-level point-estimate replication, not independent study-level replication."
+    }
+  ],
+  "timestampPolicy": {
+    "generatedAt": null,
+    "policy": "no-current-time",
+    "archiveMtime": "1980-01-01T00:00:00Z"
+  }
+}

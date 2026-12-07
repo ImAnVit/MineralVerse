@@ -1,0 +1,297 @@
+{
+  "format": "mineralverse-investigation-manifest",
+  "manifestVersion": 1,
+  "schemaVersion": "1.0.0",
+  "investigation": {
+    "id": "investigation-7",
+    "ordinal": 7,
+    "title": "Beryl–grossular AlO6 point-estimate contrast",
+    "milestone": "P1.34a",
+    "milestoneReference": "Accepted P1.34a verification: verification/p1.34a/beryl-grossular-alo6-verification.json",
+    "legacy": false
+  },
+  "question": {
+    "text": "How do the beryl and grossular AlO6 sites compare in Baur distortion Δ, quadratic elongation λ and angular variance σ²?",
+    "scope": "Descriptive point-estimate contrast between one crystallographic AlO6 site in each of two bundled determinations. Angle variance σ² is primary; Δ and λ are secondary. The structures differ in composition, lattice, chemical environment and measurement conditions.",
+    "hypothesis": null,
+    "hypothesisStatus": "descriptive-question",
+    "decisionRule": "After all structural and periodic-invariance gates pass, compute each signed contrast as grossular minus beryl. A contrast whose absolute value is less than or equal to its metric-specific tie tolerance is a numerical tie; a larger value is a descriptive point-estimate contrast in the sign-indicated direction. All ties give numerical-tie, opposing non-tie directions give mixed-outcome, and otherwise the result is descriptive-contrast. Tolerances decide numerical ties only and are not uncertainty or significance thresholds.",
+    "evidence": [
+      {
+        "path": "verification/p1.34a/beryl-grossular-alo6-verification.json",
+        "pointer": "/question"
+      },
+      {
+        "path": "verification/p1.34a/beryl-grossular-alo6-verification.json",
+        "pointer": "/productionResult/metrics/0/role"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "beryl",
+      "mineral": "Beryl",
+      "formula": "Be3Al2Si6O18",
+      "identifiers": ["COD 9001018", "AMCSD 0001040"],
+      "path": "src/data/beryl.cif",
+      "bundlePath": "sources/beryl.cif",
+      "sha256": "e8b34d7d7f39c09bf232ecc1cfdd80b7f7ab1dcf1759ebb62b30a1f72ad75e2c",
+      "byteLength": 2561,
+      "role": "Bundled beryl determination; Hazen, Au and Finger (1986)"
+    },
+    {
+      "id": "grossular",
+      "mineral": "Grossular",
+      "formula": "Ca3Al2Si3O12",
+      "identifiers": ["COD 9000439", "AMCSD 0000450"],
+      "path": "src/data/grossular.cif",
+      "bundlePath": "sources/grossular.cif",
+      "sha256": "8871e6b800ee64ea1ec4c1c04ea746ac463b6a367283357981a6539f6ecf94c8",
+      "byteLength": 4037,
+      "role": "Bundled near-end-member grossular determination with minor Mg/Ti substitution; Meagher (1975)"
+    }
+  ],
+  "sample": {
+    "mineralIds": ["beryl", "grossular"],
+    "structureIds": ["beryl", "grossular"],
+    "sites": [
+      { "sourceId": "beryl", "label": "Al", "siteIndex": 1, "multiplicity": 4, "coordination": 6 },
+      { "sourceId": "grossular", "label": "Al", "siteIndex": 1, "multiplicity": 16, "coordination": 6 }
+    ],
+    "observationUnit": {
+      "definition": "One crystallographic AlO6 octahedron per structure, giving two site-level observations. Coexisting tetrahedral SiO4 units are outside the registered AlO6 sample and are not distortion endpoints in this investigation.",
+      "count": 2,
+      "symmetryCopiesAreIndependent": false,
+      "specimenIndependence": "Two distinct mineral determinations are compared descriptively, not as repeated specimens or a controlled substitution pair. Symmetry-generated copies are not independent observations."
+    }
+  },
+  "specimens": [
+    {
+      "sourceId": "beryl",
+      "relationship": "Single bundled beryl determination",
+      "independence": "distinct-mineral-determination",
+      "detail": "COD 9001018, AMCSD 0001040, P 6/m c c (#192); specimen origin is not established by the bundled record."
+    },
+    {
+      "sourceId": "grossular",
+      "relationship": "Single bundled grossular determination",
+      "independence": "distinct-mineral-determination",
+      "detail": "COD 9000439, AMCSD 0000450, I a -3 d (#230); near-end-member composition includes minor Mg/Ti substitution and specimen origin is not established."
+    }
+  ],
+  "conditions": [
+    {
+      "sourceId": "beryl",
+      "field": "temperature",
+      "value": null,
+      "status": "not-reported",
+      "detail": "Beryl temperature is unreported in the accepted registration and bundled record."
+    },
+    {
+      "sourceId": "beryl",
+      "field": "pressure",
+      "value": "100 kPa",
+      "status": "reported",
+      "detail": "The accepted registration reports 100 kPa; the CIF records _diffrn_ambient_pressure 100."
+    },
+    {
+      "sourceId": "beryl",
+      "field": "specimen-origin",
+      "value": null,
+      "status": "unknown",
+      "detail": "Specimen origin is not established by the bundled beryl record."
+    },
+    {
+      "sourceId": "grossular",
+      "field": "temperature",
+      "value": "298.15 K",
+      "status": "reported",
+      "detail": "The accepted registration and CIF report 298.15 K."
+    },
+    {
+      "sourceId": "grossular",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "Grossular pressure is unreported in the accepted registration and bundled record."
+    },
+    {
+      "sourceId": "grossular",
+      "field": "specimen-origin",
+      "value": null,
+      "status": "unknown",
+      "detail": "Specimen origin is not established by the bundled grossular record."
+    }
+  ],
+  "methods": [
+    {
+      "id": "beryl-grossular-alo6-contrast",
+      "name": "Beryl–grossular AlO6 point-estimate contrast",
+      "version": "P1.34a accepted production and independent implementations",
+      "definition": "Bond rule: d ≤ 1.25 × (r_cov_i + r_cov_j), with d ≥ 0.4 Å; the Al–O cutoff is 2.3375000000000004 Å. For each oxygen-only CN6 Al octahedron, l̄ = Σlᵢ/6, Δ = (100/6)Σ|lᵢ − l̄|/l̄, λ = (1/6)Σ(lᵢ/l₀)² with l₀ = ∛(3V/4), and σ² = Σ(θᵢ − 90°)²/11 over twelve topology-defined cis angles. Three trans pairs are excluded by topology, never angle proximity. Compute signed grossular-minus-beryl contrasts separately for σ² (primary), Δ and λ (secondary); do not form a composite score. Production and independent implementations compare canonical physical observations in 1×1×1 and 2×2×2 supercells. Coexisting SiO4 tetrahedra are not analysed: no tetrahedral metric or tetrahedral gate is part of the accepted P1.34a endpoint.",
+      "implementationRefs": [
+        { "path": "src/lib/berylGrossularAlo6Contrast.ts", "role": "Registered production contrast, topology, periodic invariance and tie rules" },
+        { "path": "src/lib/environment.ts", "role": "Production covalent-radius bond rule and coordination shells" },
+        { "path": "src/lib/polyhedral.ts", "role": "Production octahedral distortion formulas" },
+        { "path": "verification/p1.34a/independent-cif.mjs", "role": "Independent direct-CIF parser, symmetry expansion, geometry and periodic comparison" },
+        { "path": "verification/p1.34a/comparison.mjs", "role": "Independent contrast comparison, classifications and tolerances" }
+      ],
+      "gates": [
+        "Both actual bundled raw CIF byte strings must match their frozen SHA-256 identities before parsing and analysis.",
+        "Each CIF must parse and symmetry-expand without errors, with closed registered symmetry: beryl P 6/m c c (#192), 24 operations; grossular I a -3 d (#230), 96 operations.",
+        "Each structure must contain exactly one crystallographic Al site labelled Al: beryl site index 1, multiplicity 4; grossular site index 1, multiplicity 16.",
+        "Under the bond rule and 2.3375000000000004 Å Al–O cutoff, each Al site must have exactly six finite oxygen-only bonds in the accepted 0.4 Å to cutoff interval.",
+        "Each shell must have a unique octahedral topology with three disjoint opposite pairs, an enclosed central cation, positive non-degenerate volume and finite supporting geometry.",
+        "The remaining twelve ligand pairs must be topology-defined cis angles with finite O–Al–O angles; trans pairs are never selected by angle proximity.",
+        "Mean Al–O length, shell volume, l₀, Δ, λ and σ² must all be finite for each structure.",
+        "Canonical bond and angle identities must be unchanged between 1×1×1 and 2×2×2; physical observations and signed contrasts must agree within frozen reproducibility tolerances.",
+        "A signed contrast with absolute value at or below its metric tie tolerance is a numerical tie; a larger contrast is descriptive only. All three accepted contrasts exceed their tie tolerances and indicate beryl higher."
+      ],
+      "tolerances": [
+        { "quantity": "bondLengthAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleDegrees", "value": 1e-8, "unit": "°", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "bondStatisticsAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleStatisticsDegrees", "value": 1e-8, "unit": "°", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "shellVolumeAngstromCubed", "value": 1e-9, "unit": "Å³", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "referenceDistanceAngstrom", "value": 1e-9, "unit": "Å", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "baurPercent", "value": 1e-8, "unit": "%", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "quadraticElongation", "value": 1e-10, "unit": "dimensionless", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "angleVarianceDegreesSquared", "value": 1e-8, "unit": "°²", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "contrastAngularVarianceDegreesSquared", "value": 1e-8, "unit": "°²", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "contrastBaurPercent", "value": 1e-8, "unit": "%", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "contrastQuadraticElongation", "value": 1e-10, "unit": "dimensionless", "purpose": "reproducibility", "scientificUncertainty": false },
+        { "quantity": "grossular-minus-beryl σ² numerical-tie threshold", "value": 1e-8, "unit": "°²", "purpose": "operational-decision", "scientificUncertainty": false },
+        { "quantity": "grossular-minus-beryl Δ numerical-tie threshold", "value": 1e-8, "unit": "%", "purpose": "operational-decision", "scientificUncertainty": false },
+        { "quantity": "grossular-minus-beryl λ numerical-tie threshold", "value": 1e-10, "unit": "dimensionless", "purpose": "operational-decision", "scientificUncertainty": false }
+      ]
+    }
+  ],
+  "results": {
+    "scientificOutcome": "descriptive-contrast",
+    "outcomeEvidence": {
+      "path": "verification/p1.34a/beryl-grossular-alo6-verification.json",
+      "pointer": "/conclusion"
+    },
+    "summary": "Descriptive contrast: σ² is primary and beryl is higher on σ², Δ and λ. Grossular-minus-beryl contrasts are −72.35967812811313 °², −0.0014597766052800443 % and −0.020949072993102114 dimensionless, respectively. These point estimates do not establish significance, cause or universality.",
+    "observations": [
+      { "id": "beryl-mean-al-o", "group": "supporting-geometry", "subject": "beryl AlO6", "quantity": "Mean Al–O bond length", "value": 1.9064755454313733, "unit": "Å", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/0/bondStatistics/mean" } },
+      { "id": "beryl-octahedron-volume", "group": "supporting-geometry", "subject": "beryl AlO6", "quantity": "Octahedron shell volume", "value": 8.947153682480884, "unit": "Å³", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/0/shellVolume" } },
+      { "id": "beryl-l0", "group": "supporting-geometry", "subject": "beryl AlO6", "quantity": "Reference distance l₀", "value": 1.8861753007296962, "unit": "Å", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/0/metrics/referenceDistance" } },
+      { "id": "beryl-sigma2", "group": "primary", "subject": "beryl AlO6", "quantity": "Angular variance σ²", "value": 74.79297477595946, "unit": "°²", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/0/metrics/angularVariance" } },
+      { "id": "beryl-delta", "group": "secondary", "subject": "beryl AlO6", "quantity": "Baur distortion Δ", "value": 0.0014597766052877493, "unit": "%", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/0/metrics/bondLengthDistortion" } },
+      { "id": "beryl-lambda", "group": "secondary", "subject": "beryl AlO6", "quantity": "Quadratic elongation λ", "value": 1.0216411350396413, "unit": "dimensionless", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/0/metrics/quadraticElongation" } },
+      { "id": "grossular-mean-al-o", "group": "supporting-geometry", "subject": "grossular AlO6", "quantity": "Mean Al–O bond length", "value": 1.921227286824097, "unit": "Å", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/1/bondStatistics/mean" } },
+      { "id": "grossular-octahedron-volume", "group": "supporting-geometry", "subject": "grossular AlO6", "quantity": "Octahedron shell volume", "value": 9.445485661448897, "unit": "Å³", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/1/shellVolume" } },
+      { "id": "grossular-l0", "group": "supporting-geometry", "subject": "grossular AlO6", "quantity": "Reference distance l₀", "value": 1.9205628274455584, "unit": "Å", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/1/metrics/referenceDistance" } },
+      { "id": "grossular-sigma2", "group": "primary", "subject": "grossular AlO6", "quantity": "Angular variance σ²", "value": 2.433296647846331, "unit": "°²", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/1/metrics/angularVariance" } },
+      { "id": "grossular-delta", "group": "secondary", "subject": "grossular AlO6", "quantity": "Baur distortion Δ", "value": 7.704957015335209e-15, "unit": "%", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/1/metrics/bondLengthDistortion" } },
+      { "id": "grossular-lambda", "group": "secondary", "subject": "grossular AlO6", "quantity": "Quadratic elongation λ", "value": 1.0006920620465392, "unit": "dimensionless", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/samples/1/metrics/quadraticElongation" } },
+      { "id": "sigma2-contrast", "group": "primary-contrast", "subject": "grossular minus beryl AlO6", "quantity": "Angular variance σ² contrast", "value": -72.35967812811313, "unit": "°²", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/0/difference" } },
+      { "id": "delta-contrast", "group": "secondary-contrast", "subject": "grossular minus beryl AlO6", "quantity": "Baur distortion Δ contrast", "value": -0.0014597766052800443, "unit": "%", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/1/difference" } },
+      { "id": "lambda-contrast", "group": "secondary-contrast", "subject": "grossular minus beryl AlO6", "quantity": "Quadratic elongation λ contrast", "value": -0.020949072993102114, "unit": "dimensionless", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/2/difference" } },
+      { "id": "sigma2-role", "group": "metric-registration", "subject": "σ²", "quantity": "Registered metric role", "value": "primary", "unit": "", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/0/role" } },
+      { "id": "delta-role", "group": "metric-registration", "subject": "Δ", "quantity": "Registered metric role", "value": "secondary", "unit": "", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/1/role" } },
+      { "id": "lambda-role", "group": "metric-registration", "subject": "λ", "quantity": "Registered metric role", "value": "secondary", "unit": "", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/2/role" } },
+      { "id": "sigma2-ordering", "group": "metric-outcome", "subject": "σ² contrast", "quantity": "Higher-value ordering", "value": "beryl", "unit": "", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/0/ordering" } },
+      { "id": "delta-ordering", "group": "metric-outcome", "subject": "Δ contrast", "quantity": "Higher-value ordering", "value": "beryl", "unit": "", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/1/ordering" } },
+      { "id": "lambda-ordering", "group": "metric-outcome", "subject": "λ contrast", "quantity": "Higher-value ordering", "value": "beryl", "unit": "", "evidence": { "path": "verification/p1.34a/beryl-grossular-alo6-verification.json", "pointer": "/productionResult/metrics/2/ordering" } }
+    ]
+  },
+  "verification": {
+    "status": "pass",
+    "independentImplementation": true,
+    "artifacts": [
+      {
+        "path": "verification/p1.34a/beryl-grossular-alo6-verification.json",
+        "sha256": "4b4897592027a0e29e63e71bf902fe6d0690ca9d5ef03879d37aaa446077af8a",
+        "kind": "accepted-verifier-json",
+        "role": "Accepted P1.34a machine-readable verification, geometry, contrasts, decisions, tolerances and limitations"
+      },
+      {
+        "path": "verification/p1.34a/beryl-grossular-alo6-verification.md",
+        "sha256": "813b74818afa72705a17496b672ab2ddd5051c9d78f2b43f9e4449381666bb41",
+        "kind": "accepted-verifier-markdown",
+        "role": "Accepted human-readable P1.34a verification report"
+      }
+    ],
+    "notes": [
+      "P1.34a status is pass with zero unexplained production–independent discrepancies.",
+      "The independent verifier parses the frozen CIFs directly and imports no production geometry or analysis module.",
+      "Production and independent canonical observations and signed contrasts are invariant between 1×1×1 and 2×2×2 within frozen tolerances.",
+      "σ² is primary; Δ and λ are secondary. Beryl is higher on all three point estimates and none is a numerical tie.",
+      "Reproducibility and contrast tie tolerances are numerical thresholds, not scientific uncertainties."
+    ],
+    "gaps": [
+      "Coordinate covariance is unavailable, so no e.s.d. propagation, significance test or uncertainty-aware ranking is supported.",
+      "Beryl temperature and grossular pressure are unreported, so the determinations are not condition-matched.",
+      "Specimen origins are not established by either bundled record.",
+      "The two structures differ in composition, lattice and chemical environment and do not constitute a controlled substitution experiment."
+    ]
+  },
+  "conclusion": {
+    "text": "The accepted result is a descriptive contrast: beryl has higher AlO6 angular variance σ², Baur distortion Δ and quadratic elongation λ point estimates than grossular.",
+    "boundaries": [
+      "σ² is the primary metric; Δ and λ are secondary and no composite score is formed.",
+      "The signed contrasts are grossular minus beryl and are preserved separately by metric.",
+      "Beryl and grossular differ in composition, lattice, chemical environment and measurement conditions; this is not a controlled substitution experiment.",
+      "Point estimates do not establish statistical significance, cause, a universal law or uncertainty-aware ranking stability.",
+      "Exactly one crystallographic Al site is observed per structure; symmetry-generated copies are not independent observations.",
+      "Beryl temperature is unreported, grossular pressure is unreported and specimen origins are not established."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "Exactly one crystallographic Al site is observed per structure; symmetry-generated copies are not independent observations.",
+      "Beryl and grossular differ in composition, lattice, chemical environment and measurement conditions, so this is not a controlled substitution experiment.",
+      "Beryl temperature is unreported and its reported pressure is 100 kPa; grossular temperature is 298.15 K and its pressure is unreported.",
+      "Specimen origins are not established by either bundled record; grossular is a near-end-member composition with minor Mg/Ti substitution.",
+      "Coordinate covariance is unavailable. No coordinate e.s.d. propagation, statistical significance test or uncertainty-aware ranking is supported.",
+      "The three contrasts are descriptive point estimates; no causal inference, universal law or composite score is claimed.",
+      "Numerical reproducibility and contrast tie tolerances are not scientific uncertainties."
+    ],
+    "uncertainty": {
+      "coordinateEsds": "unavailable",
+      "covariance": "unavailable",
+      "propagation": "not-performed",
+      "tolerancesAreScientificUncertainty": false
+    },
+    "independence": "Two distinct mineral determinations provide two site-level observations. They are not repeated specimens or a controlled substitution pair, and symmetry-generated copies are not independent observations."
+  },
+  "evidenceGaps": [
+    {
+      "id": "coordinate-covariance",
+      "status": "unavailable",
+      "detail": "Coordinate covariance and coordinate e.s.d. values are unavailable for uncertainty propagation.",
+      "impact": "No uncertainty propagation, significance test or uncertainty-aware ranking can be claimed."
+    },
+    {
+      "id": "beryl-temperature",
+      "status": "not-reported",
+      "detail": "Beryl temperature is unreported in the accepted registration and bundled record.",
+      "impact": "The comparison cannot be described as temperature-matched."
+    },
+    {
+      "id": "grossular-pressure",
+      "status": "not-reported",
+      "detail": "Grossular pressure is unreported in the accepted registration and bundled record.",
+      "impact": "The comparison cannot be described as pressure-matched."
+    },
+    {
+      "id": "specimen-origins",
+      "status": "not-established",
+      "detail": "Specimen origins are not established by either bundled record.",
+      "impact": "No provenance-controlled causal interpretation of the mineral contrast is supported."
+    },
+    {
+      "id": "controlled-substitution-design",
+      "status": "not-established",
+      "detail": "Beryl and grossular differ in composition, lattice and chemical environment and are not a controlled substitution pair.",
+      "impact": "The contrasts remain descriptive and cannot isolate a single causal variable."
+    }
+  ],
+  "timestampPolicy": {
+    "generatedAt": null,
+    "policy": "no-current-time",
+    "archiveMtime": "1980-01-01T00:00:00Z"
+  }
+}

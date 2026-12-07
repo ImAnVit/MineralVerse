@@ -1,0 +1,373 @@
+{
+  "format": "mineralverse-investigation-manifest",
+  "manifestVersion": 1,
+  "schemaVersion": "1.0.0",
+  "investigation": {
+    "id": "investigation-1",
+    "ordinal": 1,
+    "title": "Si–O tetrahedra",
+    "milestone": null,
+    "milestoneReference": "Legacy Investigation 1; no P1.x milestone established",
+    "legacy": true
+  },
+  "question": {
+    "text": "Within beryl, is the Si–O bond to the Si-bridging oxygen (O1, bonded to two Si) shorter than the Si–O bonds to the O2 oxygens (bonded to Al, Be and one Si)?",
+    "scope": "Four bundled silicate records (α-quartz, beryl, forsterite and grossular); the primary verdict uses beryl only, and the other three structures are descriptive context.",
+    "hypothesis": "If oxygen bridging affects Si–O bond length in beryl, the mean Si–O1 distance will be at least 0.010 Å shorter than the mean Si–O2 distance.",
+    "hypothesisStatus": "stated",
+    "decisionRule": "Let Δ = mean(Si–O2) − mean(Si–O1). The result is consistent when Δ ≥ +0.010 Å, inconsistent when Δ ≤ −0.010 Å, insufficient contrast when −0.010 Å < Δ < +0.010 Å, and not evaluable when a required sample fails inclusion or validation or a required category has no bonds.",
+    "evidence": [
+      {
+        "path": "src/components/pages/InvestigationPage.tsx",
+        "pointer": ""
+      },
+      {
+        "path": "verification/p1.35/legacy-investigation-1.snapshot.json",
+        "pointer": "/primary/decisionRule"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "quartz-alpha",
+      "mineral": "α-Quartz",
+      "formula": "SiO2",
+      "identifiers": ["COD 9000775", "AMCSD 0000789"],
+      "path": "src/data/quartz.cif",
+      "bundlePath": "sources/quartz.cif",
+      "sha256": "573e4a570f2cf9e5c338cfb4f23c94fe6c6254de5ee90d9851204d912aa5ea48",
+      "byteLength": 2354,
+      "role": "registered descriptive-context structure"
+    },
+    {
+      "id": "beryl",
+      "mineral": "Beryl",
+      "formula": "Be3Al2Si6O18",
+      "identifiers": ["COD 9001018", "AMCSD 0001040"],
+      "path": "src/data/beryl.cif",
+      "bundlePath": "sources/beryl.cif",
+      "sha256": "e8b34d7d7f39c09bf232ecc1cfdd80b7f7ab1dcf1759ebb62b30a1f72ad75e2c",
+      "byteLength": 2561,
+      "role": "registered primary-test structure"
+    },
+    {
+      "id": "forsterite",
+      "mineral": "Forsterite",
+      "formula": "Mg2SiO4",
+      "identifiers": ["COD 9000319", "AMCSD 0000328"],
+      "path": "src/data/forsterite.cif",
+      "bundlePath": "sources/forsterite.cif",
+      "sha256": "550b8c89c617267d39e7cb6a07fe6f55cd2343453c1c45ec77738bf6fd25d9cd",
+      "byteLength": 2490,
+      "role": "registered descriptive-context structure"
+    },
+    {
+      "id": "grossular",
+      "mineral": "Grossular",
+      "formula": "Ca3Al2Si3O12",
+      "identifiers": ["COD 9000439", "AMCSD 0000450"],
+      "path": "src/data/grossular.cif",
+      "bundlePath": "sources/grossular.cif",
+      "sha256": "8871e6b800ee64ea1ec4c1c04ea746ac463b6a367283357981a6539f6ecf94c8",
+      "byteLength": 4037,
+      "role": "registered descriptive-context structure"
+    }
+  ],
+  "sample": {
+    "mineralIds": ["quartz-alpha", "beryl", "forsterite", "grossular"],
+    "structureIds": ["quartz-alpha", "beryl", "forsterite", "grossular"],
+    "sites": [
+      { "sourceId": "quartz-alpha", "label": "Si", "siteIndex": 0, "multiplicity": 3, "coordination": 4 },
+      { "sourceId": "beryl", "label": "Si", "siteIndex": 2, "multiplicity": 12, "coordination": 4 },
+      { "sourceId": "forsterite", "label": "Si", "siteIndex": 2, "multiplicity": 4, "coordination": 4 },
+      { "sourceId": "grossular", "label": "Si", "siteIndex": 2, "multiplicity": 24, "coordination": 4 }
+    ],
+    "observationUnit": {
+      "definition": "One core crystallographic Si site with its four bonded oxygen ligands; symmetry-equivalent ligand copies are listed but are not independent specimens.",
+      "count": 4,
+      "symmetryCopiesAreIndependent": false,
+      "specimenIndependence": "Four structure determinations are represented; no repeated specimens or independent symmetry copies are claimed."
+    }
+  },
+  "specimens": [
+    {
+      "sourceId": "quartz-alpha",
+      "relationship": "single determination",
+      "independence": "single-specimen",
+      "detail": "One bundled α-quartz refinement is registered; imported records are excluded."
+    },
+    {
+      "sourceId": "beryl",
+      "relationship": "single determination",
+      "independence": "single-specimen",
+      "detail": "One bundled Hazen, Au and Finger (1986) beryl determination is registered; sample origin is not asserted."
+    },
+    {
+      "sourceId": "forsterite",
+      "relationship": "single determination",
+      "independence": "single-specimen",
+      "detail": "One bundled pure synthetic forsterite end-member determination is registered, with 0.16 wt% MnO trace impurity; imported records are excluded."
+    },
+    {
+      "sourceId": "grossular",
+      "relationship": "single determination",
+      "independence": "single-specimen",
+      "detail": "One bundled near-end-member grossularite determination is registered; the record formula is idealized and no sample origin is asserted from the CIF."
+    }
+  ],
+  "conditions": [
+    {
+      "sourceId": "quartz-alpha",
+      "field": "temperature",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The bundled quartz CIF has no machine-readable ambient-temperature tag."
+    },
+    {
+      "sourceId": "quartz-alpha",
+      "field": "pressure",
+      "value": "100 kPa",
+      "status": "reported",
+      "detail": "The CIF reports _diffrn_ambient_pressure 100."
+    },
+    {
+      "sourceId": "beryl",
+      "field": "temperature",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The bundled beryl CIF has no machine-readable ambient-temperature tag."
+    },
+    {
+      "sourceId": "beryl",
+      "field": "pressure",
+      "value": "100 kPa",
+      "status": "reported",
+      "detail": "The CIF reports _diffrn_ambient_pressure 100; its publication-title comment also states Pressure = .001 kbar."
+    },
+    {
+      "sourceId": "forsterite",
+      "field": "temperature",
+      "value": "298.15 K",
+      "status": "reported",
+      "detail": "The CIF reports _diffrn_ambient_temperature 298.15."
+    },
+    {
+      "sourceId": "forsterite",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The bundled forsterite CIF has no machine-readable ambient-pressure tag; none is inferred."
+    },
+    {
+      "sourceId": "grossular",
+      "field": "temperature",
+      "value": "298.15 K",
+      "status": "reported",
+      "detail": "The CIF reports _diffrn_ambient_temperature 298.15."
+    },
+    {
+      "sourceId": "grossular",
+      "field": "pressure",
+      "value": null,
+      "status": "not-reported",
+      "detail": "The bundled grossular CIF has no machine-readable ambient-pressure tag; none is inferred."
+    }
+  ],
+  "methods": [
+    {
+      "id": "legacy-silicate-geometry",
+      "name": "Deposited-coordinate silicate geometry",
+      "version": "legacy production implementation accepted before P1.35",
+      "definition": "Build a 1×1×1 core plus one boundary shell, measure core Si–O distances with d ≤ 1.25 × (r_cov_i + r_cov_j) and d ≥ 0.4 Å, require exactly four bonded O ligands, and classify bridging per oxygen site using the maximum Si-neighbour count over displayed periodic copies.",
+      "implementationRefs": [
+        { "path": "src/lib/silicate.ts", "role": "legacy production geometry and decision-rule implementation" },
+        { "path": "src/components/pages/InvestigationPage.tsx", "role": "legacy registered rule, displayed results and stated limitations" }
+      ],
+      "gates": [
+        "All four registered bundled samples must be present and produce a tetrahedron.",
+        "A reported tetrahedron requires exactly four bonded O ligands at a core Si site.",
+        "The primary verdict requires nonempty beryl bridging and non-bridging categories and finite means."
+      ],
+      "tolerances": [
+        {
+          "quantity": "bridging contrast threshold",
+          "value": 0.01,
+          "unit": "Å",
+          "purpose": "operational-decision",
+          "scientificUncertainty": false
+        }
+      ]
+    }
+  ],
+  "results": {
+    "scientificOutcome": "consistent",
+    "outcomeEvidence": {
+      "path": "verification/p1.35/legacy-investigation-1.snapshot.json",
+      "pointer": "/outcome"
+    },
+    "summary": "The accepted beryl means give Δ = 1.6188 − 1.5947 = 0.0241 Å, meeting the fixed +0.010 Å operational rule. Quartz, forsterite and grossular are retained as descriptive context only.",
+    "observations": [
+      { "id": "beryl-o1-mean", "group": "primary", "subject": "beryl O1", "quantity": "mean Si–O1 distance", "value": 1.5947, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O1/meanAngstrom" } },
+      { "id": "beryl-o2-mean", "group": "primary", "subject": "beryl O2", "quantity": "mean Si–O2 distance", "value": 1.6188, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O2/meanAngstrom" } },
+      { "id": "beryl-delta", "group": "primary", "subject": "beryl Si", "quantity": "mean(Si–O2) − mean(Si–O1)", "value": 0.0241, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/differenceAngstrom" } },
+      { "id": "beryl-threshold", "group": "primary", "subject": "registered decision rule", "quantity": "bridging contrast threshold", "value": 0.01, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/thresholdAngstrom" } },
+      { "id": "beryl-o1-multiplicity", "group": "primary", "subject": "beryl O1 site", "quantity": "crystallographic multiplicity", "value": 12, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O1/multiplicity" } },
+      { "id": "beryl-o2-multiplicity", "group": "primary", "subject": "beryl O2 site", "quantity": "crystallographic multiplicity", "value": 24, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O2/multiplicity" } },
+      { "id": "beryl-o1-si-neighbours", "group": "primary", "subject": "beryl O1 site", "quantity": "maximum Si-neighbour count", "value": 2, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O1/siNeighbourCount" } },
+      { "id": "beryl-o2-si-neighbours", "group": "primary", "subject": "beryl O2 site", "quantity": "maximum Si-neighbour count", "value": 1, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O2/siNeighbourCount" } },
+      { "id": "beryl-o1-min", "group": "primary", "subject": "beryl O1", "quantity": "minimum Si–O1 distance", "value": 1.5941, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O1/minimumAngstrom" } },
+      { "id": "beryl-o1-max", "group": "primary", "subject": "beryl O1", "quantity": "maximum Si–O1 distance", "value": 1.5953, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O1/maximumAngstrom" } },
+      { "id": "beryl-o2-min", "group": "primary", "subject": "beryl O2", "quantity": "minimum Si–O2 distance", "value": 1.6188, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O2/minimumAngstrom" } },
+      { "id": "beryl-o2-max", "group": "primary", "subject": "beryl O2", "quantity": "maximum Si–O2 distance", "value": 1.6188, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/primary/oxygenSites/O2/maximumAngstrom" } },
+
+      { "id": "quartz-si-multiplicity", "group": "descriptive", "subject": "α-quartz Si site", "quantity": "crystallographic multiplicity", "value": 3, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/siSite/multiplicity" } },
+      { "id": "quartz-coordination", "group": "descriptive", "subject": "α-quartz Si site", "quantity": "coordination", "value": 4, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/siSite/coordination" } },
+      { "id": "quartz-bridging-count", "group": "descriptive", "subject": "α-quartz Si", "quantity": "Si-bridging bond count", "value": 4, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/bridgingCount" } },
+      { "id": "quartz-nonbridging-count", "group": "descriptive", "subject": "α-quartz Si", "quantity": "non-bridging bond count", "value": 0, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/nonBridgingCount" } },
+      { "id": "quartz-bridging-mean", "group": "descriptive", "subject": "α-quartz Si", "quantity": "mean Si-bridging distance", "value": 1.6091, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/bridgingMeanAngstrom" } },
+      { "id": "quartz-bridging-min", "group": "descriptive", "subject": "α-quartz Si", "quantity": "minimum Si-bridging distance", "value": 1.6046, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/bridgingMinimumAngstrom" } },
+      { "id": "quartz-bridging-max", "group": "descriptive", "subject": "α-quartz Si", "quantity": "maximum Si-bridging distance", "value": 1.6137, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/bridgingMaximumAngstrom" } },
+      { "id": "quartz-overall-mean", "group": "descriptive", "subject": "α-quartz Si", "quantity": "overall mean Si–O distance", "value": 1.6091, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/overallMeanAngstrom" } },
+      { "id": "quartz-overall-min", "group": "descriptive", "subject": "α-quartz Si", "quantity": "overall minimum Si–O distance", "value": 1.6046, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/overallMinimumAngstrom" } },
+      { "id": "quartz-overall-max", "group": "descriptive", "subject": "α-quartz Si", "quantity": "overall maximum Si–O distance", "value": 1.6137, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/overallMaximumAngstrom" } },
+      { "id": "quartz-bond-1", "group": "individual-bond", "subject": "α-quartz Si–O bond 1", "quantity": "Si–O distance", "value": 1.6046, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/bonds/0/lengthAngstrom" } },
+      { "id": "quartz-bond-2", "group": "individual-bond", "subject": "α-quartz Si–O bond 2", "quantity": "Si–O distance", "value": 1.6046, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/bonds/1/lengthAngstrom" } },
+      { "id": "quartz-bond-3", "group": "individual-bond", "subject": "α-quartz Si–O bond 3", "quantity": "Si–O distance", "value": 1.6137, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/bonds/2/lengthAngstrom" } },
+      { "id": "quartz-bond-4", "group": "individual-bond", "subject": "α-quartz Si–O bond 4", "quantity": "Si–O distance", "value": 1.6137, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/bonds/3/lengthAngstrom" } },
+      { "id": "quartz-published-values", "group": "published-comparison", "subject": "α-quartz", "quantity": "published Si–O values", "value": "1.605(1), 1.614(1); mean 1.6092(7)", "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/publishedComparison/publishedValues" } },
+      { "id": "quartz-published-mean", "group": "published-comparison", "subject": "α-quartz", "quantity": "published mean Si–O distance", "value": 1.6092, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/publishedComparison/publishedMeanAngstrom" } },
+      { "id": "quartz-published-difference", "group": "published-comparison", "subject": "α-quartz", "quantity": "analysis mean − published mean", "value": -0.0001, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/quartz-alpha/publishedComparison/differenceAngstrom" } },
+
+      { "id": "beryl-si-multiplicity", "group": "descriptive", "subject": "beryl Si site", "quantity": "crystallographic multiplicity", "value": 12, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/siSite/multiplicity" } },
+      { "id": "beryl-coordination", "group": "descriptive", "subject": "beryl Si site", "quantity": "coordination", "value": 4, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/siSite/coordination" } },
+      { "id": "beryl-bridging-count", "group": "descriptive", "subject": "beryl Si", "quantity": "Si-bridging bond count", "value": 2, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/bridgingCount" } },
+      { "id": "beryl-nonbridging-count", "group": "descriptive", "subject": "beryl Si", "quantity": "non-bridging bond count", "value": 2, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/nonBridgingCount" } },
+      { "id": "beryl-overall-mean", "group": "descriptive", "subject": "beryl Si", "quantity": "overall mean Si–O distance", "value": 1.6068, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/overallMeanAngstrom" } },
+      { "id": "beryl-overall-min", "group": "descriptive", "subject": "beryl Si", "quantity": "overall minimum Si–O distance", "value": 1.5941, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/overallMinimumAngstrom" } },
+      { "id": "beryl-overall-max", "group": "descriptive", "subject": "beryl Si", "quantity": "overall maximum Si–O distance", "value": 1.6188, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/overallMaximumAngstrom" } },
+      { "id": "beryl-bond-1", "group": "individual-bond", "subject": "beryl Si–O1 bond 1", "quantity": "Si–O distance", "value": 1.5941, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/bonds/0/lengthAngstrom" } },
+      { "id": "beryl-bond-2", "group": "individual-bond", "subject": "beryl Si–O1 bond 2", "quantity": "Si–O distance", "value": 1.5953, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/bonds/1/lengthAngstrom" } },
+      { "id": "beryl-bond-3", "group": "individual-bond", "subject": "beryl Si–O2 bond 1", "quantity": "Si–O distance", "value": 1.6188, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/bonds/2/lengthAngstrom" } },
+      { "id": "beryl-bond-4", "group": "individual-bond", "subject": "beryl Si–O2 bond 2", "quantity": "Si–O distance", "value": 1.6188, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/bonds/3/lengthAngstrom" } },
+      { "id": "beryl-published-values", "group": "published-comparison", "subject": "beryl", "quantity": "published Si–O values", "value": "1.595(2), 1.597(2), 1.619(1) ×2; mean 1.608", "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/publishedComparison/publishedValues" } },
+      { "id": "beryl-published-mean", "group": "published-comparison", "subject": "beryl", "quantity": "published mean Si–O distance", "value": 1.608, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/publishedComparison/publishedMeanAngstrom" } },
+      { "id": "beryl-published-difference", "group": "published-comparison", "subject": "beryl", "quantity": "analysis mean − published mean", "value": -0.0012, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/beryl/publishedComparison/differenceAngstrom" } },
+
+      { "id": "forsterite-si-multiplicity", "group": "descriptive", "subject": "forsterite Si site", "quantity": "crystallographic multiplicity", "value": 4, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/siSite/multiplicity" } },
+      { "id": "forsterite-coordination", "group": "descriptive", "subject": "forsterite Si site", "quantity": "coordination", "value": 4, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/siSite/coordination" } },
+      { "id": "forsterite-bridging-count", "group": "descriptive", "subject": "forsterite Si", "quantity": "Si-bridging bond count", "value": 0, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/bridgingCount" } },
+      { "id": "forsterite-nonbridging-count", "group": "descriptive", "subject": "forsterite Si", "quantity": "non-bridging bond count", "value": 4, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/nonBridgingCount" } },
+      { "id": "forsterite-nonbridging-mean", "group": "descriptive", "subject": "forsterite Si", "quantity": "mean non-bridging Si–O distance", "value": 1.6346, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/nonBridgingMeanAngstrom" } },
+      { "id": "forsterite-nonbridging-min", "group": "descriptive", "subject": "forsterite Si", "quantity": "minimum non-bridging Si–O distance", "value": 1.6149, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/nonBridgingMinimumAngstrom" } },
+      { "id": "forsterite-nonbridging-max", "group": "descriptive", "subject": "forsterite Si", "quantity": "maximum non-bridging Si–O distance", "value": 1.653, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/nonBridgingMaximumAngstrom" } },
+      { "id": "forsterite-overall-mean", "group": "descriptive", "subject": "forsterite Si", "quantity": "overall mean Si–O distance", "value": 1.6346, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/overallMeanAngstrom" } },
+      { "id": "forsterite-overall-min", "group": "descriptive", "subject": "forsterite Si", "quantity": "overall minimum Si–O distance", "value": 1.6149, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/overallMinimumAngstrom" } },
+      { "id": "forsterite-overall-max", "group": "descriptive", "subject": "forsterite Si", "quantity": "overall maximum Si–O distance", "value": 1.653, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/overallMaximumAngstrom" } },
+      { "id": "forsterite-bond-1", "group": "individual-bond", "subject": "forsterite Si–O1 bond", "quantity": "Si–O distance", "value": 1.6149, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/bonds/0/lengthAngstrom" } },
+      { "id": "forsterite-bond-2", "group": "individual-bond", "subject": "forsterite Si–O2 bond", "quantity": "Si–O distance", "value": 1.653, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/bonds/1/lengthAngstrom" } },
+      { "id": "forsterite-bond-3", "group": "individual-bond", "subject": "forsterite Si–O3 bond 1", "quantity": "Si–O distance", "value": 1.6353, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/bonds/2/lengthAngstrom" } },
+      { "id": "forsterite-bond-4", "group": "individual-bond", "subject": "forsterite Si–O3 bond 2", "quantity": "Si–O distance", "value": 1.6353, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/bonds/3/lengthAngstrom" } },
+      { "id": "forsterite-published-values", "group": "published-comparison", "subject": "forsterite", "quantity": "published Si–O values", "value": "1.615, 1.654, 1.635(2) ×2; mean 1.635", "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/publishedComparison/publishedValues" } },
+      { "id": "forsterite-published-mean", "group": "published-comparison", "subject": "forsterite", "quantity": "published mean Si–O distance", "value": 1.635, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/publishedComparison/publishedMeanAngstrom" } },
+      { "id": "forsterite-published-difference", "group": "published-comparison", "subject": "forsterite", "quantity": "analysis mean − published mean", "value": -0.0004, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/forsterite/publishedComparison/differenceAngstrom" } },
+
+      { "id": "grossular-si-multiplicity", "group": "descriptive", "subject": "grossular Si site", "quantity": "crystallographic multiplicity", "value": 24, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/siSite/multiplicity" } },
+      { "id": "grossular-coordination", "group": "descriptive", "subject": "grossular Si site", "quantity": "coordination", "value": 4, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/siSite/coordination" } },
+      { "id": "grossular-bridging-count", "group": "descriptive", "subject": "grossular Si", "quantity": "Si-bridging bond count", "value": 0, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/bridgingCount" } },
+      { "id": "grossular-nonbridging-count", "group": "descriptive", "subject": "grossular Si", "quantity": "non-bridging bond count", "value": 4, "unit": "", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/nonBridgingCount" } },
+      { "id": "grossular-nonbridging-mean", "group": "descriptive", "subject": "grossular Si", "quantity": "mean non-bridging Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/nonBridgingMeanAngstrom" } },
+      { "id": "grossular-nonbridging-min", "group": "descriptive", "subject": "grossular Si", "quantity": "minimum non-bridging Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/nonBridgingMinimumAngstrom" } },
+      { "id": "grossular-nonbridging-max", "group": "descriptive", "subject": "grossular Si", "quantity": "maximum non-bridging Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/nonBridgingMaximumAngstrom" } },
+      { "id": "grossular-overall-mean", "group": "descriptive", "subject": "grossular Si", "quantity": "overall mean Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/overallMeanAngstrom" } },
+      { "id": "grossular-overall-min", "group": "descriptive", "subject": "grossular Si", "quantity": "overall minimum Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/overallMinimumAngstrom" } },
+      { "id": "grossular-overall-max", "group": "descriptive", "subject": "grossular Si", "quantity": "overall maximum Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/overallMaximumAngstrom" } },
+      { "id": "grossular-bond-1", "group": "individual-bond", "subject": "grossular Si–O bond 1", "quantity": "Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/bonds/0/lengthAngstrom" } },
+      { "id": "grossular-bond-2", "group": "individual-bond", "subject": "grossular Si–O bond 2", "quantity": "Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/bonds/1/lengthAngstrom" } },
+      { "id": "grossular-bond-3", "group": "individual-bond", "subject": "grossular Si–O bond 3", "quantity": "Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/bonds/2/lengthAngstrom" } },
+      { "id": "grossular-bond-4", "group": "individual-bond", "subject": "grossular Si–O bond 4", "quantity": "Si–O distance", "value": 1.6469, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/bonds/3/lengthAngstrom" } },
+      { "id": "grossular-published-values", "group": "published-comparison", "subject": "grossular", "quantity": "published Si–O values", "value": "1.647(5) ×4", "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/publishedComparison/publishedValues" } },
+      { "id": "grossular-published-mean", "group": "published-comparison", "subject": "grossular", "quantity": "published mean Si–O distance", "value": 1.647, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/publishedComparison/publishedMeanAngstrom" } },
+      { "id": "grossular-published-difference", "group": "published-comparison", "subject": "grossular", "quantity": "analysis mean − published mean", "value": -0.0001, "unit": "Å", "evidence": { "path": "verification/p1.35/legacy-investigation-1.snapshot.json", "pointer": "/samples/grossular/publishedComparison/differenceAngstrom" } }
+    ]
+  },
+  "verification": {
+    "status": "legacy-unverified",
+    "independentImplementation": false,
+    "artifacts": [
+      {
+        "path": "verification/p1.35/legacy-investigation-1.snapshot.json",
+        "sha256": "25bb3e9243cfa77a100ddb6c7b8b2670e88b10fcec18b7d6f3cbfcfdf2828666",
+        "kind": "legacy-transcription",
+        "role": "Frozen transcription of accepted displayed and regression-tested legacy values; not an independent verifier."
+      }
+    ],
+    "notes": [
+      "The snapshot is a transcription of accepted legacy values, not a standalone verifier or independent recomputation.",
+      "The legacy page's narrative independent-recomputation claim is not independently inspectable and is not accepted as verification."
+    ],
+    "gaps": [
+      "No standalone Investigation 1 verifier artifact exists.",
+      "The narrative independent-recomputation claim has no inspectable verifier artifact.",
+      "Temperature is not reported for quartz or beryl, and pressure is not reported for forsterite or grossular.",
+      "No covariance or estimated-standard-deviation propagation is available or performed."
+    ]
+  },
+  "conclusion": {
+    "text": "The accepted within-beryl contrast is consistent with the registered operational rule: mean(Si–O2) − mean(Si–O1) = 0.0241 Å ≥ +0.010 Å, so the Si-bridging O1 bonds are shorter than the non-bridging O2 bonds in this beryl structure.",
+    "boundaries": [
+      "No causal, statistical or universal claim is made.",
+      "The 0.010 Å threshold is an operational contrast threshold, not scientific uncertainty or a significance level.",
+      "Quartz, forsterite and grossular are descriptive context and do not enter the primary decision.",
+      "The four-structure comparison establishes no general relationship between bridging fraction and mean Si–O distance.",
+      "The outcome is a legacy transcription and remains legacy-unverified, not independently verified."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "Symmetry-equivalent oxygen copies are not independent observations.",
+      "Only four bundled structures are represented; imported records are excluded.",
+      "Temperature is not reported in the quartz or beryl CIFs.",
+      "Pressure is not reported in the forsterite or grossular CIFs.",
+      "Published values are comparison context and were not inputs to the coordinate calculation.",
+      "The legacy narrative's independent-recomputation claim cannot be inspected."
+    ],
+    "uncertainty": {
+      "coordinateEsds": "unavailable: no parenthetical coordinate uncertainties are supplied for propagation",
+      "covariance": "unavailable: no coordinate covariance is supplied",
+      "propagation": "not-performed",
+      "tolerancesAreScientificUncertainty": false
+    },
+    "independence": "Four single determinations are represented; symmetry copies are not independent specimens, and no independent verifier implementation is established."
+  },
+  "evidenceGaps": [
+    {
+      "id": "independent-verifier",
+      "status": "missing-artifact",
+      "detail": "No standalone Investigation 1 verifier report or implementation exists.",
+      "impact": "Independent verification cannot be claimed; status remains legacy-unverified."
+    },
+    {
+      "id": "independent-recomputation-claim",
+      "status": "unavailable",
+      "detail": "The narrative claim that a separate minimum-image recomputation agrees to better than 0.001 Å has no inspectable verifier artifact.",
+      "impact": "The narrative claim is not evidence of independent verification."
+    },
+    {
+      "id": "temperature-pressure-metadata",
+      "status": "not-reported",
+      "detail": "Temperature is absent from the quartz and beryl CIFs; pressure is absent from the forsterite and grossular CIFs.",
+      "impact": "Conditions cannot be fully specified for the registered sample, and missing values are not inferred."
+    },
+    {
+      "id": "covariance-esd-propagation",
+      "status": "not-performed",
+      "detail": "Coordinate covariance and estimated standard deviations are unavailable, so no covariance or e.s.d. propagation was performed.",
+      "impact": "No uncertainty interval or statistical significance is assigned to Δ; the 0.010 Å tolerance remains operational only."
+    }
+  ],
+  "timestampPolicy": {
+    "generatedAt": null,
+    "policy": "no-current-time",
+    "archiveMtime": "1980-01-01T00:00:00Z"
+  }
+}

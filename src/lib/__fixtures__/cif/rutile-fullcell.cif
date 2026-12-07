@@ -1,0 +1,50 @@
+# Synthetic fixture derived from COD 9004141 (rutile, Meagher & Lager 1979).
+# The asymmetric unit of 9004141 (Ti 0,0,0; O 0.3051,0.3051,0) was expanded
+# with its own 16 symmetry operations to list the FULL conventional cell
+# (2 Ti + 4 O = 6 sites). A correct parser must recognise these as
+# symmetry-equivalent and still yield 6 atoms/cell (Z = 2 x TiO2).
+# This reproduces the rutile over-expansion defect: per-site deduplication
+# without cross-site deduplication expands each of the 6 sites again.
+data_rutile_fullcell
+_chemical_formula_sum            'O2 Ti'
+_chemical_name_mineral           Rutile
+_space_group_IT_number           136
+_symmetry_space_group_name_H-M   'P 42/m n m'
+_cell_angle_alpha                90
+_cell_angle_beta                 90
+_cell_angle_gamma                90
+_cell_length_a                   4.593
+_cell_length_b                   4.593
+_cell_length_c                   2.959
+_cell_formula_units_Z            2
+_cell_volume                     62.422
+_exptl_crystal_density_diffrn    4.250
+loop_
+_space_group_symop_operation_xyz
+x,y,z
+-y,-x,z
+y,x,-z
+1/2+y,1/2-x,1/2-z
+1/2-y,1/2+x,1/2+z
+1/2+x,1/2-y,1/2+z
+1/2-x,1/2+y,1/2-z
+x,y,-z
+-x,-y,z
+y,x,z
+-y,-x,-z
+1/2-y,1/2+x,1/2-z
+1/2+y,1/2-x,1/2+z
+1/2-x,1/2+y,1/2+z
+1/2+x,1/2-y,1/2-z
+-x,-y,-z
+loop_
+_atom_site_label
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+Ti1 0.00000 0.00000 0.00000
+Ti2 0.50000 0.50000 0.50000
+O1 0.30510 0.30510 0.00000
+O2 0.69490 0.69490 0.00000
+O3 0.80510 0.19490 0.50000
+O4 0.19490 0.80510 0.50000

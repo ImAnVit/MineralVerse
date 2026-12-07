@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use MineralVerse, please cite this software and the associated manuscript."
+title: "MineralVerse"
+abstract: "An interactive crystallography and mineralogy explorer for nine curated minerals, with derived geometry, polyhedral distortion descriptors, provenance labels and a frozen reproducibility archive for eight investigations."
+type: software
+authors:
+  - family-names: Andriiko
+    given-names: Vitalii
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/ImAnVit/MineralVerse"
+url: "https://imanvit.github.io/MineralVerse/"
+license: MIT
+references:
+  - type: unpublished
+    title: "Metric-Dependent Polyhedral Distortion Rankings: Reproducible Computational Evidence from Forsterite and Beryl"
+    authors:
+      - family-names: Andriiko
+        given-names: Vitalii
+    url: "https://www.researchgate.net/publication/418888422_Metric-Dependent_Polyhedral_Distortion_Rankings_Reproducible_Computational_Evidence_from_Forsterite_and_Beryl_Running_title_Metric-dependent_distortion_rankings"
