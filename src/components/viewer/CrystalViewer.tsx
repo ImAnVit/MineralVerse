@@ -8,6 +8,7 @@ import { viewerRefs } from '../../lib/export'
 import { useActiveMineral, useStore } from '../../state/store'
 import { Scene, canvasDpr } from './Scene'
 import { Hud } from './Hud'
+import { ViewerLegend } from './ViewerLegend'
 
 function ViewerFallback({ mineral }: { mineral: MineralRecord }) {
   const s = mineral.structure
@@ -112,35 +113,38 @@ export function CrystalViewer() {
         viewerRefs.container = el
       }}
     >
-      <ViewerErrorBoundary mineral={mineral}>
-        {!data || !effective ? (
-          <BudgetUnavailable mineral={mineral} />
-        ) : (
-          <Canvas
-            dpr={canvasDpr(settings)}
-            gl={{ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }}
-            camera={{ position: [14, 9, 15], fov: 42, near: 0.1, far: 300 }}
-            onCreated={({ gl }) => {
-              viewerRefs.gl = gl
-              gl.toneMapping = THREE.ACESFilmicToneMapping
-              gl.toneMappingExposure = 1.05
-            }}
-            onPointerMissed={() => select(null)}
-            fallback={<ViewerFallback mineral={mineral} />}
-          >
-            <Scene
-              mineral={mineral}
-              data={data}
-              supercell={effective}
-              polyhedra={polyhedra}
-              settings={settings}
-              selectedKey={selectedKey}
-              onSelect={select}
-            />
-          </Canvas>
-        )}
-      </ViewerErrorBoundary>
-      {data && <Hud mineral={mineral} data={data} neighborCount={neighborCount} budget={budget} />}
+      <div className="viewer-stage">
+        <ViewerErrorBoundary mineral={mineral}>
+          {!data || !effective ? (
+            <BudgetUnavailable mineral={mineral} />
+          ) : (
+            <Canvas
+              dpr={canvasDpr(settings)}
+              gl={{ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }}
+              camera={{ position: [14, 9, 15], fov: 42, near: 0.1, far: 300 }}
+              onCreated={({ gl }) => {
+                viewerRefs.gl = gl
+                gl.toneMapping = THREE.ACESFilmicToneMapping
+                gl.toneMappingExposure = 1.05
+              }}
+              onPointerMissed={() => select(null)}
+              fallback={<ViewerFallback mineral={mineral} />}
+            >
+              <Scene
+                mineral={mineral}
+                data={data}
+                supercell={effective}
+                polyhedra={polyhedra}
+                settings={settings}
+                selectedKey={selectedKey}
+                onSelect={select}
+              />
+            </Canvas>
+          )}
+        </ViewerErrorBoundary>
+        {data && <Hud mineral={mineral} data={data} neighborCount={neighborCount} />}
+      </div>
+      {data && <ViewerLegend mineral={mineral} data={data} budget={budget} />}
     </div>
   )
 }

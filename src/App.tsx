@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useActiveMineral, useStore, type Tab } from './state/store'
+import { handleGlobalKey } from './state/globalKeys'
 import { Header } from './components/layout/Header'
 import { Toasts } from './components/layout/Toasts'
 import { ExplorerPage } from './components/pages/ExplorerPage'
@@ -15,37 +16,13 @@ const TAB_ACCENT: Record<Tab, string> = {
   geology: '#4ade80',
 }
 
-const TAB_ORDER: Tab[] = ['structure', 'chemistry', 'spectroscopy', 'geology']
-
 export default function App() {
   const page = useStore((s) => s.page)
   const tab = useStore((s) => s.tab)
   const mineral = useActiveMineral()
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null
-      if (
-        target &&
-        (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
-      ) {
-        return
-      }
-      const s = useStore.getState()
-      if (e.key === 'Escape') {
-        s.select(null)
-        return
-      }
-      if (s.page !== 'explorer') return
-      if (e.key === 'r' || e.key === 'R') {
-        s.sendViewCmd('reset')
-      } else if (e.key === ' ') {
-        e.preventDefault()
-        s.setDisplay({ autoRotate: !s.display.autoRotate })
-      } else if (['1', '2', '3', '4'].includes(e.key)) {
-        s.setTab(TAB_ORDER[Number(e.key) - 1])
-      }
-    }
+    const onKey = (e: KeyboardEvent) => handleGlobalKey(e, useStore.getState())
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])

@@ -96,7 +96,7 @@ const MODE_PRESETS: Record<DisplayMode, Partial<DisplaySettings>> = {
 let toastSeq = 1
 let cmdSeq = 1
 
-interface AppState {
+export interface AppState {
   page: Page
   tab: Tab
   minerals: MineralRecord[]
@@ -107,7 +107,9 @@ interface AppState {
   quarantine: QuarantineEntry[]
   toasts: Toast[]
   viewCmd: { seq: number; type: ViewCommandType }
+  menuOpen: boolean
   setPage: (p: Page) => void
+  setMenuOpen: (open: boolean) => void
   setTab: (t: Tab) => void
   setActiveMineral: (id: string) => void
   addMineral: (r: MineralRecord) => void
@@ -148,12 +150,14 @@ export const useStore = create<AppState>()(
       quarantine: [],
       toasts: [],
       viewCmd: { seq: 0, type: 'reset' },
+      menuOpen: false,
 
-      setPage: (page) => set({ page }),
+      setPage: (page) => set({ page, menuOpen: false }),
+      setMenuOpen: (menuOpen) => set({ menuOpen }),
       setTab: (tab) => set({ tab }),
       setActiveMineral: (id) => {
         if (get().minerals.some((m) => m.id === id)) {
-          set({ activeId: id, selectedAtom: null, page: 'explorer' })
+          set({ activeId: id, selectedAtom: null, page: 'explorer', menuOpen: false })
         }
       },
       addMineral: (r) =>
