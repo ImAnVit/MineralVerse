@@ -20,8 +20,8 @@ vi.mock('../../state/store', () => ({
 async function render(budget: SupercellBudget): Promise<string> {
   const mineral = buildForsteriteRecord()
   const data = buildSupercell(mineral.structure.atoms, mineral.structure.lattice, [2, 2, 2], true)
-  const { Hud } = await import('./Hud')
-  return renderToStaticMarkup(createElement(Hud, { mineral, data, neighborCount: 0, budget }))
+  const { ViewerLegend } = await import('./ViewerLegend')
+  return renderToStaticMarkup(createElement(ViewerLegend, { mineral, data, budget }))
 }
 
 describe('Hud budget reporting', () => {

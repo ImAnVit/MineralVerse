@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { useStore, type Tab } from '../../state/store'
 import { CrystalViewer } from '../viewer/CrystalViewer'
 import { InfoPanel } from '../panels/InfoPanel'
@@ -17,6 +18,27 @@ const TABS: { id: Tab; label: string; short: string }[] = [
 export function ExplorerPage() {
   const tab = useStore((s) => s.tab)
   const setTab = useStore((s) => s.setTab)
+  const tabsRef = useRef<HTMLDivElement>(null)
+  const [tabsEdge, setTabsEdge] = useState<'none' | 'start' | 'end' | 'both'>('none')
+
+  useEffect(() => {
+    const el = tabsRef.current
+    if (!el) return
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      if (max <= 1) return setTabsEdge('none')
+      if (el.scrollLeft <= 1) return setTabsEdge('end')
+      setTabsEdge(el.scrollLeft >= max - 1 ? 'start' : 'both')
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => {
+      el.removeEventListener('scroll', update)
+      observer.disconnect()
+    }
+  }, [])
 
   return (
     <div className="explorer">
@@ -28,7 +50,7 @@ export function ExplorerPage() {
         <CrystalViewer />
       </div>
 
-      <div className="tabs-bar" role="tablist" aria-label="Mineral data sections">
+      <div className="tabs-bar" role="tablist" aria-label="Mineral data sections" ref={tabsRef} data-edge={tabsEdge}>
         {TABS.map((t, i) => (
           <button
             key={t.id}

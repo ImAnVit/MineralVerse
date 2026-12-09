@@ -121,23 +121,25 @@ export function StructureTab() {
           <h3>Lattice parameters</h3>
           <ProvenanceBadge provenance={s.provenance} compact />
         </header>
-        <table className="data-table">
-          <thead>
-            <tr><th>a (Å)</th><th>b (Å)</th><th>c (Å)</th><th>α (°)</th><th>β (°)</th><th>γ (°)</th><th>V (Å³)</th><th>Z</th></tr>
-          </thead>
-          <tbody>
-            <tr className="mono">
-              <td>{fmtFixed(s.lattice.a, 4)}</td>
-              <td>{fmtFixed(s.lattice.b, 4)}</td>
-              <td>{fmtFixed(s.lattice.c, 4)}</td>
-              <td>{fmtFixed(s.lattice.alpha, 2)}</td>
-              <td>{fmtFixed(s.lattice.beta, 2)}</td>
-              <td>{fmtFixed(s.lattice.gamma, 2)}</td>
-              <td>{fmtFixed(s.volume, 3)}</td>
-              <td>{s.z ?? '—'}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead>
+              <tr><th>a (Å)</th><th>b (Å)</th><th>c (Å)</th><th>α (°)</th><th>β (°)</th><th>γ (°)</th><th>V (Å³)</th><th>Z</th></tr>
+            </thead>
+            <tbody>
+              <tr className="mono">
+                <td>{fmtFixed(s.lattice.a, 4)}</td>
+                <td>{fmtFixed(s.lattice.b, 4)}</td>
+                <td>{fmtFixed(s.lattice.c, 4)}</td>
+                <td>{fmtFixed(s.lattice.alpha, 2)}</td>
+                <td>{fmtFixed(s.lattice.beta, 2)}</td>
+                <td>{fmtFixed(s.lattice.gamma, 2)}</td>
+                <td>{fmtFixed(s.volume, 3)}</td>
+                <td>{s.z ?? '—'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p className="dim small">
           {s.crystalSystem} system · space group {s.spaceGroupName}
           {s.spaceGroupNumber ? ` (No. ${s.spaceGroupNumber})` : ''} · {s.symmetryOperations.length} symmetry operations
@@ -150,27 +152,29 @@ export function StructureTab() {
               <h4>As deposited, with reported e.s.d.s</h4>
               <ProvenanceBadge provenance={REPORTED} compact />
             </header>
-            <table className="data-table">
-              <thead>
-                <tr><th>Quantity</th><th>Deposited literal</th><th>Reported e.s.d.</th><th>Status</th></tr>
-              </thead>
-              <tbody>
-                {cellReported.map(({ label, unit, q }) => (
-                  <tr key={label}>
-                    <td>{label} ({unit})</td>
-                    <td className="mono">{literalOf(q)}</td>
-                    <td className="mono">{suOf(q)}</td>
-                    <td className="dim">
-                      {q.status !== 'present'
-                        ? 'Not deposited'
-                        : q.su === null
-                          ? 'Value reported · e.s.d. not reported'
-                          : 'Depositor-reported e.s.d.'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="table-scroll">
+              <table className="data-table">
+                <thead>
+                  <tr><th>Quantity</th><th>Deposited literal</th><th>Reported e.s.d.</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  {cellReported.map(({ label, unit, q }) => (
+                    <tr key={label}>
+                      <td>{label} ({unit})</td>
+                      <td className="mono">{literalOf(q)}</td>
+                      <td className="mono">{suOf(q)}</td>
+                      <td className="dim">
+                        {q.status !== 'present'
+                          ? 'Not deposited'
+                          : q.su === null
+                            ? 'Value reported · e.s.d. not reported'
+                            : 'Depositor-reported e.s.d.'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="dim small">
               Values are the depositor's literal CIF text. The e.s.d. is the parenthetical
               standard uncertainty, applied to the last decimal places. Where the source gives
